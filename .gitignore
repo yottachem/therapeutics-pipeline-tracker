@@ -8,4 +8,7 @@ __pycache__/
 data/raw/
 data/cache/
 site/dist/
+# Built panel: rebuilt by transform.panel on the machine that has the caches, so it is not tracked.
+# The node only needs data/review/queue.csv, and CI will build its own panel.
+site/data/panel.json
 analysis/results/
