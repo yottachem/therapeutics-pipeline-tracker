@@ -1,0 +1,102 @@
+# Companion diagnostic platforms (transform/cdx.py).
+# Each FDA-listed device application gets one platform. The reference is FDA's own text: the device's generic
+# name in FDA's device database, else its FDA summary (SSED/SSPB/decision summary/510(k) summary), else the
+# regulation that defines the device type. transform/cdx.py pulls the supporting quote from that text with the
+# platform's pattern; tests/test_cdx.py fails if a device has no platform or its quote is not in the source.
+
+platforms:
+  ngs:          {label: "Next-generation sequencing", tracker: short_read_ngs,
+                 pattern: 'next[- ]generation sequencing'}
+  pcr:          {label: "PCR (real-time, RT-qPCR, fragment analysis)", tracker: qpcr_dpcr,
+                 pattern: 'real[- ]time PCR|RT-qPCR|polymerase chain reaction|\bPCR\b'}
+  sanger:       {label: "Sanger sequencing", tracker: "",
+                 pattern: 'Sanger sequencing'}
+  ihc:          {label: "Immunohistochemistry", tracker: "",
+                 pattern: 'immunohistochemi\w*|\bIHC\b'}
+  ish:          {label: "In situ hybridization (FISH, CISH)", tracker: "",
+                 pattern: 'in situ hybridi[sz]ation|\bFISH\b'}
+  immunoassay:  {label: "Immunoassay (ELISA, electrochemiluminescence)", tracker: "",
+                 pattern: 'immunoassay|ELISA|enzyme[- ]linked immunosorbent|electrochemiluminescence'}
+  cell_based:   {label: "Cell-based neutralizing antibody assay", tracker: "",
+                 pattern: 'cell-based'}
+  activity:     {label: "Chromogenic activity assay", tracker: "",
+                 pattern: 'chromogenic assay'}
+  imaging:      {label: "Imaging (MRI)", tracker: "",
+                 pattern: 'imaging'}
+
+# FDA product codes whose generic name names one platform.
+product_codes:
+  PQP: ngs   # Next generation sequencing oncology panel, somatic or germline variant detection system
+  NQF: ihc
+  MVC: ihc   # System, Test, Her-2/Neu, IHC
+  PKW: ihc
+  PLS: ihc
+  QNH: ihc
+  QUL: ihc
+  SBL: ihc
+  QZJ: ihc
+  SER: ihc
+  SHF: ihc
+  OWE: ish
+  NYQ: ish   # Chromogenic In Situ Hybridization
+  PNK: ish
+  PMI: ish
+
+# Applications whose product code spans methods (OWD somatic mutation, PJG germline, SFL MSI, QWQ AAV
+# antibodies, MVD HER2 nucleic acid or serum) or that have no product code here. Method checked in the FDA
+# summary or database page named by the source column in data/cache/cdx_platforms.csv.
+apps:
+  P110020: pcr      # cobas 4800 BRAF V600
+  P110027: pcr      # therascreen KRAS RGQ PCR
+  P110030: pcr
+  P120014: pcr      # THxID BRAF
+  P120019: pcr      # cobas EGFR
+  P120022: pcr      # therascreen EGFR RGQ PCR
+  P140023: pcr      # cobas KRAS
+  P150044: pcr
+  P150047: pcr
+  P160040: pcr      # LeukoStrat FLT3 (PCR + capillary electrophoresis)
+  P170005: pcr      # Abbott RealTime IDH2
+  P170041: pcr      # Abbott RealTime IDH1
+  P180043: pcr      # therascreen FGFR RGQ RT-PCR
+  P190001: pcr      # therascreen PIK3CA RGQ PCR
+  P190026: pcr      # therascreen BRAF V600E RGQ PCR
+  P200014: pcr      # cobas EZH2
+  P210002: pcr      # therascreen PDGFRA RGQ PCR
+  P220005: pcr      # CRCdx RAS
+  H140006: pcr      # KIT D816V Mutation Detection by PCR
+  P240026: pcr      # OncoMate MSI (multiplex PCR, fragment analysis)
+  P250046: pcr      # OncoMate MSI, later PMA
+  P250005: pcr      # Idylla CDx MSI (PCR, melt curve)
+  K173492: pcr      # MRDx BCR-ABL; 21 CFR 866.6060 defines the device type as RT-qPCR
+  P140020: sanger   # BRACAnalysis CDx (PCR and Sanger sequencing)
+  BK241074: sanger  # SeCore CDx HLA Sequencing System (CBER)
+  BR220737: sanger  # same device, first authorization; reference is the BK241074 510(k) summary
+  P190014: ngs      # Myriad myChoice CDx
+  DEN200059: ngs    # POMC/PCSK1/LEPR CDx Panel
+  P040005: ish      # HER2 FISH pharmDx
+  P940004: ish      # INFORM HER-2/neu
+  P980024: ish      # PathVysion HER-2 DNA Probe Kit
+  DEN240067: ish    # KMT2A Breakapart FISH Probe Kit
+  H140005: ish      # PDGFRB FISH
+  P150025: ihc      # PD-L1 IHC 28-8 pharmDx
+  DEN240035: immunoassay  # ConcizuTrace ELISA
+  DEN260027: immunoassay  # Elecsys HBsAg II quant II RxDx
+  P190033: immunoassay    # AAV5 DetectCDx
+  P250002: immunoassay    # Quest AAVrh74 Antibody ELISA CDx
+  H230005: cell_based     # nAbCyte Anti-AAVRh74var HB-FE Assay
+  K242952: activity       # INNOVANCE Antithrombin
+  DEN130012: imaging      # FerriScan
+
+# Extra reference text for applications outside the CDRH database or whose summary is a scan.
+extra_sources:
+  K173492: {file: data/raw/cdx/ssed/K173492_cfr.txt, url: "https://www.ecfr.gov/current/title-21/section-866.6060"}
+  BK241074: {file: data/raw/cdx/ssed/BK241074.txt, url: "https://www.fda.gov/media/180617/download"}
+  BR220737: {file: data/raw/cdx/ssed/BK241074.txt, url: "https://www.fda.gov/media/180617/download"}
+
+# Listing dates FDA's CDx page prints wrongly, corrected to the decision date on the application's own FDA database
+# page (saved under file). Key: the application as the list prints it.
+date_fixes:
+  P120019/S019: {listed: "0218-08-22", fixed: "2018-08-22", file: data/raw/cdx/apps/P120019S019.html,
+                 quote: "Decision Date 08/22/2018",
+                 url: "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P120019S019"}

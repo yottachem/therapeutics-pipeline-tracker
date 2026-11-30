@@ -1,0 +1,44 @@
+{% extends "base.html.j2" %}
+{% block title %}Drug types{% endblock %}
+{% block body %}
+{% set s = summary %}
+<h1>Therapeutics Pipeline Tracker</h1>
+<p class="lede">Industry clinical trials by drug type, the tests each drug type needs, and the companion diagnostics that select patients.</p>
+<div class="search" role="search"><input type="search" placeholder="Search a drug type, test or biomarker" aria-label="Search a drug type, test or biomarker" autocomplete="off"><ul hidden></ul></div>
+<div class="figs">
+  <div class="fig"><b>{{ s.industry_trials.recent | fmt }}</b><span>industry trials started 2021-25, {{ s.industry_trials | chg }} vs 2016-20</span></div>
+  <div class="fig"><b>{{ s.types_with_pages }}</b><span>drug types in 9 families</span></div>
+  <div class="fig"><b>{{ s.approvals_since_2010 | fmt }}</b><span>novel FDA approvals since 2010</span></div>
+  <div class="fig"><b>{{ s.biomarker_share.recent.share | fmt("pct") }}</b><span>of industry trials 2021-25 require a biomarker result to enroll ({{ s.biomarker_share.early.share | fmt("pct") }} in 2016-20)</span></div>
+  <div class="fig"><b>{{ s.cdx_listings }}</b><span>FDA companion diagnostic listings ({{ s.cdx_devices }} devices)</span></div>
+</div>
+
+<h2>Where trial starts are growing</h2>
+<p class="sub">Change in therapeutic trials with an industry lead sponsor, by start date, 2016-20 vs 2021-25. A trial counts once per family. Source: ClinicalTrials.gov, drug types classified by this tracker (<a href="methods.html#trials">how</a>).</p>
+<div class="cw">{{ chart | safe }}</div>
+
+<h2>Drug types</h2>
+<p class="sub">Open a family to see its drug types. Trials: industry lead sponsor, started 2021-25; change vs 2016-20 (* = 2016-20 base of 15-19 trials, lower strength; – = base under 15). Approvals: novel FDA approvals since 2010. Tests: tests with a cited source. Biomarker-selected: share of 2021-25 trials whose eligibility criteria require a biomarker result.</p>
+{% for g in groups %}
+<details class="fam" id="fam-{{ g.f.id }}">
+  <summary><b>{{ g.f.label }}</b><span>{{ g.f.trials.recent | fmt }} trials 2021-25, {{ g.change }} · {{ g.rows | length }} drug type{{ "s" if g.rows | length != 1 }}</span></summary>
+  <div class="tw"><table>
+    <thead><tr><th>Drug type</th><th class="n">Trials 2021-25</th><th class="n">Change</th><th>Per year since {{ meta.years[0] }}</th><th class="n">Approvals</th><th class="n">Tests</th><th class="n">Biomarker-selected</th></tr></thead>
+    <tbody>
+    {% for r in g.rows %}
+      <tr>
+        <td>{% if r.t.page %}<a href="{{ r.t.id }}.html">{{ r.t.label }}</a>{% else %}{{ r.t.label }} <span class="muted">(family total only)</span>{% endif %}
+          {% if r.t.precision and r.t.precision.low %} <span class="flag" title="{{ (r.t.precision.value * 100) | round | int }}% of sampled trial entries correct">Lower accuracy</span>{% endif %}</td>
+        <td class="n">{{ r.t.trials.recent | fmt }}</td>
+        <td class="n">{{ r.change }}</td>
+        <td>{{ r.spark | safe }}</td>
+        <td class="n">{{ r.t.approvals.count }}</td>
+        <td class="n">{{ r.t.tests | map(attribute="test") | unique | list | length or "–" }}</td>
+        <td class="n">{{ r.share | fmt("pct") if r.share is not none else "–" }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</details>
+{% endfor %}
+{% endblock %}

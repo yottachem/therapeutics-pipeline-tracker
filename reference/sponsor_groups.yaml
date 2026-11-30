@@ -1,0 +1,159 @@
+# How registered ClinicalTrials.gov lead-sponsor names roll up to the sponsor behind the trial.
+#
+# The site always shows the registered name with its own trial count. A group only changes how rows are
+# ranked and stacked, so a reader sees both the name on the record and the sponsor behind it
+# (Josh, 2026-11-30: "Keep names, but simplify. Perhaps have an alias list that somehow allows the
+# registered name but also captures the true sponsorship").
+#
+# basis per member:
+#   own_name  - the registered name is the group name or contains it (no outside claim)
+#   stated    - the registered name itself names the parent ("Kite, A Gilead Company")
+#   ownership - an outside fact: needs note, source and a verbatim quote from that source
+#
+# Deliberately NOT merged: Merck Sharp & Dohme (US Merck) and Merck KGaA are separate companies;
+# EMD Serono (Merck KGaA US) and Shire (Takeda) are left on their own until a source can be read
+# (both company pages refused or truncated on 2026-11-30).
+
+groups:
+  roche:
+    label: Roche
+    members:
+      - {name: 'Hoffmann-La Roche', basis: own_name}
+      - name: 'Genentech, Inc.'
+        basis: ownership
+        note: 'Genentech is a member of the Roche Group.'
+        source: https://www.gene.com/about-us
+        quote: 'Genentech became a member of the Roche Group in March of 2009.'
+  sanofi:
+    label: Sanofi
+    members:
+      - {name: 'Sanofi', basis: own_name}
+      - {name: 'Sanofi Pasteur, a Sanofi Company', basis: stated}
+      - {name: 'Bioverativ, a Sanofi company', basis: stated}
+      - {name: 'Genzyme, a Sanofi Company', basis: stated}
+      - {name: 'Kadmon, a Sanofi Company', basis: stated}
+      - {name: 'Opella Healthcare Group SAS, a Sanofi Company', basis: stated}
+      - {name: 'Principia Biopharma, a Sanofi Company', basis: stated}
+  gilead:
+    label: Gilead
+    members:
+      - {name: 'Gilead Sciences', basis: own_name}
+      - {name: 'Kite, A Gilead Company', basis: stated}
+  bms:
+    label: Bristol-Myers Squibb
+    members:
+      - {name: 'Bristol-Myers Squibb', basis: own_name}
+      - name: 'Celgene'
+        basis: ownership
+        note: 'Bristol-Myers Squibb completed its acquisition of Celgene in November 2019.'
+        source: https://news.bms.com/news/details/2019/Bristol-Myers-Squibb-Completes-Acquisition-of-Celgene-Creating-a-Leading-Biopharma-Company/default.aspx
+        quote: 'Celgene became a wholly owned subsidiary of Bristol-Myers Squibb Company.'
+      - {name: 'Juno Therapeutics, Inc., a Bristol-Myers Squibb Company', basis: stated}
+      - {name: 'Juno Therapeutics, a Subsidiary of Celgene', basis: stated}
+  lilly:
+    label: Eli Lilly
+    members:
+      - {name: 'Eli Lilly and Company', basis: own_name}
+      - {name: 'DICE Therapeutics, Inc., a wholly owned subsidiary of Eli Lilly and Company', basis: stated}
+      - {name: 'Morphic Therapeutic, Inc. (A Wholly Owned Subsidiary of Eli Lilly and Company)', basis: stated}
+      - {name: 'POINT Biopharma, a wholly owned subsidiary of Eli Lilly and Company', basis: stated}
+      - {name: 'Scorpion Therapeutics, a wholly owned subsidiary of Eli Lilly and Company', basis: stated}
+      - {name: 'Vaccine Company, Inc, a wholly owned subsidiary of Eli Lilly and Company', basis: stated}
+  novo:
+    label: Novo Nordisk
+    members:
+      - {name: 'Novo Nordisk A/S', basis: own_name}
+      - {name: 'Dicerna Pharmaceuticals, Inc., a Novo Nordisk company', basis: stated}
+  astrazeneca:
+    label: AstraZeneca
+    members:
+      - {name: 'AstraZeneca', basis: own_name}
+      - name: 'Alexion Pharmaceuticals, Inc.'
+        basis: ownership
+        note: 'AstraZeneca acquired Alexion in 2021.'
+        source: https://www.astrazeneca.com/our-company/history.html
+        quote: 'Acquisition of Alexion, a company with a legacy of translating complex biology into medicines.'
+  astellas:
+    label: Astellas
+    members:
+      - {name: 'Astellas Pharma Global Development, Inc.', basis: own_name}
+      - {name: 'Astellas Pharma Inc', basis: own_name}
+      - {name: 'Astellas Pharma China, Inc.', basis: own_name}
+      - {name: 'Astellas Gene Therapies', basis: own_name}
+  janssen:
+    label: Janssen
+    members:
+      - {name: 'Janssen Research & Development, LLC', basis: own_name}
+      - {name: 'Janssen Pharmaceutical K.K.', basis: own_name}
+      - {name: 'Janssen Vaccines & Prevention B.V.', basis: own_name}
+      - {name: 'Janssen Pharmaceutica N.V., Belgium', basis: own_name}
+      - {name: 'Janssen-Cilag Ltd.', basis: own_name}
+      - {name: 'Janssen Korea, Ltd., Korea', basis: own_name}
+      - {name: 'Janssen Scientific Affairs, LLC', basis: own_name}
+      - {name: 'Janssen-Cilag International NV', basis: own_name}
+  sinovac:
+    label: Sinovac
+    members:
+      - {name: 'Sinovac Biotech Co., Ltd', basis: own_name}
+      - {name: 'Sinovac Life Sciences Co., Ltd.', basis: own_name}
+      - {name: 'Sinovac Research and Development Co., Ltd.', basis: own_name}
+      - {name: 'Sinovac (Dalian) Vaccine Technology Co., Ltd.', basis: own_name}
+      - {name: 'Sinovac Biotech (Colombia) S.A.S.', basis: own_name}
+      - {name: 'Sinovac Biotech (Hong Kong) Limited', basis: own_name}
+  cttq:
+    label: Chia Tai Tianqing
+    members:
+      - {name: 'Chia Tai Tianqing Pharmaceutical Group Co., Ltd.', basis: own_name}
+      - {name: 'Chia Tai Tianqing Pharmaceutical Group Nanjing Shunxin Pharmaceutical Co., Ltd.', basis: own_name}
+      - {name: 'Nanjing Chia-tai Tianqing Pharmaceutical', basis: own_name}
+      - {name: 'Shanghai Chia Tai Tianqing Pharmaceutical Technology Development Co., Ltd.', basis: own_name}
+      - {name: 'Chia Tai Tianqing Pharmaceutical (Guangzhou) Co., Ltd.', basis: own_name}
+  cspc:
+    label: CSPC
+    members:
+      - {name: 'CSPC ZhongQi Pharmaceutical Technology Co., Ltd.', basis: own_name}
+      - {name: 'CSPC Ouyi Pharmaceutical Co., Ltd.', basis: own_name}
+      - {name: 'CSPC Zhongnuo Pharmaceutical (Shijiazhuang) Co., Ltd.', basis: own_name}
+      - {name: 'CSPC Megalith Biopharmaceutical Co.,Ltd.', basis: own_name}
+      - {name: 'CSPC Baike (Shandong) Biopharmaceutical Co., Ltd.', basis: own_name}
+      - {name: 'CSPC Mingfule Pharmaceutical (Guangzhou) Co., Ltd.', basis: own_name}
+  incyte:
+    label: Incyte
+    members:
+      - {name: 'Incyte Corporation', basis: own_name}
+      - {name: 'Incyte Biosciences International Sàrl', basis: own_name}
+      - {name: 'Incyte Biosciences Japan GK', basis: own_name}
+  innovent:
+    label: Innovent
+    members:
+      - {name: 'Innovent Biologics (Suzhou) Co. Ltd.', basis: own_name}
+      - {name: 'Innovent Biologics Technology Limited (Shanghai R&D Center)', basis: own_name}
+      - {name: 'Innovent Biopharmaceutical Technology (Hangzhou) Co., LTD.', basis: own_name}
+  otsuka:
+    label: Otsuka
+    members:
+      - {name: 'Otsuka Pharmaceutical Development & Commercialization, Inc.', basis: own_name}
+      - {name: 'Otsuka Pharmaceutical Co., Ltd.', basis: own_name}
+      - {name: 'Otsuka Beijing Research Institute', basis: own_name}
+      - {name: 'Otsuka Australia Pharmaceutical Pty Ltd', basis: own_name}
+  ucb:
+    label: UCB
+    members:
+      - {name: 'UCB Biopharma SRL', basis: own_name}
+      - {name: 'UCB BIOSCIENCES, Inc.', basis: own_name}
+  qilu:
+    label: Qilu
+    members:
+      - {name: 'Qilu Pharmaceutical Co., Ltd.', basis: own_name}
+      - {name: 'Qilu Pharmaceutical (Hainan) Co., Ltd.', basis: own_name}
+  hengrui:
+    label: Hengrui
+    members:
+      - {name: 'Jiangsu HengRui Medicine Co., Ltd.', basis: own_name}
+      - {name: 'Shanghai Hengrui Pharmaceutical Co., Ltd.', basis: own_name}
+      - {name: 'Guangdong Hengrui Pharmaceutical Co., Ltd', basis: own_name}
+  merck_kgaa:
+    label: Merck KGaA
+    members:
+      - {name: 'Merck Healthcare KGaA, Darmstadt, Germany, an affiliate of Merck KGaA, Darmstadt, Germany', basis: stated}
+      - {name: 'SpringWorks Therapeutics, Inc., a healthcare company of Merck KGaA, Darmstadt, Germany', basis: stated}

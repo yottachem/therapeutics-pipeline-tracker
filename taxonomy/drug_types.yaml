@@ -1,0 +1,711 @@
+# Therapeutics Pipeline Tracker: drug-type taxonomy. DRAFT 2026-11-28, Josh reviews. Round 2 rule fixes from the precision sample.
+#
+# Unit: one intervention in one ClinicalTrials.gov study. Scope: interventional studies,
+# intervention type DRUG / BIOLOGICAL / GENETIC / COMBINATION_PRODUCT, start date 2010 or later.
+# A trial counts toward a drug type when at least one of its non-comparator interventions is
+# classified there. Only classified trials appear on the site (Josh, 2026-11-28).
+#
+# Classification passes, first match wins (transform/classify.py):
+#   1. exclusions and nonspecific names; overrides (known name clashes)
+#   2. name rules on the drug's own name, in `precedence` order
+#   3. ChEMBL code -> INN -> name rules (exact synonym match; skipped when the record's dosage
+#      form contradicts the resolved molecule, e.g. an oral "CTX001" tablet vs exa-cel)
+#   4. MeSH on the own name: tree numbers (full depth) map to a type via `mesh_fallback`
+#   5. name rules, then MeSH, on "other names" (registrants sometimes list combination partners there)
+#   6. ChEMBL molecule type, then description rules (code-named drugs; runs last so a steroid arm
+#      in a gene therapy trial, whose description mentions AAV, is classified by its own name)
+# Regexes are Python, case-insensitive. INN stems follow the WHO INN stem book.
+#
+# approvals: which FDA list supplies the approval signal for the drug type
+#   drugs_fda     Drugs@FDA (NDAs, CDER)
+#   purple_book   FDA Purple Book (licensed biologics, CDER + CBER)
+#   cber_cgt      CBER Approved Cellular and Gene Therapy Products
+#   cber_vaccines CBER Vaccines Licensed for Use in the United States
+#   novel         CDER Novel Drug Approvals (yearly NME/new BLA lists) + CBER novel BLAs
+
+families:
+  small_molecules:   {label: Small molecules, order: 1}
+  peptides:          {label: Peptides, order: 2}
+  antibodies_proteins: {label: Antibodies and proteins, order: 3}
+  conjugates:        {label: Conjugates and radiopharmaceuticals, order: 4}
+  nucleic_acids:     {label: Nucleic acid drugs, order: 5}
+  gene_therapy:      {label: Gene therapies, order: 6}
+  cell_therapy:      {label: Cell therapies, order: 7}
+  vaccines:          {label: Vaccines, order: 8}
+  other:             {label: Other biologics, order: 9}
+  # Not therapeutics: tracked in the data, kept off the therapeutic families and the home chart (Josh, 2026-11-28).
+  diagnostics:       {label: Diagnostic imaging agents, order: 10, therapeutic: false}
+
+# Comparators, procedures and non-drug entries: never classified, never counted.
+# `nonspecific` = names that do not identify a drug (e.g. "chemotherapy", "treatment A");
+# reported separately so the coverage figure only covers interventions that name a drug.
+exclude:
+  nonspecific:
+    - '^(standard |adjuvant |neoadjuvant |concurrent |conventional |systemic |induction |consolidation |maintenance |salvage |palliative |platinum[- ]based |combination )*(chemo(therapy)?|chemotherapy drugs?|immunotherapy|targeted therapy|endocrine therapy|hormon(e|al) therapy|medical (treatment|therapy)|medication|drug|therapy|treatment)( regimen)?s?$'
+    - '^(treatment|arm|group|regimen|drug|cohort|part|dose level|intervention) ?[a-z0-9]{0,3}$|^(experimental|intervention|control|study|treatment) (group|arm)$'
+    - '^(active |positive )?(control|comparator)( group| arm| drug)?$|^active comparator$|^reference (drug|product)$|^test (drug|product|article)$|^study (drug|medication|product)$|^investigational (drug|product)$|^rescue medication$'
+    - '^(standard|conventional|routine|usual)( of care)? (treatment|therapy|medical (treatment|therapy)|management)$|^treatment as usual$|^\bsoc\b$|^tau$'
+    - '\bblood (sample|samples|sampling|test|draw|collection)s?\b|\bbiopsy\b|biocollection|specimen collection|\bserum sample'
+    - '^(general |regional |spinal |local )?an(a)?esthesia$|hyperbaric oxygen|^oxygen( therapy)?$|^radiotherapy$|^radiation( therapy)?$'
+    - '^(androgen deprivation therapy|adt)( \(adt\))?$'
+  name:
+    - '\bplacebos?\b'
+    - '\b(normal |physiological |isotonic )?saline\b'
+    - '\bsodium chloride 0\.9|\bNaCl\b|sodium[- ]chloride|ringer|plasma-?lyte|crystalloid|\bmedical air\b|toothpaste|hyperpolari[sz]ed|\b13C\b'
+    - 'sequencing|gene expression|genetic (analysis|testing)|polymerase chain reaction|\bPCR\b|genotyping|biological (collection|sample)|plasma exchange|plasmapheresis|chemoradi\w+|\bHIPEC\b|hyperthermic intraperitoneal|\bTACE\b|chemoemboli\w+'
+    - '\bvehicle\b'
+    - '\bsham\b'
+    - '\b(standard|usual) (of )?care\b'
+    - '\bbest supportive care\b'
+    - '\bno (intervention|treatment)\b'
+    - '\bsugar pill\b'
+    - '\bmatching (tablet|capsule|injection)\b'
+    - '\b(hematopoietic|haematopoietic|bone marrow|stem cell) (cell )?transplant'   # HSCT is a procedure (flag: Josh)
+    - '\btransfusion\b|fresh frozen plasma|cryoprecipitate|platelet[- ]rich fibrin|\bPRF\b|fibrin sealant|evicel|tisseel'
+    - '\bplatelet[- ]rich plasma\b|\bPRP\b'                                          # blood component (flag: Josh)
+    - '\bcontrast (agent|medium)\b|\bgadolin|lipiodol|iohexol|iodixanol|iopamidol|\bultrasound contrast|microbubble'   # contrast agents: imaging, not therapy
+    - '^(distilled |sterile )?water( for injection)?$|^(5% )?dextrose( 5%)?$'
+    # Round 2 (precision sample 2026-11-28): HSCT-type grafts, devices, procedures, diluents
+    - '^(?!.*(transduc|lentivir|gene|edit|modif|expan|\bCAR|derived|MSC|mesenchym|NK|natural killer)).*(peripheral blood stem cells?|\bPBSCs?\b|cord blood|hematopoietic stem cell (infusion|graft)|CD34\+ selected|stem cell graft)'
+    - '^(autologous |allogeneic |allogenic )?(hematopoietic|haematopoietic|HPC) (stem |progenitor )?cells?( \(HSCs?\))?( infusion| transplant\w*)?$|^HPC cell infusion$|CD3/CD19[- ](negative|depleted)|^Intramuscular injection$|^Intravenous (injection|infusion)$'
+    - '\bFloseal\b|SonoVue|Sulfur Hexafluoride|microbubble|Optison|Definity|\bTachoSil\b|fibrin glue|dermal filler|\bPMMA\b|acellular dermal matrix|\bADM\b|CPP-ACP|rich plasma\b'
+    - '\bindocyanine green\b|\bICG\b'   # diagnostic dye, treated like contrast agents
+    - '^\s*(SPECT|PET|PET/CT|PET-CT|MRI|CT)( scans?| imaging)?\s*$|\b(DNA|RNA) (analysis|extraction)\b|research bloods?|\biPSC generation\b'
+    # Approvals pass (2026-11-29): cord-blood HPC, in vivo diagnostic tests, acellular grafts, contrast
+    - 'hematopoietic progenitor cells?, cord|\bHPC-C\b|skin test antigen|\bpatch test\b|acellular (tissue[- ]engineered|nerve)|\bgado[a-z]+|air polymer|iomeprol|ioversol|iopromide|iopentol|ioxilan|ioxaglate|iobitridol'
+    - '\bsolvent\b|\bdiluent\b|without .{0,30}allergens?|xenotransplant|porcine (liver|kidney|heart)|gene-edited (pig|porcine)|-gene-edited porcine'
+
+# Known name clashes, checked after exclusions and before precedence.
+overrides:
+  - {pattern: '\bnab[- ]?paclitaxel|albumin[- ](bound|stabilized)|paclitaxel[- ](albumin|protein)|abraxane', type: small_molecule}
+  - {pattern: 'intralipid|smoflipid|lipid emulsion|omegaven|clinolipid|clinoleic|lipofundin', type: small_molecule}
+  - {pattern: '\bS-?1\b|\bTS-?1\b|tegafur', type: small_molecule}
+  - {pattern: 'albumin[- ]?(bound )?paclitaxel|paclitaxel albumin', type: small_molecule}
+  - {pattern: 'C1[- ]esterase inhibitor \(recombinant\)|conestat alfa|Ruconest', type: hormone_cytokine}   # recombinant, not plasma-derived
+  - {pattern: 'vocimagene amiretrorepvec|vocimagene|amiretrorepvec|Toca ?511', type: other_viral_vector}   # replicating retroviral vector, not lytic
+  - {pattern: '^(?!.*(cells?|\bCAR|infusion of)).*(lymphodeplet|conditioning (chemo|regimen))', type: small_molecule}
+
+precedence:
+  # most specific first
+  - imaging_tracer
+  - gene_editing
+  - extracellular_vesicle    # before cells: "MSC-derived exosomes" is an EV product
+  - ex_vivo_hsc_gene         # before cells: "CD34+ cells transduced with a lentiviral vector"
+  - car_t
+  - car_other
+  - tcr_t
+  - til
+  - other_t_cell
+  - nk_cell
+  - dendritic_cell
+  - msc
+  - pluripotent_derived
+  - other_cell
+  - aav
+  - vaccine_viral_vector     # before oncolytic: PROSTVAC-type replicating vectors used as vaccines
+  - oncolytic_virus
+  - other_viral_vector
+  - nonviral_gene
+  - vaccine_mrna
+  - vaccine_dna
+  - vaccine_peptide_neoantigen
+  - vaccine_protein
+  - vaccine_whole_pathogen
+  - vaccine_other
+  - radiopharmaceutical
+  - adc
+  - aoc
+  - pdc
+  - sirna
+  - aso
+  - aptamer
+  - mrna_therapeutic
+  - other_oligo
+  - bispecific
+  - antibody_fragment
+  - fusion_protein
+  - monoclonal_antibody
+  - polyclonal_plasma
+  - enzyme_toxin
+  - hormone_cytokine
+  - incretin_peptide
+  - other_peptide
+  - degrader
+  - microbiome
+  - phage
+  - allergen
+  - botanical
+  - small_molecule
+
+drug_types:
+
+  # ---------------- Diagnostics (not therapeutics) ----------------
+  imaging_tracer:
+    family: diagnostics
+    label: 'Imaging radiotracers'
+    definition: 'PET and SPECT tracers given to image disease, not to treat it (e.g. 68Ga-PSMA-11, 18F-FDG, amyloid and tau PET tracers). Theranostic therapy isotopes (177Lu, 225Ac) stay under radiopharmaceutical therapies.'
+    name:
+      - '\b(18F|F-?18|68Ga|Ga-?68|99mTc|Tc[- ]?99m|11C|C-11|64Cu|Cu-64|89Zr|Zr-89|123I|I-123|111In|In-111|124I|I-124|13N|15O|82Rb)\b|technetium|\bPET (tracer|imaging|scan)\b|\bSPECT\b|radiotracer|flortaucipir|florbetapir|florbetaben|flutemetamol|piflufolastat|flotufolastat|fluciclovine|fluorodeoxyglucose|\bFDG\b|fluoroestradiol|\bFES\b|\bFAPI\b|gozetotide|PSMA-11'
+    description:
+      - '\bPET (tracer|imaging)\b|radiotracer|imaging agent'
+    approvals: [drugs_fda, novel]
+
+  # ---------------- Cell therapies ----------------
+  car_t:
+    family: cell_therapy
+    label: 'CAR-T cell therapies'
+    definition: 'T cells engineered with a chimeric antigen receptor.'
+    name:
+      - '\bCAR[- ]?T\b|\bCART(-?\d+)?\b|\bCAR[- ]T[- ]cells?\b'
+      - 'chimeric antigen receptor'
+      - 'cabtagene|tisagenlecleucel|Kymriah|Yescarta|Tecartus|Breyanzi|Abecma|Carvykti|Aucatzyl|\bCTL019\b|KTE-?X19'   # INN -cabtagene = CAR
+      - '\bU?CAR-?T\b|LUCAR-|\b(bi-)?\dSCAR\b|STAR-T\b|\bCAR\.[A-Z0-9][\w-]*T\b|\bCD\d+-CAR_|\bCARTs?\b|\bCD\d+[- ]?targeted T[- ]?cells|\bRD13-01\b'
+      - '^(?!.*\bNK\b).*(\bCD\d+[- ]?CAR\b|\bCAR[- ]?(modified|transduced|expressing|engineered)|T[- ]?(cells?|lymphocytes?).{0,60}\bCAR\b|\bCAR\b.{0,40}\bT[- ]?(cells?|lymphocytes?)\b|in vivo CAR\b|\bCAR-iT\b)'
+    description:
+      - '\bCAR[- ]?T\b|chimeric antigen receptor|\bCAR-iT\b|in vivo CAR\b'
+    approvals: [cber_cgt, purple_book]
+
+  car_other:
+    family: cell_therapy
+    label: 'CAR-NK and other CAR cells'
+    definition: 'Non-T immune cells (NK, macrophage, NKT) engineered with a chimeric antigen receptor.'
+    name:
+      - '\bCAR[- ]?(NK|NKT|M)\b|\bCAR[- ]macrophage|\bCAR\S*.{0,25}\bNK\b|\w+cabnagene\b|UCAR-?NK|LUCAR-\w+ NK'   # INN -cabnagene: CAR-NK
+    description:
+      - '\bCAR[- ]?(NK|NKT|M)\b'
+    approvals: [cber_cgt]
+
+  tcr_t:
+    family: cell_therapy
+    label: 'TCR-T cell therapies'
+    definition: 'T cells engineered with a T-cell receptor against a specific antigen.'
+    name:
+      - '\bTCR[- ]?T\b|\bTCR[- ]engineered|T[- ]cell receptor[- ](engineered|transduced|modified)'
+      - 'tresgene'                          # afamitresgene autoleucel
+    description:
+      - '\bTCR[- ]?T\b|T[- ]cell receptor[- ](engineered|transduced|modified)|encoding .{0,40}\bTCR\b'
+    approvals: [cber_cgt]
+
+  til:
+    family: cell_therapy
+    label: 'Tumor-infiltrating lymphocytes'
+    definition: 'Expanded autologous T cells harvested from the patient''s tumor.'
+    name:
+      - 'tumou?r[- ]infiltrating lymphocytes?|\bTILs?\b|lifileucel'
+    approvals: [cber_cgt]
+
+  other_t_cell:
+    family: cell_therapy
+    label: 'Other T-cell therapies'
+    definition: 'Unengineered or non-CAR/TCR T-cell products, such as virus-specific T cells, regulatory T cells and CIK cells.'
+    name:
+      - 'virus[- ]specific T|\bVSTs?\b|tabelecleucel'
+      - 'regulatory T[- ]cells?|T[- ]regulatory cells?|\bT[- ]?regs?\b|CD25\+.{0,20}FoxP3'
+      - 'cytokine[- ]induced killer|\bCIK\b'
+      - '\bgamma[- ]?delta T|\bγδ T'
+      - 'donor lymphocyte infusion|(?<![-\w])DLI\b'
+      - '(specific|reactive|induced|directed)\b.{0,25}\b(cytotoxic )?T[- ]?(cells?|lymphocytes?)\b|\bCTLs?\b(?!-\d)|\bT[- ]cell therapy\b|\bAg-T\b'
+      - '\bT[- ]cell infusion|donor T[- ]cells|rivogenlecleucel|BPX-501|\bALVR\d+|\bMT-60\d\b|posoleucel|\bmultiTAA'
+    description:
+      - '^(?!.*\b(CAR|TCR|antibody|bispecific)\b).*((virus|EBV|CMV|polyomavirus|antigen|neoantigen|tumor)[- ]specific T[- ]cells?|(suspension|infusion|injection) of (?!.{0,30}(STAR|UCAR|LUCAR|genetically)).{0,30}(T cells|Tregs)|ex vivo (generated|expanded).{0,30}T[- ]cells|donor T cells)'
+    approvals: [cber_cgt]
+
+  nk_cell:
+    family: cell_therapy
+    label: 'NK cell therapies'
+    definition: 'Natural killer cell products without a CAR.'
+    name:
+      - 'natural killer cells?|\bNK[- ]cells?\b|\bNK (cell )?(immunotherapy|therapy|infusion)|\bENK cells?|\bPNK-\d+'
+    description:
+      - '^(?!.*\b(CAR|targeting|engager)\b).*((infusion of|expanded|allogeneic|autologous|enriched|derived|activated|off-the-shelf)\b.{0,40}(NK cells|natural killer cells)|(NK cells|natural killer cells).{0,15}(infusion|product|therapy))'
+    approvals: [cber_cgt]
+
+  dendritic_cell:
+    family: cell_therapy
+    label: 'Dendritic cell therapies'
+    definition: 'Dendritic cell products, including dendritic cell cancer vaccines and sipuleucel-T.'
+    name:
+      - 'dendritic cells?|\bDC[- ]?(vaccine|vax)\b|sipuleucel|(?-i:\bDCs?\b)[- ]?(immun\w*|preparation|cells?|therapy)|(?-i:\bDCs\b)|Langerhans cells?|\bPDC\*|\w+dencel\b'   # INN -dencel: dendritic cells
+    description:
+      - '(autologous|allogeneic|tolerogenic|loaded|pulsed|matured|monocyte-derived)\b.{0,30}dendritic cells?|dendritic cells?\b.{0,30}(vaccine|loaded|pulsed|therapy|immunotherapy|will be)'
+    approvals: [cber_cgt]
+
+  msc:
+    family: cell_therapy
+    label: 'Mesenchymal stromal cells'
+    definition: 'Mesenchymal stem or stromal cell products from marrow, fat, umbilical cord or other tissue.'
+    name:
+      - 'mesenchym|\bMSCs?\b|remestemcel|\w+strocel\b|\beASCs?\b|adipose[- ]derived (stem|stromal|regenerative)|umbilical cord[- ]derived (stem|mesenchymal)'
+    approvals: [cber_cgt]
+
+  pluripotent_derived:
+    family: cell_therapy
+    label: 'iPSC and ESC-derived cells'
+    definition: 'Differentiated cells made from induced pluripotent or embryonic stem cells.'
+    name:
+      - '\biPSC|induced pluripotent|embryonic stem cell|\bhESC|\bESC[- ]derived'
+    description:
+      - 'induced pluripotent|embryonic stem cell'
+    approvals: [cber_cgt]
+
+  other_cell:
+    family: cell_therapy
+    label: 'Other cell therapies'
+    definition: 'Cell products not covered above, such as islet cells, chondrocytes, keratinocytes, cord blood expansions and hepatocytes.'
+    name:
+      - '\bislet (cells?|transplant|infusion)|pancreatic islets|donislecel'
+      - 'chondrocytes?|keratinocytes?(?! growth)|fibroblasts?(?! growth)|hepatocytes?(?! growth)|myoblasts?|cardiomyocytes?'
+      - 'cord blood|omidubicel'
+      - 'thymus tissue|zamikeracel|taroretcel'   # approvals pass (2026-11-29): Rethymic, Zevaskyn, Encelto
+      - 'cell (therapy|product)\b|autologous cells?\b|allogeneic cells?\b|\bstem cells?\b|\bcells? (infusion|injection|treatment|transplantation)\b|\w+(leucel|temcel|strocel|myelocel|stromcel)\b|\w+cel-[TL]\b'   # INN -cel stems seen in cell products
+    approvals: [cber_cgt]
+
+  # ---------------- Gene therapies ----------------
+  gene_editing:
+    family: gene_therapy
+    label: 'Gene editing'
+    definition: 'CRISPR, base or prime editing, zinc-finger nucleases and TALENs, in vivo or ex vivo.'
+    name:
+      - 'CRISPR|\bCas9\b|\bCas12|base edit|prime edit|zinc[- ]finger nuclease|\bZFN\b|\bTALENs?\b|exagamglogene'
+    description:
+      - 'CRISPR|\bCas9\b|base edit|prime edit|gene[- ]edit'
+    approvals: [cber_cgt]
+
+  ex_vivo_hsc_gene:
+    family: gene_therapy
+    label: 'Ex vivo gene-modified stem cells'
+    definition: 'Patient stem cells modified outside the body (usually with a lentiviral vector) and given back.'
+    name:
+      - 'autotemcel|\bgene[- ]modified (autologous )?(hematopoietic|haematopoietic|CD34)'
+      - 'lentivir\w+[- ]transduced (autologous )?(CD34|hematopoietic)'
+      - 'CD34\+?.{0,100}(transduc|lentivir|gene[- ]?modif|genetically modif)|(lentivir|transduc)\w*.{0,100}(CD34|HSPCs?\b|HSCs?\b|hematopoietic|haematopoietic)|lentiviral \w+ gene therapy'
+    description:
+      - 'transduced (autologous )?CD34\+|autologous CD34\+ .*lentivir'
+    approvals: [cber_cgt]
+
+  aav:
+    family: gene_therapy
+    label: 'AAV gene therapies'
+    definition: 'In vivo gene therapy delivered with an adeno-associated virus vector.'
+    name:
+      - '\bAAV\d*\b|\brAAV|adeno[- ]associated'
+      - 'parvovec\b|parvec\b'                 # INN: -parvovec / -parvec (AAV vector), baluretgene parvec
+    description:
+      - '\bAAV\d*\b|\brAAV|adeno[- ]associated'
+    approvals: [cber_cgt]
+
+  oncolytic_virus:
+    family: gene_therapy
+    label: 'Oncolytic viruses'
+    definition: 'Replicating viruses that infect and kill tumor cells, often armed with a transgene.'
+    name:
+      - 'oncolytic|laherparepvec|\bT-?VEC\b|pelareorep|\w+repvec\b'
+    description:
+      - 'oncolytic'
+    approvals: [cber_cgt]
+
+  other_viral_vector:
+    family: gene_therapy
+    label: 'Other viral-vector gene therapies'
+    definition: 'In vivo gene therapy with adenovirus, lentivirus, retrovirus, HSV or other non-AAV vectors.'
+    name:
+      - '^(?!.*zopapogene)(.*(adenovec\b|retrovec\b|lentivec\b|herpavec\b|vacivec\b|\w+gene \w+vec\b))'
+      - '^(?!.*(cells?\b|\bPBLs?\b|lymphocytes?|CD34)).*\b(adenoviral|lentiviral|retroviral)[- ]vector'
+    description:
+      - '(adenoviral|lentiviral|retroviral)[- ]vector[- ](mediated|based) gene'
+    approvals: [cber_cgt]
+
+  nonviral_gene:
+    family: gene_therapy
+    label: 'Non-viral gene therapies'
+    definition: 'Plasmid DNA and other non-viral gene transfer (not vaccines, not gene editing).'
+    name:
+      - '^(?!.*(vaccin|\b(env|gag|nef)\b)).*(\bplasmid\b|naked DNA|\bpDNA\b|\w+gene \w+plasmid)'   # plasmid DNA vaccines are vaccines
+    approvals: [cber_cgt]
+
+  # ---------------- Vaccines ----------------
+  vaccine_mrna:
+    family: vaccines
+    label: 'mRNA vaccines'
+    definition: 'Vaccines that deliver mRNA (or self-amplifying RNA) encoding the antigen, including individualized neoantigen mRNA cancer vaccines.'
+    name:
+      - '\bmRNA\b.*vaccin|vaccin.*\bmRNA\b|\bsaRNA\b|self[- ]amplifying RNA|BNT1\d\d|Comirnaty|Spikevax|mRESVIA|elasomeran|tozinameran'
+      - '(COVID|SARS-CoV-2|\bflu\b|influenza|\bRSV\b|hMPV|\bCMV\b|\bHIV|rabies|zika|neuraminidase|gp1[2-6]0|BG505|CH505|CH848|neoantigen|antigen|pp65).{0,40}\bmRNA\b|\bmRNA\b.{0,40}(COVID|SARS|\bflu\b|influenza|\bRSV\b|hMPV|\bCMV\b|\bHIV|rabies|neoantigen|antigen|gp1[2-6]0)|\bRNA[- ]LPs?\b|GSK4382276A|\bCV7201\b|autogene|intismeran|\w+someran\b'
+      - '\bmRNA ?-?[145]\d{3}\b|\bV941\b|\bCV2CoV\b|\bCVnCoV\b|\bboost\w*.{0,20}\bmRNA\b|\bmRNA\b.{0,20}\bboost'
+    description:
+      - '\bmRNA\b.{0,60}(vaccin|neoantigen)|(vaccin|neoantigen).{0,60}\bmRNA\b'
+    approvals: [cber_vaccines, purple_book]
+    note: 'mRNA-#### codes are Moderna''s naming for both vaccines and therapeutics; therapeutics are split out in review (flag).'
+
+  vaccine_viral_vector:
+    family: vaccines
+    label: 'Viral-vector vaccines'
+    definition: 'Vaccines that use a non-replicating or replicating virus (adenovirus, MVA, VSV) to deliver the antigen.'
+    name:
+      - '^(?!.*adenovirus type 4).*((adenovir\w*|\bAd\d+|ChAd\w*|\bMVA\b|vaccinia|\bVSV\b)[- ].*vaccin|vaccin.*(adenovir|\bMVA\b|\bVSV\b))'
+      - 'Ebola Zaire vaccine, live'   # approvals pass (2026-11-29): Ervebo (rVSV)
+      - 'ChAdOx|ChAdV|\bcAd3|Ad26\.|rVSV|Ervebo|Jcovden|Vaxzevria|AZD1222|\bNDV-|\bMVA\b(?![- ]?BN\b(?!-))(?!.{0,20}smallpox)|(?-i:\bSeV[A-Z]\w*)|Gam-?COVID|ETBX-|PROSTVAC|TG4001|THV01|rVSV|IIBR-100|HPIV3/|fowlpox|rilimogene|galvacirepvec|esepapogene|zalarnarepvec|\bHB-?20\d\b|arenavir\w*|zopapogene|PRGN-2012'
+    description:
+      - '(adenovir\w*|\bMVA\b|\bVSV\b)[- ]?(vector|based).*vaccin'
+    approvals: [cber_vaccines, purple_book]
+
+  vaccine_dna:
+    family: vaccines
+    label: 'DNA vaccines'
+    definition: 'Plasmid DNA vaccines, infectious disease or cancer.'
+    name:
+      - '(?<!recombinant )\bDNA vaccin|DNA[- ]based vaccin|\bpDNA vaccin|\bDNA\b.{0,15}\b(env|gag|HIV\w*|prime|priming)\b|\b(env|gag|nef)\b.{0,20}\b(plasmid|DNA)\b|VGX-3100|\bINO-\d{4}|PF-06755990|(?-i:\bpBI-\d+)'
+    approvals: [cber_vaccines, purple_book]
+
+  vaccine_peptide_neoantigen:
+    family: vaccines
+    label: 'Peptide and neoantigen vaccines'
+    definition: 'Peptide-based therapeutic or cancer vaccines, including personalized neoantigen peptides (mRNA neoantigen vaccines count as mRNA vaccines).'
+    name:
+      - 'peptide vaccin|neoantigen|neo-antigen|long peptides?|\w+motide\b'   # INN -motide (immunomodulating peptides)
+    approvals: [cber_vaccines, purple_book]
+
+  vaccine_protein:
+    family: vaccines
+    label: 'Protein, subunit and conjugate vaccines'
+    definition: 'Recombinant protein, subunit, virus-like particle, toxoid and polysaccharide-conjugate vaccines.'
+    name:
+      - '^(?!.*\bBCG\b).*(subunit|recombinant|protein|VLP|virus[- ]like particle|toxoid|conjugate|polysaccharide|adjuvanted)[- ].*vaccin'
+      - 'Infanrix|Pentavac|Pentaxim|Hexaxim|Vaxelis|Synflorix|Pneumovax|\bPPV\b|PPV23|BioThrax|AIDSVAX|Boostrix|Adacel|MenABCWY|NVX-?CoV|TAK-019|SCTV01|\bR21\b|\bRBD\b|HBsAg|GSK1437173A|\bD[Tt]w?a?P\b|\bDTwP|\bDPT\b(?! extract)|\bHib\b|\bHepB\b'
+      - '\bPCV\d+|\bPPSV|Prevnar|Vaxneuvance|Capvaxive|Shingrix|Gardasil|Cervarix|Engerix|Heplisav|Arexvy|Abrysvo|Nuvaxovid|Menveo|MenQuadfi|Bexsero|Trumenba|Penbraya|Tdap|\bDTaP|tetanus toxoid'
+      - 'vaccine,? \(?recombinant|Flublok|anthrax vaccine adsorbed|Cyfendus|Penmenvy|Vimkunya|meningococcal groups? A, ?B'   # approvals pass (2026-11-29)
+      - 'Prevenar|Menactra|Nimenrix|MenACWY|\bTT vaccin|tetanus[- ]diphtheria|(?-i:\bTd\b)(?!-\d)|hepatitis B vaccin|HPV vaccin|papillomavirus.{0,30}vaccin|RSVpreF|preF\b|\bOspA\b|VLA15|\bV180\b|Strep A AS\d+|SpikoGen|\bSCB-2019|AMA1-C1|CD40\.Pan'
+    approvals: [cber_vaccines, purple_book]
+
+  vaccine_whole_pathogen:
+    family: vaccines
+    label: 'Inactivated and live-attenuated vaccines'
+    definition: 'Whole-pathogen vaccines, killed or weakened.'
+    name:
+      - '(inactivated|live[- ]attenuated|attenuated|killed|whole[- ]cell|split[- ]virion)[- ].*vaccin|\bBCG\b|\bMMR\b|varicella vaccin|rotavirus vaccin|oral polio|\bOPV\b|\bIPV\b|yellow fever vaccin|Fluzone|Flucelvax|Afluria|Fluarix|FluMist|Vaxchora|Ixiaro'
+      - 'Bacillus Calmette|Havrix|Vaqta|Vaxigrip|VLA2001|Imovax|Verorab|Rabipur|Varivax|ProQuad|Rotarix|RotaTeq|Stamaril|Vivotif|inactivated (influenza|polio|rabies)|\b(TIV|QIV|IIV\d?)\b'
+      - '(split|subunit|adjuvanted|high[- ]dose|quadrivalent|trivalent|seasonal|H5N1|H7N9).{0,40}(influenza|flu)\b.{0,20}vaccin|(influenza|flu)\b.{0,30}(split|subunit|inactivated)|Influvac|Grippol|Fluad|Agrippal|Vaxigrip|GC3110|GC3114|Optaflu'
+      - 'vaccine,? live\b|vaccine,? inactivated|adenovirus type 4|tick-borne encephalitis vaccin|Ticovac|Dengvaxia|Ixchiq|influenza a \W?h5'   # approvals pass (2026-11-29)
+      - 'Zostavax|zoster vaccine live|measles|mumps|rubella|Vero[- ]cell|\bPVRV\b|Dukoral|autovaccin|Imvamune|Imvanex|Jynneos|MVA-BN\b(?!-)|smallpox vaccin|ACAM2000|PXVX0047|PfSPZ|CoronaVac|Priorix|\bIIV\d\w*|TBE[- ]vaccin|hepatitis A (live|vaccine)|HepA-L|\bV160\b'
+    approvals: [cber_vaccines, purple_book]
+
+  vaccine_other:
+    family: vaccines
+    label: 'Vaccines, platform not identified'
+    definition: 'Vaccines whose platform the classifier cannot identify from the registry record (the platform may be public elsewhere), plus platforms with no type of their own (whole tumour-cell vaccines).'
+    display: family_total_only   # Josh, 2026-11-29: counted in the vaccines family total, never shown as its own bar
+    precision_scope: family      # a vaccine of any platform counts as correct here
+    name:
+      - 'vaccin(?!ium)'
+    description:
+      - '\bvaccine\b'
+    approvals: [cber_vaccines, purple_book]
+
+  # ---------------- Conjugates and radiopharmaceuticals ----------------
+  radiopharmaceutical:
+    family: conjugates
+    label: 'Radiopharmaceutical therapies'
+    definition: 'Therapeutic radioisotopes, alone or targeted by a small molecule, peptide or antibody (radioligands, radioimmunotherapy, radium-223, radioiodine). Imaging-only tracers are out of scope.'
+    name:
+      - '177Lu|Lu[- ]?177|lutetium|225Ac|Ac[- ]?225|actinium|223Ra|Ra[- ]?223|radium|212Pb|Pb[- ]?212|\b90Y|Y[- ]?90\b|yttrium[- ]90|131I|I[- ]?131|iodine[- ]131|radioiodine|161Tb|terbium|211At|astatine|\bSr-?89\b|strontium[- ]89|strontium chloride sr|\bSm-?153\b|samarium'
+      - 'radioligand|radiopharmaceutical therapy|radioimmunotherapy|\w+tetraxetan\b|\w+tiuxetan\b'
+    description:
+      - 'radioligand therapy|radiopharmaceutical therapy|(177Lu|225Ac|Lu-177|Ac-225)'
+    approvals: [drugs_fda, purple_book, novel]
+
+  adc:
+    family: conjugates
+    label: 'Antibody-drug conjugates'
+    definition: 'Antibodies linked to a cytotoxic or other small-molecule payload.'
+    name:
+      - 'antibody[- ]drug conjugate|\bADCs?\b'
+      - '\w+mab \w*(vedotin|mafodotin|deruxtecan|govitecan|emtansine|mertansine|soravtansine|ravtansine|ozogamicin|tesirine|duocarmazine|pasudotox|sudotox|tirumotecan|rezetecan|sesutecan|deruxtecan|brengitecan|sunirine)\b'
+      - '\b(vedotin|deruxtecan|govitecan|emtansine|ozogamicin|tesirine|brengitecan)\b|Enhertu|Kadcyla|Adcetris|Padcev|Trodelvy|Elahere|Tivdak|Zynlonta|Polivy|Datroway|Emrelis'
+    description:
+      - 'antibody[- ]drug conjugate|antibody[- ](?!oligo).{0,40}conjugat|\bADCs?\b|\bMMAE\b|dual[- ]payload'
+    approvals: [purple_book, novel]
+
+  aoc:
+    family: conjugates
+    label: 'Antibody-oligonucleotide conjugates'
+    definition: 'Antibodies (or antibody fragments) linked to an siRNA or antisense payload.'
+    name:
+      - 'antibody[- ]oligonucleotide conjugate|\bAOC\s?\d|\w+bart \w+siran|\w+mab \w+(siran|rsen)\b'
+    description:
+      - 'antibody[- ]oligonucleotide conjugate'
+    approvals: [purple_book, novel]
+
+  pdc:
+    family: conjugates
+    label: 'Peptide- and small-molecule-drug conjugates'
+    definition: 'Non-antibody targeting ligands (peptides, small molecules, polymers) linked to a cytotoxic payload, excluding radiopharmaceuticals.'
+    name:
+      - '(peptide|small[- ]molecule|bicycle)[- ]drug conjugate|zelenectide|zendusortide|\w+ectide pevedotin'   # bare "PDC"/"BTC" removed: platinum doublet, plasmacytoid DC, biliary tract cancer
+    description:
+      - '(peptide|small[- ]molecule|bicycle)[- ]drug conjugate'
+    approvals: [drugs_fda, novel]
+
+  # ---------------- Nucleic acid drugs ----------------
+  sirna:
+    family: nucleic_acids
+    label: 'siRNA'
+    definition: 'Small interfering RNA drugs, usually GalNAc- or lipid-nanoparticle-delivered.'
+    name:
+      - '\w+siran\b|\bsiRNA\b|small interfering RNA|\bRNAi\b'
+    description:
+      - '\bsiRNA\b|small interfering RNA|RNA interference|\bRNAi\b|GalXC|duplex\) RNA oligonucleotide'
+    approvals: [drugs_fda, novel]
+
+  aso:
+    family: nucleic_acids
+    label: 'Antisense oligonucleotides'
+    definition: 'Single-stranded antisense oligonucleotides, including splice-switching and gapmer designs.'
+    name:
+      - '\w+rsen\b|\w+ersen\b|anti-?sense|\bASOs?\b'
+    description:
+      - 'anti-?sense oligonucleotide|\bASO\b|morpholino|\bPMOs?\b|oligonucleotide (that is )?complementary'
+    approvals: [drugs_fda, novel]
+
+  aptamer:
+    family: nucleic_acids
+    label: 'Aptamers'
+    definition: 'Structured oligonucleotides that bind a protein target.'
+    name:
+      - 'aptamer|pegaptanib|avacincaptad|\w+captad\b|\w+aptivon\b|Zimura|Izervay|Macugen'
+    description:
+      - 'aptamer'
+    approvals: [drugs_fda, novel]
+
+  mrna_therapeutic:
+    family: nucleic_acids
+    label: 'mRNA therapeutics'
+    definition: 'mRNA used to make a therapeutic protein in the body (not a vaccine and not gene editing).'
+    name:
+      - '\bmRNA\b|messenger RNA|\bmRNA-[0236]\d{3}\b'
+    description:
+      - '\bmRNA\b[- ](encoding|therapeutic|therapy)|lipid nanoparticle.*\bmRNA\b'
+    approvals: [purple_book, novel]
+
+  other_oligo:
+    family: nucleic_acids
+    label: 'Other oligonucleotides'
+    definition: 'Oligonucleotide drugs not covered above, such as CpG/TLR agonists, microRNA mimics and inhibitors, and saRNA.'
+    name:
+      - '^(?!.*(vaccin|Alhydrogel|AMA1|adjuvant)).*(\bCpG\b|oligonucleotide|\bmiRNA|microRNA|antagomir)'
+      - 'defibrotide|Defitelio'   # approvals pass (2026-11-29): oligonucleotide mixture, not a peptide
+    description:
+      - 'oligonucleotide'
+    approvals: [drugs_fda, novel]
+
+  # ---------------- Antibodies and proteins ----------------
+  bispecific:
+    family: antibodies_proteins
+    label: 'Bispecific and multispecific antibodies'
+    definition: 'Antibodies or antibody-like proteins that bind two or more targets, including T-cell engagers.'
+    name:
+      - 'bispecific|bi-specific|multispecific|tri-specific|trispecific|\bBiTE\b|T[- ]cell engager|\bTCE\b|ImmTAC|\w+mig\b|\w+fusp\b(?<!tagraxofusp)'   # INN 2021: -mig multispecific, -fusp fusion
+      - 'teclistamab|elranatamab|talquetamab|epcoritamab|glofitamab|linvoseltamab|cevostamab|alnuctamab|forimtamab|acapatamab|petosemtamab|ubamatamab|pavurutamab|vibecotamab|imvotamab|runimotamab|tidutamab|obrindatamab|anbenitamab|plamotamab|izalontamab|tebotelimab|vudalimab|acasunlimab|erfonrilimab|lorigerlimab|navicixizumab|vanucizumab|flotetuzumab|pasotuxizumab|blinatumomab|emicizumab|mosunetuzumab|amivantamab|faricimab|zanidatamab|ivonescimab|cadonilimab|catumaxomab|odronextamab|zenocutuzumab|tebentafusp|tarlatamab'
+    description:
+      - 'bispecific|T[- ]cell engager'
+    approvals: [purple_book, novel]
+    note: 'Generic -tamab removed in round 2: it is the INN tumour-target infix, not a bispecific stem (inetetamab, tafasitamab, mezagitamab, osemitamab and naxitamab are monospecific). Bispecific -tamab INNs are listed by name.'
+
+  antibody_fragment:
+    family: antibodies_proteins
+    label: 'Antibody fragments and nanobodies'
+    definition: 'Fab, scFv, single-domain (VHH/nanobody) and other antibody fragments.'
+    name:
+      - 'nanobod|\bVHH\b|single[- ]domain antibod|\bscFv\b|\bFab\b fragment|efgartigimod|caplacizumab|ranibizumab|brolucizumab|abciximab|certolizumab|idarucizumab|ozoralizumab'
+    approvals: [purple_book, novel]
+    note: 'The 2021 INN stem -ment is not matched (clashes with English words); fragments named with -mab are listed explicitly.'
+
+  fusion_protein:
+    family: antibodies_proteins
+    label: 'Fusion proteins'
+    definition: 'Engineered fusion proteins, such as receptor-Fc fusions (-cept) and immunocytokines.'
+    name:
+      - '\w+cept\b(?<!concept)|\w+plostim\b|Fc[- ]fusion|fusion protein|immunocytokine|peptibody|tagraxofusp|Elzonris|denileukin|Lymphir|Ontak|lerodalcibep|Eylea|Enbrel|Orencia|Nulojix|Zaltrap|Reblozyl|Nplate'
+    approvals: [purple_book, novel]
+
+  monoclonal_antibody:
+    family: antibodies_proteins
+    label: 'Monoclonal antibodies'
+    definition: 'Monospecific monoclonal antibodies (naked, not conjugated).'
+    name:
+      - '\w+mab\b|\w+tug\b|\w+bart\b|\w+mig\b|monoclonal antibod|\bmAbs?\b'    # INN: -mab; 2021: -tug, -bart
+      - '\b[RG]-?(CHOP|CVP|ICE|DHAP|DA-EPOCH|EPOCH|GemOx|GDP|HyperCVAD|bendamustine|FC)\b|\bBR\b regimen'   # rituximab / obinutuzumab regimens
+      - '\banti-?(PD-?L?1|CTLA-?4|HER2|EGFR|VEGF|CD20|TNF|IL-?\d+)\b( antibod\w*| mab)?|\bPD-?L?1 (inhibitor|antibod\w*|blockade)s?\b|checkpoint inhibitor'
+    description:
+      - 'monoclonal antibody|humanized antibody|human IgG\d? antibody|fully human antibody'
+    approvals: [purple_book, novel]
+
+  polyclonal_plasma:
+    family: antibodies_proteins
+    label: 'Plasma-derived and polyclonal products'
+    definition: 'Immunoglobulin (IVIG/SCIG), albumin, clotting-factor concentrates from plasma, hyperimmune globulins, antivenoms and anti-thymocyte globulin.'
+    name:
+      - '(factor [IVX]+a?|fibrinogen|plasminogen|von willebrand|prothrombin|antithrombin)\b[^;]{0,60}(\(human\)|, human)'   # approvals pass (2026-11-29)
+      - 'immun[eo][- ]?globulin|\bIVIG\b|\bSCIG\b|\bIgG\b replacement|albumin|plasma[- ]derived|convalescent plasma|hyperimmune|antivenom|antivenin|anti[- ]?thymocyte globulin|\bATG\b(?!-)|thymoglobulin|fibrinogen concentrate|prothrombin complex|\bPCC\b|C1[- ]esterase inhibitor|alpha[- ]?1[- ](antitrypsin|proteinase inhibitor)'
+    approvals: [purple_book]
+    note: 'Fresh frozen plasma and cryoprecipitate moved to exclude as blood components (flag: Josh).'
+
+  enzyme_toxin:
+    family: antibodies_proteins
+    label: 'Enzymes and toxins'
+    definition: 'Therapeutic enzymes (replacement, thrombolytic, oncology) and botulinum toxins.'
+    name:
+      - '\w+ase alfa\b|\w+ase beta\b|\w+(glucosidase|galsidase|glucerase|sulfase|plase|dornase|asparaginase|uricase|lipase|nidase)\b|pegloticase|rasburicase|hyaluronidase|collagenase|alteplase|tenecteplase|urokinase|streptokinase'
+      - 'botulinum|onabotulinum|abobotulinum|incobotulinum|prabotulinum|daxibotulinum|\bBoNT|Botox|Dysport|Xeomin'
+    approvals: [purple_book, novel]
+
+  hormone_cytokine:
+    family: antibodies_proteins
+    label: 'Hormones, cytokines and other proteins'
+    definition: 'Recombinant protein hormones (insulins, growth hormone, gonadotropins), interferons, interleukins, colony-stimulating factors, erythropoietins, clotting factors, and other therapeutic proteins not covered above.'
+    name:
+      - '\binsulins?\b|insulin (glargine|lispro|aspart|degludec|detemir|glulisine|icodec|efsitora)|Humalog|Novo ?Rapid|NovoLog|Lantus|Toujeo|Levemir|Tresiba|Apidra|Fiasp|Humulin|Novolin|Basaglar|Semglee|Afrezza|\blispro\b|glargine|degludec|detemir|glulisine'
+      - 'granulocyte[- ]colony|Merional|menotropins?|\bhMG\b|\bhp-?FSH\b|Gonal-?f|Menopur'
+      - 'antihemophilic factor \(recombinant|coagulation factor \w+ \(recombinant|\bADAMTS ?13\b'   # approvals pass (2026-11-29)
+      - 'growth hormone|\br?-?hGH\b|somatrogon|somapacitan|MOD-4023|Ovidrel|Ovitrelle|Pregnyl|NovoSeven|rFVIIa|andexanet|Andexxa|eflapegrastim|Rolontis'
+      - 'interferon|\bIFN|peginterferon|interleukin[- ]\d+\b|\w+leukin\b|\w+kinra\b(?<!icotrokinra)|\w+fermin\b|\brh[A-Z][A-Za-z0-9-]+|recombinant human \w+|\bhCG\b|chorionic gonadotropin|follitropin|\bFSH\b|thrombopoietin|\bTPO\b'
+      - '\w+grastim\b|\w+poetin\b|\w+tropin\b(?<!corticotropin)(?<!cosyntropin)|\w+plermin\b|\w+dermin\b|\w+octocog\b|\w+nonacog\b|\w+eptacog\b|\w+cog alfa\b|factor (VIII|IX|VIIa)|\bG-CSF\b|\bGM-CSF\b|erythropoietin|\bEPO\b'
+    approvals: [purple_book, novel]
+    note: '\w+tropin\b needs a precision check (somatropin is a protein; corticotropin is a peptide).'
+
+  # ---------------- Peptides ----------------
+  incretin_peptide:
+    family: peptides
+    label: 'Incretin peptides (GLP-1, GIP, glucagon, amylin)'
+    definition: 'Peptide agonists of incretin and related metabolic hormone receptors.'
+    name:
+      - '\bglucagon\b(?! receptor)|dasiglucagon|Baqsimi|Gvoke|Byetta|Bydureon|cotadutide|MEDI0382|\bLY3841136\b'
+      - '^glp-?1( ra| receptor agonists?| agonists?| analogues?)?$|\w+glutide\b(?<!teduglutide)|\w+enatide\b|tirzepatide|retatrutide|survodutide|mazdutide|pemvidutide|cagrilintide|\w+dutide\b|\w+lintide\b|\w+pramlintide\b|\bGLP-?1\b.*peptide'
+    approvals: [drugs_fda, novel]
+
+  other_peptide:
+    family: peptides
+    label: 'Other therapeutic peptides'
+    definition: 'Synthetic or recombinant peptides not covered above (somatostatin, GnRH and vasopressin analogs, antimicrobial and cyclic peptides).'
+    name:
+      - '\w+tide\b|\w+relin\b|\w+relix\b|\w+pressin\b|\w+tocin\b|\w+reotide\b|\w+fibatide\b|teriparatide|abaloparatide|\bpeptide\b|corticotropin|cosyntropin|tetracosactide|\bACTH\b|Acthar'
+      - 'icatibant|lucinactant|sinapultide|icotrokinra'   # approvals pass (2026-11-29)
+    approvals: [drugs_fda, novel]
+
+  # ---------------- Small molecules ----------------
+  degrader:
+    family: small_molecules
+    label: 'Targeted protein degraders'
+    definition: 'PROTACs and molecular glue degraders.'
+    name:
+      - 'PROTAC|molecular glue|\bdegrader\b|vepdegestrant|\w+degestrant\b|\w+domide\b(?<!thalidomide)(?<!lenalidomide)(?<!pomalidomide)'
+    description:
+      - 'PROTAC|protein degrader|molecular glue|targeted protein degradation'
+    approvals: [drugs_fda, novel]
+    note: 'Thalidomide-class IMiDs act as glues but are classed as conventional small molecules here (flag: Josh).'
+
+  small_molecule:
+    family: small_molecules
+    label: 'Small molecules'
+    definition: 'Conventional small-molecule drugs, including named cytotoxic chemotherapy regimens, drug classes named without a specific agent, vitamins and minerals.'
+    note: 'The description rule (tablet, capsule, small molecule) only runs for code-named drugs that no other pass classified; checked in the precision sample.'
+    name:
+      - '\w+(tinib|ciclib|parib|lisib|rafenib|zomib|metinib|degib|tegravir|previr|buvir|asvir|navir|ciclovir|vir)\b'
+      - '\w+(statin|sartan|pril|olol|dipine|prazole|tidine|floxacin|cillin|mycin|micin|cycline|azole|conazole|setron|triptan|gliptin|gliflozin|glitazone|lukast|dronate|parin|xaban|gatran|oxetine|apine|idone|azepam|azolam|barbital|caine|profen|coxib|olone|sone|nide)\b'
+      - '\bcef\w+|\w+caine?\b|\w+phosphamid\b|\w+toclax\b|artem\w+|\w+quine\b|\w+lumefantrine\b|liposom\w+|nicotine|cannabi\w+|\bCBD\b|\bTHC\b|\balcohol\b|\bethanol\b'
+      - '\bm?FOLF\w*|\bXELOX\b|\bCAPE?OX\b|\bSOX\b|\bCAPIRI\b|\bFOLFIRINOX\b|\bTAS-?102\b|\bCHOP\b|\bABVD\b|\bBEACOPP\b|\bTPF\b|\bGemCis\b|\bAC-T\b|\bTC\b chemo'
+      - '\b(RBV|LDV|SOF|VEL|TAF|TDF|FTC|EFV|DTG|3TC|ABC|AZT|NAC|MTX|5-?FU|ATRA|HCQ|ELX|TEZ|IVA|MMF|CsA|ASA|PPI|NSAIDs?|SGLT-?2i?|DPP-?4i?)\b'
+      - '\b(cortico)?steroids?\b|glucocorticoids?|antibiotics?|\bstatins?\b|\bopioids?\b|benzodiazepines?|antipsychotics?|antidepressants?|\bSSRIs?\b|bisphosphonates?|anticoagula\w+|antihypertensive|beta[- ]blockers?|aromatase inhibitors?|local an(a)?esthetics?|bronchodilat\w+|\bvit\.? ?[ABCDEK]\d?\b|\bMgSO4\b|\bUDCA\b|exparel|diuretics?|\w+ inhibitor tablets?|progesterone|estradiol|testosterone|melatonin|vitamin \w+|\b(N-?)?acetyl ?cysteine|magnesium sulph?ate|tranexamic|ketamine|dexmedetomidine|propofol|sevoflurane'
+    description:
+      - '\bsmall[- ]molecule\b|\b(tablets?|capsules?)\b|orally administered|kinase inhibitor'
+    approvals: [drugs_fda, novel]
+
+  # ---------------- Other biologics ----------------
+  microbiome:
+    family: other
+    label: 'Microbiome and live biotherapeutics'
+    definition: 'Fecal microbiota, defined bacterial consortia, live biotherapeutic products and probiotics registered as drugs (probiotics registered as dietary supplements are out of scope).'
+    name:
+      - 'probiotics?|lactobacill\w+|bifidobacter\w+|saccharomyces boulardii|fecal microbiota|faecal microbiota|\bFMT\b|microbiome|live biotherapeutic|bacterial consortium|\bLBP\b|Rebyota|Vowst|\bSER-\d+|\bVE\d{3}\b'
+    description:
+      - 'live biotherapeutic|fecal microbiota|bacterial consortium'
+    approvals: [purple_book]
+
+  phage:
+    family: other
+    label: 'Bacteriophage therapies'
+    definition: 'Bacteriophages used to treat bacterial infections.'
+    name:
+      - 'bacteriophage|\bphages?\b'
+    approvals: [purple_book]
+
+  extracellular_vesicle:
+    family: other
+    label: 'Exosomes and extracellular vesicles'
+    definition: 'Exosome and extracellular-vesicle products.'
+    name:
+      - 'exosom|extracellular vesicle|\bEVs\b|-EVs?\d*\b|\biEVs?\b|secretome'   # bare "EV" removed: enfortumab vedotin, estradiol valerate, "ev" (endovenous)
+    description:
+      - 'exosom|extracellular vesicle'
+    approvals: []
+
+  allergen:
+    family: other
+    label: 'Allergen immunotherapy'
+    definition: 'Allergen extracts and peanut, pollen or mite immunotherapy products.'
+    name:
+      - 'allergen|sublingual immunotherapy|\bSLIT\b|oral immunotherapy|\bOIT\b|Palforzia|house dust mite|pollen extract|grass (pollen|allergen)|Grazax|Grastek|Oralair|Odactra|Ragwitek|Acarizax|Actair|Dermatophagoides|\bDPT extract|parvalbumin'
+    approvals: [purple_book]
+
+  botanical:
+    family: other
+    label: 'Botanical and herbal products'
+    definition: 'Plant extracts, traditional Chinese medicine and other herbal preparations tested as drugs.'
+    name:
+      - 'aloe vera|propolis|curcumin|turmeric|ginseng|ginkgo|herbal|botanical|traditional Chinese medicine|\bTCM\b|decoction|granules? formula|\bextract\b|tang\b|\bwan\b|capsule of \w+ herb'
+    approvals: [drugs_fda]
+
+# MeSH fallback: first prefix match wins, checked top to bottom, against full-depth tree
+# numbers (round 2: the index was truncated to 4 levels, which made "chimeric antigen receptor"
+# catch every cell-surface receptor and "monoclonal antibody" catch all immunoglobulins).
+# type skip: the name is a target or a generic class, not a drug; MeSH says nothing.
+mesh_fallback:
+  - {prefix: 'D20.215.894', type: vaccine_other}                     # Vaccines
+  - {prefix: 'D12.776.124.486.485.114.125', type: bispecific}        # Antibodies, Bispecific
+  - {prefix: 'D12.776.124.790.651.114.134', type: bispecific}
+  - {prefix: 'D12.776.377.715.548.114.134', type: bispecific}
+  - {prefix: 'D12.776.124.790.651.114.580', type: adc}               # Immunoconjugates (incl. immunotoxins)
+  - {prefix: 'D12.776.377.715.548.114.580', type: adc}
+  - {prefix: 'D12.776.124.486.485.114.224', type: monoclonal_antibody}   # Antibodies, Monoclonal
+  - {prefix: 'D12.776.124.790.651.114.224', type: monoclonal_antibody}
+  - {prefix: 'D12.776.377.715.548.114.224', type: monoclonal_antibody}
+  - {prefix: 'D12.776.124.486.485', type: polyclonal_plasma}         # Immunoglobulins
+  - {prefix: 'D12.776.124.790.651', type: polyclonal_plasma}
+  - {prefix: 'D12.776.377.715.548', type: polyclonal_plasma}
+  - {prefix: 'D12.776.543.750.655.500', type: car_t}                 # Receptors, Chimeric Antigen
+  - {prefix: 'D12.776.543.750.705.816.824.150', type: car_t}
+  - {prefix: 'D12.776.826.387.500', type: car_t}
+  - {prefix: 'D12.776.543', type: skip}                              # Receptors: a target, not a drug
+  - {prefix: 'D13.695.578.424.224', type: aptamer}                   # Aptamers, Nucleotide
+  - {prefix: 'D13.150.480', type: aso}                               # Oligonucleotides, Antisense
+  - {prefix: 'D13.444.600.150.640', type: aso}
+  - {prefix: 'D13.695.578.424.480', type: aso}
+  - {prefix: 'D13.150.650.700', type: sirna}                         # RNA, Small Interfering
+  - {prefix: 'D13.444.735.150.700', type: sirna}
+  - {prefix: 'D13.444.735.790.552.875', type: sirna}
+  - {prefix: 'D13.695.578', type: other_oligo}                       # Polynucleotides (oligos, poly I:C)
+  - {prefix: 'D13.444', type: skip}                                  # Nucleic acids (DNA, RNA): not a drug type
+  - {prefix: 'D13.570', type: small_molecule}                        # Nucleosides (capecitabine, fludarabine)
+  - {prefix: 'D13.695', type: small_molecule}                        # Nucleotides
+  - {prefix: 'D08.811', type: enzyme_toxin}                          # Enzymes (skipped for "... inhibitor" names)
+  - {prefix: 'D20.215.784', type: botanical}                         # Plant preparations
+  - {prefix: 'D12.125', type: small_molecule}                        # Amino acids
+  - {prefix: 'D12.644.548.586.200', type: hormone_cytokine}          # Insulins
+  - {prefix: 'D12.644.276', type: hormone_cytokine}                  # Intercellular signaling peptides and proteins (cytokines, growth factors)
+  - {prefix: 'D12.644', type: other_peptide}                         # Peptides
+  - {prefix: 'D12.776', type: hormone_cytokine}                      # other proteins (coarse; flag)
+  - {prefix: 'D01', type: small_molecule}
+  - {prefix: 'D02', type: small_molecule}
+  - {prefix: 'D03', type: small_molecule}
+  - {prefix: 'D04', type: small_molecule}
+  - {prefix: 'D09', type: small_molecule}                            # carbohydrates (sugars; heparins are flagged)
+  - {prefix: 'D10', type: small_molecule}                            # lipids (fatty acids, steroids also sit in D04)

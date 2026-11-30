@@ -1,0 +1,135 @@
+# Milestone news feeds (ingest.news).
+#
+# Scope, from the discovery notes: milestones only. Approvals and regulatory actions, trial readouts,
+# clinical holds, deals and acquisitions, and new testing-product launches. No trade press, no commentary.
+#
+# Tiers:
+#   regulator  FDA's own feeds. Primary for approvals and safety actions.
+#   company    the sponsor's own newsroom or investor-relations feed. Primary for its own milestones.
+# A feed is listed only after a probe fetched it and parsed items from it (2026-11-30). Feeds that 404,
+# return HTML, or block an automated fetch are recorded at the bottom so the next pass does not retry
+# them blindly. Google News and other aggregators are not used: the site links to the original source.
+#
+# Each company feed names the sponsor group it belongs to (reference/sponsor_groups.yaml) where one
+# exists, so a headline can be read beside the trials that sponsor runs.
+
+feeds:
+  - id: fda_press
+    label: FDA press announcements
+    tier: regulator
+    url: https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml
+
+  - id: astrazeneca
+    label: AstraZeneca
+    tier: company
+    group: astrazeneca
+    url: https://www.astrazeneca.com/rss.xml
+  - id: lilly
+    label: Eli Lilly
+    tier: company
+    group: lilly
+    url: https://investor.lilly.com/rss/news-releases.xml
+  - id: regeneron
+    label: Regeneron
+    tier: company
+    url: https://investor.regeneron.com/rss/news-releases.xml
+  - id: vertex
+    label: Vertex
+    tier: company
+    url: https://investors.vrtx.com/rss/news-releases.xml
+  - id: amgen
+    label: Amgen
+    tier: company
+    url: https://investors.amgen.com/rss/news-releases.xml
+  - id: biogen
+    label: Biogen
+    tier: company
+    url: https://investors.biogen.com/rss/news-releases.xml
+  - id: legend
+    label: Legend Biotech
+    tier: company
+    url: https://investors.legendbiotech.com/rss/news-releases.xml
+  - id: incyte
+    label: Incyte
+    tier: company
+    group: incyte
+    url: https://investor.incyte.com/rss/news-releases.xml
+  - id: biontech
+    label: BioNTech
+    tier: company
+    url: https://investors.biontech.de/rss/news-releases.xml
+  - id: crispr_tx
+    label: CRISPR Therapeutics
+    tier: company
+    url: https://ir.crisprtx.com/rss/news-releases.xml
+  - id: intellia
+    label: Intellia Therapeutics
+    tier: company
+    url: https://ir.intelliatx.com/rss/news-releases.xml
+  - id: sarepta
+    label: Sarepta Therapeutics
+    tier: company
+    url: https://investorrelations.sarepta.com/rss/news-releases.xml
+  - id: ionis
+    label: Ionis Pharmaceuticals
+    tier: company
+    url: https://ir.ionis.com/rss/news-releases.xml
+  - id: iovance
+    label: Iovance Biotherapeutics
+    tier: company
+    url: https://ir.iovance.com/rss/news-releases.xml
+  - id: arcturus
+    label: Arcturus Therapeutics
+    tier: company
+    url: https://ir.arcturusrx.com/rss/news-releases.xml
+  - id: immunocore
+    label: Immunocore
+    tier: company
+    url: https://ir.immunocore.com/rss/news-releases.xml
+  - id: allogene
+    label: Allogene Therapeutics
+    tier: company
+    url: https://ir.allogene.com/rss/news-releases.xml
+  - id: fate
+    label: Fate Therapeutics
+    tier: company
+    url: https://ir.fatetherapeutics.com/rss/news-releases.xml
+  - id: ultragenyx
+    label: Ultragenyx
+    tier: company
+    url: https://ir.ultragenyx.com/rss/news-releases.xml
+  - id: regenxbio
+    label: REGENXBIO
+    tier: company
+    url: https://ir.regenxbio.com/rss/news-releases.xml
+  - id: solid_bio
+    label: Solid Biosciences
+    tier: company
+    url: https://investors.solidbio.com/rss/news-releases.xml
+
+# Probed 2026-11-30 and not usable. Status in brackets.
+unavailable:
+  - {id: fda_drugs, note: "parses, but it is a web-page update feed: its items are FDA database and guidance pages (\"Novel Drug Approvals for 2026\"), not news. Approvals come from the approvals layer instead"}
+  - {id: fda_biologics, note: "same: page updates, advisory-committee meeting pages and license lists, not news"}
+  - {id: roche, note: "no feed found [404 on /rss/media-releases.xml and /media/releases/rss]"}
+  - {id: novartis, note: "no feed found [404]"}
+  - {id: bms, note: "no feed found [404 on news.bms.com and investors.bms.com]"}
+  - {id: pfizer, note: "returns HTML, not a feed"}
+  - {id: merck_us, note: "empty feed"}
+  - {id: merck_kgaa, note: "blocks automated fetches [403]"}
+  - {id: sanofi, note: "no feed found [404]"}
+  - {id: gilead, note: "no feed found [404]"}
+  - {id: jnj, note: "no feed found [404]"}
+  - {id: gsk, note: "no feed found [404]"}
+  - {id: takeda, note: "no feed found [404]"}
+  - {id: astellas, note: "no feed found [404]"}
+  - {id: novo, note: "no feed found [404]"}
+  - {id: bayer, note: "blocks automated fetches [403]"}
+  - {id: daiichi, note: "no feed found [404]"}
+  - {id: otsuka, note: "no feed found [404]"}
+  - {id: innovent, note: "returns HTML, not a feed"}
+  - {id: moderna, note: "no feed found [404]"}
+  - {id: alnylam, note: "no feed found [404]"}
+  - {id: novavax, note: "no feed found [404]"}
+  - {id: agenus, note: "no feed found [404]"}
+  - {id: adaptimmune, note: "no feed found [404]"}

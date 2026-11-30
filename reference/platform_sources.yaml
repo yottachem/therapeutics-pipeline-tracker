@@ -1,0 +1,448 @@
+# Sources for the platforms layer (taxonomy/test_platforms.yaml). Drafted 2026-11-30.
+# Tiers: peer_reviewed = journal article; standards = pharmacopoeia, NIST, USP or regulator; preprint = not
+# peer reviewed, marked as such on the page; vendor = a company's own page or release, which supports only
+# that the product is offered for that test, never a comparison or a performance claim.
+#   pmcid: fetched as Europe PMC full text; url stays the article page a reader follows.
+#   fetch_url: fetched instead of url when the readable page and the machine-readable one differ.
+
+mccoll_2024:
+  title: Analytical characterization of full, intermediate, and empty AAV capsids
+  publisher: Gene Therapy
+  year: 2024
+  tier: peer_reviewed
+  pmcid: PMC11090809
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11090809/
+wagner_2023:
+  title: Quantification of Empty, Partially Filled and Full Adeno-Associated Virus Vectors Using Mass Photometry
+  publisher: International Journal of Molecular Sciences
+  year: 2023
+  tier: peer_reviewed
+  pmcid: PMC10341871
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10341871/
+colldepena_2022:
+  title: Electrophoresis-Mediated Characterization of Full and Empty Adeno-Associated Virus Capsids
+  publisher: ACS Omega
+  year: 2022
+  tier: peer_reviewed
+  pmcid: PMC9280930
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9280930/
+garg_2026:
+  title: Nanoneedle-Enabled Quantification of rAAV9 Capsid and Genome Integrity Reveals a Truncation Hotspot Locus in a 4.5 kb Transgene
+  publisher: bioRxiv
+  year: 2026
+  tier: preprint
+  url: https://www.biorxiv.org/content/10.64898/2026.03.03.709319v1.full
+cai_2021:
+  title: Establishment and validation of in-house cryopreserved CAR/TCR-T cell flow cytometry quality control
+  publisher: Journal of Translational Medicine
+  year: 2021
+  tier: peer_reviewed
+  pmcid: PMC8705121
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8705121/
+
+# Tranche 2 (2026-11-30): compendial safety tests and protein characterization.
+pinto_2015:
+  title: Application of the BacT/ALERT 3D system for sterility testing of injectable products
+  publisher: Brazilian Journal of Microbiology
+  year: 2015
+  tier: peer_reviewed
+  pmcid: PMC4568852
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4568852/
+smulders_2012:
+  title: 'Contamination of nanoparticles by endotoxin: evaluation of different test methods'
+  publisher: Particle and Fibre Toxicology
+  year: 2012
+  tier: peer_reviewed
+  pmcid: PMC3546036
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3546036/
+bolden_2020:
+  title: Comparison of LAL and rFC Assays. Participation in a Proficiency Test Program between 2014 and 2019
+  publisher: Microorganisms
+  year: 2020
+  tier: peer_reviewed
+  pmcid: PMC7143553
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7143553/
+dabrazhynetskaya_2020:
+  title: A Rapid and Sensitive Nucleic Acid Amplification Technique for Mycoplasma Screening of Cell Therapy Products
+  publisher: Molecular Therapy Methods and Clinical Development
+  year: 2020
+  tier: peer_reviewed
+  pmcid: PMC7044503
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7044503/
+nubling_2011:
+  title: 'Evaluation of three commercial kits for mycoplasma NAT assays: selection and quality improvement'
+  publisher: BMC Proceedings
+  year: 2011
+  tier: peer_reviewed
+  pmcid: PMC3284942
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3284942/
+yu_2020:
+  title: High-Throughput Analysis of Fluorescently Labeled N-Glycans Derived from Biotherapeutics Using an Automated LC-MS-Based Solution
+  publisher: SLAS Technology
+  year: 2020
+  tier: peer_reviewed
+  pmcid: PMC7372583
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7372583/
+astral_2026:
+  title: Quantitative Host Cell Protein Analysis of Antibody-Based Protein Therapeutics Using the Orbitrap Astral Mass Spectrometer
+  publisher: Journal of the American Society for Mass Spectrometry
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC13154345
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13154345/
+hlx01_2019:
+  title: Physicochemical and functional assessments demonstrating analytical similarity between rituximab biosimilar HLX01 and the MabThera
+  publisher: mAbs
+  year: 2019
+  tier: peer_reviewed
+  pmcid: PMC6512903
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6512903/
+chen_adc_2019:
+  title: Application of triple quadrupole mass spectrometry for the characterization of antibody-drug conjugates
+  publisher: Analytical and Bioanalytical Chemistry
+  year: 2019
+  tier: peer_reviewed
+  pmcid: PMC6470114
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6470114/
+
+# Tranche 3 (2026-11-30): potency, copy number and titer, mRNA attributes, particle size.
+unitc_2026:
+  title: 'Harmonisation of quality control tests for academic production of CAR-T cells: a position paper from the WP-bioproduction of the UNITC consortium'
+  publisher: Bone Marrow Transplantation
+  year: 2025
+  tier: peer_reviewed
+  pmcid: PMC12401719
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12401719/
+potency_atmp:
+  title: Potency assays and biomarkers for cell-based advanced therapy medicinal products
+  publisher: Frontiers in Immunology
+  year: 2023
+  tier: peer_reviewed
+  pmcid: PMC10288881
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10288881/
+vcn_titer:
+  title: Universal ddPCR-based assay for the determination of lentivirus infectious titer and lenti-modified cell vector copy number
+  publisher: Molecular Therapy Methods and Clinical Development
+  year: 2023
+  tier: peer_reviewed
+  pmcid: PMC10568280
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10568280/
+vcn_multi:
+  title: Detection and quantification of integrated vector copy number by multiplex droplet digital PCR in dual-transduced CAR T cells
+  publisher: Molecular Therapy Methods and Clinical Development
+  year: 2023
+  tier: peer_reviewed
+  pmcid: PMC10445099
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10445099/
+mrna_lc_2025:
+  title: Characterisation and analysis of mRNA critical quality attributes using liquid chromatography based methods
+  publisher: Journal of Chromatography A
+  year: 2025
+  tier: peer_reviewed
+  pmcid: PMC11855904
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11855904/
+lnp_size:
+  title: The Internal Nanostructure of Lipid Nanoparticles Influences Their Diverse Cellular Uptake Pathways
+  publisher: Small
+  year: 2025
+  tier: peer_reviewed
+  pmcid: PMC12508709
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12508709/
+avd_ngs_2026:
+  title: 'Report of the fourth conference on next-generation sequencing (NGS) for adventitious virus detection in biologics for humans and animals: Validation and implementation of NGS'
+  publisher: Biologicals
+  year: 2025
+  tier: peer_reviewed
+  pmcid: PMC12720287
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12720287/
+ipsc_stab_2025:
+  title: Comprehensive assessment of the genomic stability of human induced pluripotent stem cells for clinical applications
+  publisher: Stem Cell Research and Therapy
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC13137665
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13137665/
+ada_platforms:
+  title: Evaluation of Multiple Immunoassay Technology Platforms to Select the Anti-Drug Antibody Assay Exhibiting the Most Appropriate Drug and Target Tolerance
+  publisher: Journal of Immunology Research
+  year: 2016
+  tier: peer_reviewed
+  pmcid: PMC4868908
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4868908/
+ei_icpms:
+  title: 'Elemental Impurities in Pediatric Calcium Carbonate Preparations: High Throughput Quantification and Risk Assessment'
+  publisher: Frontiers in Chemistry
+  year: 2021
+  tier: peer_reviewed
+  pmcid: PMC8173443
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8173443/
+ei_icap:
+  title: Application of ICH Guidelines for the Assessment and Control of Elemental Impurities in Parecoxib Sodium by Graphite-Digestion and ICP-MS
+  publisher: International Journal of Analytical Chemistry
+  year: 2022
+  tier: peer_reviewed
+  pmcid: PMC9433241
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9433241/
+psma_dosi:
+  title: Intra-therapeutic dosimetry of [177Lu]Lu-PSMA-617 in low-volume hormone-sensitive metastatic prostate cancer patients and correlation with treatment outcome
+  publisher: European Journal of Nuclear Medicine and Molecular Imaging
+  year: 2021
+  tier: peer_reviewed
+  pmcid: PMC8803803
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8803803/
+star_ge_2026:
+  title: Protocol for comprehensive genotyping of nuclease, base, and prime editing outcomes using CleanFinder
+  publisher: STAR Protocols
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC13745738
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13745738/
+aav_isa_2026:
+  title: Development of a Novel Method to Detect AAV Vector Integration
+  publisher: Viruses
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC13030484
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13030484/
+lv_scd_2026:
+  title: Clinical outcomes of lentiviral vector gene therapy for sickle cell disease
+  publisher: Blood Advances
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC13383218
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13383218/
+resid_ipsc_2020:
+  title: Robust detection of undifferentiated iPSC among differentiated cells
+  publisher: Scientific Reports
+  year: 2020
+  tier: peer_reviewed
+  pmcid: PMC7314783
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7314783/
+pdna_cge_2025:
+  title: Rapid quantitative analysis of double-stranded plasmid DNA with capillary gel electrophoresis for applications in quality control and radiation research
+  publisher: Scientific Reports
+  year: 2025
+  tier: peer_reviewed
+  pmcid: PMC11707330
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11707330/
+ivt_analytics_2026:
+  title: 'In-process analytics for IVT mRNA manufacturing: from process understanding to advanced process control'
+  publisher: Frontiers in Bioengineering and Biotechnology
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC13013469
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13013469/
+adc_lcms_2026:
+  title: An Overview of Liquid Chromatography-Mass Spectrometry (LC-MS) Methods for the Quantification of Antibody-Drug Conjugates
+  publisher: Biomedical Chromatography
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC12780488
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12780488/
+crb701_2026:
+  title: 'CRB-701: A Second-generation Nectin-4-Targeted Antibody-Drug Conjugate with Optimized Stability and Pharmacokinetics for the Treatment of Solid Tumors'
+  publisher: Cancer Research Communications
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC13576400
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13576400/
+tdm_lcms_2025:
+  title: LC-MS/MS Method Development and Validation for Clinical Pharmacokinetics and Therapeutic Drug Monitoring of Potassium-Competitive Acid Blocker Vonoprazan-Based Triple Therapy for H. pylori in Human Plasma
+  publisher: Pharmaceuticals
+  year: 2025
+  tier: peer_reviewed
+  pmcid: PMC12567155
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12567155/
+vnx_lcms_2026:
+  title: 'Simultaneous Determination of Venetoclax and Posaconazole in Human Plasma by UPLC-MS/MS: Application to Therapeutic Drug Monitoring in Acute Myeloid Leukemia Patients'
+  publisher: Drug Design, Development and Therapy
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC13000755
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13000755/
+gyrolab_pk_2026:
+  title: Application of Gyrolab, an Automated Microfluidic System, to Regulated Bioanalysis of a Therapeutic Antibody in Monkey Serum
+  publisher: ACS Omega
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC12809548
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12809548/
+bvz_lba_2026:
+  title: 'Bioanalytical methods for quantification of Bevacizumab in human serum: ELISA versus MSD'
+  publisher: Biochemistry and Biophysics Reports
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC12874434
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12874434/
+cobas_lba_2026:
+  title: Implementation of the fully automated diagnostic immunoanalyzer cobas e411 in the bioanalytical laboratory - Lessons learnt
+  publisher: Bioanalysis
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC12997977
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12997977/
+tracking_seq2_2026:
+  title: Ultra-sensitive profiling of CRISPR-Cas off-target effects with Tracking-seq2
+  publisher: Nature Communications
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC13558771
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13558771/
+rcaav_qpcr_2025:
+  title: Development of cell-based assay for detecting replication-competent adeno-associated virus by qPCR
+  publisher: Molecular Therapy Methods and Clinical Development
+  year: 2025
+  tier: peer_reviewed
+  pmcid: PMC12329522
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12329522/
+cart_kinetics_2026:
+  title: CAR T-cell Kinetics, Persistence, and Clinical Outcomes in Adult Patients with Relapsed/Refractory B-cell ALL Treated with Obecabtagene Autoleucel in the FELIX Study
+  publisher: Cancer Research Communications
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC13370329
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13370329/
+cart_enrich_2026:
+  title: Magnetic enrichment-coupled flow cytometry for highly sensitive detection of persistent CAR-T cells in spiked and clinical peripheral blood samples
+  publisher: Frontiers in Immunology
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC13731331
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13731331/
+nab_assays_2026:
+  title: Reconciliation of titer differences between SARS-CoV-2 neutralizing antibody assays
+  publisher: Journal of Virology
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC13595964
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13595964/
+hbv_vax_2026:
+  title: Immune Profiles Elicited by Different HBV Vaccine Modalities and Their Associations with Serological and Intrahepatic Viral Outcomes
+  publisher: International Journal of Molecular Sciences
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC13664768
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13664768/
+ga_fapi_2026:
+  title: 'Fully automated [68Ga]Ga-FAPI-46 radiosynthesis using GalliAd generator and MiniAIO synthesizer: development and validation for PET imaging of fibroblast activation protein'
+  publisher: EJNMMI Radiopharmacy and Chemistry
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC13774321
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13774321/
+ad_shed_2025:
+  title: Method validation and assessment of the biodistribution and shedding for adenovirus vector-based vaccine using qPCR and dPCR
+  publisher: Molecular Therapy Methods and Clinical Development
+  year: 2025
+  tier: peer_reviewed
+  pmcid: PMC12395528
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12395528/
+donor_nat_2026:
+  title: 'Improved Safety of Nucleic Acid Amplification Technology Combined With Serological Tests for Screening Blood Donors: A Systematic Review and Meta-Analysis'
+  publisher: Reviews in Medical Virology
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC12924692
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12924692/
+donor_sero_2026:
+  title: Comparing specificity and seroconversion sensitivity among major blood screening assays for human immunodeficiency virus and viral hepatitis
+  publisher: Vox Sanguinis
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC13253053
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13253053/
+neoantigen_2025:
+  title: ImmuniT Platform for Improved Neoantigen Prediction in Lung Cancer
+  publisher: Vaccines
+  year: 2025
+  tier: peer_reviewed
+  pmcid: PMC12474151
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12474151/
+phage_wgs_2026:
+  title: Complete genome sequence of Escherichia coli phage vB_EcoP_EcoN5 isolated from Magdalena River, Atlantico, Colombia
+  publisher: Microbiology Resource Announcements
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC13248719
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13248719/
+vav1_glue_2026:
+  title: Leveraging high-throughput proteomics and AI-based protein folding to accelerate VAV1 molecular glue discovery
+  publisher: Nature Communications
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC13661599
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13661599/
+botanical_id_2026:
+  title: Compendial Perspectives on Botanical Identity Testing
+  publisher: Journal of Natural Products
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC12954745
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12954745/
+allergen_std_2021:
+  title: The History, Present and Future of Allergen Standardization in the United States and Europe
+  publisher: Frontiers in Immunology
+  year: 2021
+  tier: peer_reviewed
+  pmcid: PMC8477030
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8477030/
+mp_aav_2025:
+  title: Mass photometry as a robust method for characterizing adeno-associated virus critical quality attributes in gene therapy vector
+  publisher: Molecular Therapy Nucleic Acids
+  year: 2025
+  tier: peer_reviewed
+  pmcid: PMC12271428
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12271428/
+msc_identity_2026:
+  title: Comparative Study of Mesenchymal Stem Cell Identity and Chondrogenic Differentiation Capacity of Human Nucleus Pulposus, Adipose and Bone Marrow Tissues Derived Mesenchymal Stem Cells
+  publisher: Tissue Engineering and Regenerative Medicine
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC13620031
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13620031/
+
+# Depth pass (2026-11-30): cross-validated replacement for vendor-only cell-counter evidence.
+luna_count_2026:
+  title: Validation of an automated total and viable cell counting for GMP-compliant production of human bone marrow mesenchymal stromal cells
+  publisher: Biotechnology Reports
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC13453019
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13453019/
+
+# Tranche 8 (2026-11-30): depth pass, the four tests that had no product on any method row.
+hptlc_gelsemium_2026:
+  title: Integration of an iterative factor into a validated HPTLC method for quantification of koumine in the toxic plant Gelsemium elegans Benth
+  publisher: Frontiers in Pharmacology
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC13226991
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13226991/
+usp_mate_2026:
+  title: 'USP Standards for Dietary Ingredients Derived from Mate and Guayusa Leaves: A Quality by Design Approach to Method Development and Validation'
+  publisher: ACS Omega
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC13737835
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13737835/
+feld7_ige_2025:
+  title: Evaluation of Inhibitory Activity of Novel Monoclonal Antibodies Against Cat Allergen Fel d 7 and Their Application to Analyse Allergen Extracts
+  publisher: Scandinavian Journal of Immunology
+  year: 2025
+  tier: peer_reviewed
+  pmcid: PMC12449780
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12449780/
+psma_elig_2026:
+  title: 'Imaging and Clinical Correlates of [177Lu]Lu-PSMA PET-Defined Eligibility in De Novo Metastatic Prostate Cancer'
+  publisher: Biomedicines
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC13509732
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13509732/
+potency_lnp_2026:
+  title: Rapid assessment of immune effector cell-mediated cytotoxicity using mRNA lipid nanoparticles
+  publisher: Frontiers in Immunology
+  year: 2026
+  tier: peer_reviewed
+  pmcid: PMC13199253
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13199253/

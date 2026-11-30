@@ -1,0 +1,92 @@
+# Tests catalog for the tests layer. Drafted 2026-11-29; Josh reviews.
+# One entry per test a drug type can require. taxonomy/test_needs.yaml says which drug types need
+# which test, each with a cited source and verbatim quote.
+#   label:   what the page shows
+#   method:  method group (methods below); the page groups tests by it
+#   tracker: lifesci-tools-tracker technology IDs this test drives demand for, only where that technology
+#            is the usual method (empty for ELISA/MSD ligand-binding assays, HPLC, compendial microbiology;
+#            affinity_proteomics there means Olink/SomaScan-type platforms, not ELISA)
+#   note:    the attribute measured, when the label alone is not enough
+
+methods:
+  sequencing: Sequencing
+  pcr: PCR
+  flow: Flow cytometry
+  mass_spec: Mass spectrometry
+  chromatography: Chromatography and electrophoresis
+  binding: Ligand-binding and immunoassays
+  cell_assay: Cell-based assays
+  microbiology: Microbiology and compendial safety tests
+  imaging: Imaging
+  particle: Particle and physical characterization
+  elemental: Elemental analysis
+
+tests:
+  # Sequencing
+  sequence_identity: {label: "Sequence identity (full vector, plasmid or construct)", method: sequencing, tracker: [short_read_ngs, long_read_sequencing]}
+  off_target_editing: {label: Off-target editing analysis, method: sequencing, tracker: [short_read_ngs, long_read_sequencing]}
+  on_target_editing: {label: On-target editing efficiency, method: sequencing, tracker: [short_read_ngs, qpcr_dpcr]}
+  integration_site: {label: Integration site analysis, method: sequencing, tracker: [short_read_ngs, long_read_sequencing]}
+  tumor_sequencing: {label: Tumor and normal sequencing for neoantigen selection, method: sequencing, tracker: [short_read_ngs]}
+  strain_genome: {label: Whole-genome sequencing of strain or phage, method: sequencing, tracker: [short_read_ngs, long_read_sequencing]}
+  genomic_stability: {label: Karyotype and genomic stability, method: sequencing, tracker: [short_read_ngs]}
+  adventitious_ngs: {label: Adventitious virus detection (including NGS), method: sequencing, tracker: [short_read_ngs, qpcr_dpcr]}
+
+  # PCR
+  vector_genome_titer: {label: Vector genome titer, method: pcr, tracker: [qpcr_dpcr]}
+  vector_copy_number: {label: Vector copy number per cell, method: pcr, tracker: [qpcr_dpcr]}
+  replication_competent_virus: {label: "Replication-competent virus (RCA, RCR, RCL)", method: pcr, tracker: [qpcr_dpcr], note: cell culture amplification with PCR or other readout}
+  shedding_biodistribution: {label: Shedding and biodistribution, method: pcr, tracker: [qpcr_dpcr]}
+  cellular_kinetics: {label: Cell persistence and expansion in patients, method: pcr, tracker: [qpcr_dpcr, flow_cytometry]}
+  residual_dna: {label: Residual host-cell or plasmid DNA, method: pcr, tracker: [qpcr_dpcr]}
+  mycoplasma: {label: Mycoplasma, method: microbiology, tracker: [qpcr_dpcr], note: culture or nucleic acid amplification}
+  donor_viral_markers: {label: "Donor and plasma-pool viral markers (HIV, HBV, HCV)", method: pcr, tracker: [qpcr_dpcr], note: serology plus nucleic acid testing}
+
+  # Flow cytometry
+  cell_identity_phenotype: {label: Cell identity and phenotype (surface markers), method: flow, tracker: [flow_cytometry]}
+  transgene_expression: {label: Transgene or CAR expression, method: flow, tracker: [flow_cytometry]}
+  viability_count: {label: Viable cell count and viability, method: flow, tracker: [flow_cytometry]}
+  residual_undifferentiated: {label: Residual undifferentiated or unwanted cells, method: flow, tracker: [flow_cytometry, qpcr_dpcr]}
+
+  # Mass spectrometry
+  primary_structure: {label: Primary structure and post-translational modifications, method: mass_spec, tracker: [ms_proteomics], note: peptide mapping by LC-MS}
+  glycan_profile: {label: Glycosylation profile, method: mass_spec, tracker: [], note: released-glycan LC or LC-MS; glycomics is outside the tracker's proteomics scope}
+  host_cell_protein: {label: Host-cell protein impurities, method: mass_spec, tracker: [ms_proteomics], note: "usually ELISA, increasingly LC-MS"}
+  drug_antibody_ratio: {label: Drug-to-antibody ratio and conjugation sites, method: mass_spec, tracker: [ms_proteomics]}
+  proteome_selectivity: {label: Proteome-wide degradation selectivity, method: mass_spec, tracker: [ms_proteomics]}
+  pk_lcms: {label: Drug concentrations in patients by LC-MS, method: mass_spec, tracker: []}
+
+  # Chromatography and electrophoresis
+  purity_impurities: {label: Purity and related impurities, method: chromatography, tracker: []}
+  aggregates_variants: {label: "Aggregates, fragments and charge variants", method: chromatography, tracker: []}
+  free_payload: {label: Unconjugated payload or free drug, method: chromatography, tracker: []}
+  rna_integrity: {label: "RNA integrity, capping and poly(A) tail", method: chromatography, tracker: []}
+  plasmid_topology: {label: Plasmid supercoiled form, method: chromatography, tracker: []}
+  fingerprint: {label: Chemical fingerprint of a complex mixture, method: chromatography, tracker: []}
+  radiochemical_purity: {label: Radiochemical identity and purity, method: chromatography, tracker: []}
+
+  # Ligand-binding and immunoassays
+  ada: {label: Anti-drug antibodies (immunogenicity), method: binding, tracker: []}
+  neutralizing_antibody: {label: Neutralizing antibodies, method: cell_assay, tracker: []}
+  pk_lba: {label: Drug concentrations in patients by ligand-binding assay, method: binding, tracker: []}
+  immune_response: {label: Vaccine immune response (antibody and T-cell), method: binding, tracker: [flow_cytometry]}
+  allergen_potency: {label: Allergen content and IgE-binding potency, method: binding, tracker: []}
+
+  # Cell-based assays
+  potency: {label: Potency (biological activity), method: cell_assay, tracker: []}
+  infectious_titer: {label: Infectious titer, method: cell_assay, tracker: []}
+
+  # Microbiology
+  sterility: {label: Sterility, method: microbiology, tracker: []}
+  endotoxin: {label: Endotoxin, method: microbiology, tracker: []}
+
+  # Imaging
+  patient_selection_imaging: {label: Target imaging to select patients, method: imaging, tracker: []}
+  dosimetry: {label: Radiation dosimetry, method: imaging, tracker: []}
+
+  # Particle and physical
+  full_empty_ratio: {label: Full-to-empty particle ratio, method: particle, tracker: []}
+  particle_characterization: {label: "Particle size, number and morphology", method: particle, tracker: []}
+
+  # Elemental
+  elemental_impurities: {label: Elemental impurities, method: elemental, tracker: []}

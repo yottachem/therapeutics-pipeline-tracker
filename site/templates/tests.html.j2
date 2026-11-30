@@ -1,0 +1,41 @@
+{% extends "base.html.j2" %}
+{% block title %}Tests{% endblock %}
+{% block description %}The tests each drug type needs, grouped by method, with the drug types each test is cited for.{% endblock %}
+{% block body %}
+<h1>Tests</h1>
+<p class="lede">{{ summary.tests }} tests, each cited for one or more drug types by a published source ({{ summary.test_sources }} sources: regulatory guidance first, then consensus statements and peer-reviewed reviews where no guidance covers the drug type).</p>
+<p class="sub">Platforms: for all {{ summary.platform_tests }} tests, the methods that measure the test and the commercial products that run each method ({{ summary.platform_products }} products over {{ summary.platform_sources }} sources). A product is listed only where a source names it for that test, the same rule for every vendor, and each one shows its source and the quoted words. Products are instruments, kits and assays. The source is an independent one wherever it exists; a product that rests on the vendor's own page carries a <b>Self-reported</b> chip. This is not a ranking and not a complete market list.</p>
+<div class="search" role="search"><input type="search" placeholder="Search a drug type, test or biomarker" aria-label="Search a drug type, test or biomarker" autocomplete="off"><ul hidden></ul></div>
+{% for method, group in tests.values() | groupby("method") %}
+<h2>{{ method }}</h2>
+<div class="tw"><table>
+  <thead><tr><th>Test</th><th>Cited for</th><th class="wide">Methods and platforms</th><th>Technology page</th></tr></thead>
+  <tbody>
+  {% for x in group | sort(attribute="label") %}
+  <tr id="{{ x.id }}">
+    <td>{{ x.label }}{% if x.note %}<br><span class="muted">{{ x.note }}</span>{% endif %}</td>
+    <td class="cited">{% for k in x.types[:4] %}<a href="{{ k }}.html#tests">{{ types[k].label }}</a>{{ ", " if not loop.last or x.types | length > 4 }}{% else %}<span class="muted">–</span>{% endfor %}
+      {% if x.types | length > 4 %}<details><summary>{{ x.types | length - 4 }} more</summary>
+        {% for k in x.types[4:] %}<a href="{{ k }}.html#tests">{{ types[k].label }}</a>{{ ", " if not loop.last }}{% endfor %}</details>{% endif %}</td>
+    <td>
+      {% for m in x.platforms %}
+      <div class="plat"><b>{{ m.label }}</b>
+        <details><summary>{{ m.source.publisher or m.source.title }}{% if m.source.year %} {{ m.source.year }}{% endif %}{% if m.source.tier == "preprint" %} (preprint){% endif %}</summary>
+          <p class="q">"{{ m.source.quote }}" <a href="{{ m.source.url }}">{{ m.source.title }}</a></p></details>
+        {% for pr in m.products %}
+        <div class="prod">{{ pr.vendor }} {{ pr.name }}{% if pr.self_reported %} <span class="flag sr">Self-reported</span>{% endif %}
+          <details><summary>Source{% if pr.self_reported %}: the vendor's own page{% elif pr.source.tier == "preprint" %}: preprint{% endif %}</summary>
+            <p class="q">"{{ pr.source.quote }}" <a href="{{ pr.source.url }}">{{ pr.source.title }}</a></p></details>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}<span class="muted">Not researched yet</span>{% endfor %}
+    </td>
+    <td>{% for tk in x.tracker %}<a class="src" href="{{ lifesci }}{{ tk }}.html">{{ tracker_labels[tk] }}</a> {% else %}<span class="muted">–</span>{% endfor %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endfor %}
+<p class="note-p">Technology pages are on the Life Science Tools Tracker, linked only where that technology is the usual method for the test.</p>
+{% endblock %}

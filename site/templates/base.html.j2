@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block title %}{% endblock %} · Therapeutics Pipeline Tracker</title>
+<meta name="description" content="{% block description %}Industry clinical trials by drug type, the tests each drug type needs, and the companion diagnostics that select patients.{% endblock %}">
+{% if preview %}<meta name="robots" content="noindex">{% endif %}
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Instrument spec sheet: ruled sections, mono figures, one indigo accent per chart and gray for the rest.
+   Tokens are redefined for dark mode; charts read them through classes. */
+:root { --bg:#f5f4ef; --surface:#fdfcf8; --fg:#1c1f26; --muted:#5d6370; --line:#cdd0d6; --grid:#e4e5e8; --tint:#e6e8ef;
+  --s1:#2f4ba0; --s2:#c2571a; --s3:#2f7d5b; --s4:#8a4f9e; --g:#a6abb5; --part:rgba(47,75,160,.07);
+  --c0:#dfe4f2; --c1:#b5c1e4; --c2:#8597d0; --c3:#566eba; --c4:#2f4ba0;
+  --font-display:"Newsreader",Georgia,serif; --font-body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --font-data:"IBM Plex Mono",ui-monospace,Menlo,monospace; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#13151a; --surface:#1a1d23; --fg:#e7e8ec; --muted:#9ba1ad;
+  --line:#343843; --grid:#262a32; --tint:#20242d; --s1:#8ea6f0; --s2:#f0965a; --s3:#6cc59b; --s4:#c99ade; --g:#5d6370; --part:rgba(142,166,240,.09);
+  --c0:#2a3150; --c1:#3a4a82; --c2:#5468b0; --c3:#7189d6; --c4:#9fb4f5; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#13151a; --surface:#1a1d23; --fg:#e7e8ec; --muted:#9ba1ad; --line:#343843; --grid:#262a32; --tint:#20242d;
+  --s1:#8ea6f0; --s2:#f0965a; --s3:#6cc59b; --s4:#c99ade; --g:#5d6370; --part:rgba(142,166,240,.09);
+  --c0:#2a3150; --c1:#3a4a82; --c2:#5468b0; --c3:#7189d6; --c4:#9fb4f5; color-scheme: dark; }
+* { box-sizing: border-box; } html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 var(--font-body); }
+a { color: var(--s1); } a:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+.preview { background: var(--s2); color: #fff; font: 500 12px/1 var(--font-data); text-transform: uppercase; letter-spacing: .08em; padding: 7px 16px; text-align: center; }
+.nav { background: var(--surface); border-bottom: 2px solid var(--fg); }
+.nav-in { max-width: 1120px; margin: 0 auto; padding: 0 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-height: 52px; }
+.brand { font: 600 20px/1 var(--font-display); color: var(--fg); text-decoration: none; margin-right: auto; }
+.nav a.l { color: var(--muted); text-decoration: none; font-size: 14px; padding-block: 14px; }
+.nav a.l:hover, .nav a.l[aria-current="page"] { color: var(--fg); }
+main { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
+h1 { font: 400 clamp(30px, 4.6vw, 44px)/1.08 var(--font-display); letter-spacing: -.01em; margin: 8px 0 10px; text-wrap: balance; }
+h2 { font: 600 24px/1.2 var(--font-display); margin: 36px 0 6px; padding-top: 10px; border-top: 2px solid var(--fg); }
+h3 { font: 600 18px/1.25 var(--font-display); margin: 20px 0 4px; }
+.lede { font: 400 19px/1.5 var(--font-display); max-width: 66ch; margin: 0 0 8px; }
+.sub, .note-p { color: var(--muted); font-size: 13.5px; max-width: 80ch; margin: 4px 0 8px; }
+.pill { display: inline-block; font: 500 11px/1 var(--font-data); text-transform: uppercase; letter-spacing: .07em; padding: 4px 8px; border: 1px solid var(--fg); }
+.flag { display: inline-block; font: 500 10.5px/1 var(--font-data); text-transform: uppercase; letter-spacing: .06em; padding: 3px 6px; border: 1px solid var(--s2); color: var(--s2); }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); border: 1px solid var(--fg); background: var(--surface); margin: 14px 0 4px; }
+.fig { padding: 10px 14px; border-right: 1px dashed var(--line); border-bottom: 1px dashed var(--line); }
+.fig b { display: block; font: 500 22px/1.2 var(--font-data); font-variant-numeric: tabular-nums; }
+.fig span { font-size: 12.5px; color: var(--muted); }
+.cw { overflow-x: auto; } .cw .chart { min-width: 600px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 8px 28px; }
+.chart { width: 100%; height: auto; display: block; overflow: visible; margin: 6px 0; }
+.chart .grid { stroke: var(--grid); stroke-width: 1; } .chart .grid.zero { stroke: var(--muted); }
+.chart .tick, .chart .note, .chart .axis { font: 11px var(--font-data); fill: var(--muted); }
+.chart .axis { font-size: 12px; fill: var(--fg); }
+.chart .partial { fill: var(--part); }
+.chart .ln { fill: none; stroke-width: 2; stroke-linejoin: round; } .chart .ln.dash { stroke-dasharray: 3 3; }
+.chart .s-1 { stroke: var(--s1); } .chart .s-2 { stroke: var(--s2); } .chart .s-3 { stroke: var(--s3); } .chart .s-4 { stroke: var(--s4); }
+.chart .s-g { stroke: var(--g); stroke-width: 1.2; }
+.chart .pt-open { fill: var(--surface); stroke-width: 1.5; }
+.chart .end { font: 500 11.5px var(--font-data); } .chart .end .v { font-weight: 400; fill: var(--muted); }
+.chart .s-1-t { fill: var(--s1); } .chart .s-2-t { fill: var(--s2); } .chart .s-3-t { fill: var(--s3); } .chart .s-4-t { fill: var(--s4); } .chart .s-g-t { fill: var(--muted); }
+.chart .bar { fill: var(--s1); } .chart .bar.part { fill: var(--g); }
+td.wide { min-width: 15em; }
+.toc { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 4px 0 8px; font: 500 13.5px var(--font-body); }
+.toc a { text-decoration: none; } .toc a:hover { text-decoration: underline; }
+h2[id] { scroll-margin-top: 16px; }
+.src { font: 10.5px var(--font-data); color: var(--muted); border: 1px solid var(--grid); border-radius: 3px; padding: 0 3px; white-space: nowrap; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; color: var(--muted); align-items: center; margin: 4px 0; }
+.key i { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--fg); vertical-align: -2px; margin-right: 1px; }
+.tw { overflow-x: auto; margin: 8px 0 4px; }
+table { border-collapse: collapse; font-size: 13.5px; background: var(--surface); border: 1px solid var(--fg); min-width: 100%; }
+th, td { padding: 7px 10px; border-bottom: 1px dashed var(--line); text-align: left; vertical-align: top; }
+th { font: 500 11px/1.25 var(--font-data); text-transform: uppercase; letter-spacing: .05em; background: var(--tint); border-bottom: 1px solid var(--fg); }
+td.n, th.n { text-align: right; font-family: var(--font-data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.fam td { font: 500 11px var(--font-data); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--bg); }
+.spark { width: 120px; height: 30px; display: block; } .spark .ln { fill: none; stroke-width: 1.6; } .spark .s-1 { stroke: var(--s1); } .spark .pt { fill: var(--s1); stroke: none; }
+.pending { border: 1px dashed var(--s2); padding: 10px 14px; color: var(--muted); font-size: 14px; max-width: 80ch; }
+.prose { max-width: 72ch; } .prose p, .prose li { margin: 6px 0; } .prose ul { padding-left: 20px; }
+details { margin: 6px 0; } summary { cursor: pointer; color: var(--s1); font-size: 14px; }
+ol.fn { font-size: 13px; color: var(--muted); padding-left: 20px; max-width: 86ch; }
+.foot { border-top: 1px dashed var(--line); }
+.foot-in { max-width: 1120px; margin: 0 auto; padding: 16px 16px 28px; font-size: 12.5px; color: var(--muted); display: grid; gap: 4px; }
+.foot a { color: inherit; }
+@media (max-width: 620px) { body { font-size: 14.5px; } .lede { font-size: 17px; } .fig b { font-size: 19px; } }
+.chart .bar.neg { fill: var(--g); } .chart .lab { fill: var(--s1); }
+.crumb { font-size: 13px; color: var(--muted); margin-top: 4px; } .crumb a { color: var(--muted); }
+.search { position: relative; max-width: 520px; margin: 14px 0 6px; }
+.search input { width: 100%; font: 15px var(--font-body); padding: 9px 12px; border: 1px solid var(--fg); background: var(--surface); color: var(--fg); border-radius: 0; }
+.search ul { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; margin: 0; padding: 0; list-style: none; background: var(--surface); border: 1px solid var(--fg); border-top: 0; max-height: 320px; overflow-y: auto; }
+.search li a { display: flex; justify-content: space-between; gap: 12px; padding: 7px 12px; text-decoration: none; color: var(--fg); }
+.search li a small { color: var(--muted); font-size: 12px; } .search li a:hover, .search li a.on { background: var(--tint); }
+details.layer { border-top: 2px solid var(--fg); margin: 30px 0 0; }
+details.layer > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; padding: 10px 0 4px; color: var(--fg); }
+details.layer > summary::-webkit-details-marker { display: none; }
+details.layer > summary h2 { border: 0; margin: 0; padding: 0; }
+details.layer > summary .what { color: var(--muted); font-size: 13.5px; }
+details.layer > summary::after { content: "Show"; margin-left: auto; font: 500 11px var(--font-data); text-transform: uppercase; letter-spacing: .06em; color: var(--s1); }
+details.layer[open] > summary::after { content: "Hide"; }
+details.fam { border-bottom: 1px dashed var(--line); } details.fam > summary { padding: 10px 0; font-size: 15px; color: var(--fg); }
+details.fam > summary b { font: 600 18px var(--font-display); margin-right: 10px; } details.fam > summary span { color: var(--muted); font-size: 13px; }
+details.fam[open] > summary { border-bottom: 1px solid var(--fg); }
+td.cited { max-width: 26em; font-size: 13px; } td.wide { min-width: 22em; }
+.plat { margin: 0 0 8px; } .plat > b { font-weight: 600; }
+.prod { font-size: 13px; padding-left: 12px; border-left: 1px solid var(--line); margin: 3px 0; }
+.chip { display: inline-block; font-size: 11px; padding: 1px 5px; margin-left: 4px;
+  border: 1px solid var(--line); border-radius: 3px; color: var(--muted); vertical-align: 1px; }
+.nw { white-space: nowrap; }
+.flag.sr { padding: 2px 5px; vertical-align: 1px; }
+.q { font-size: 13px; color: var(--muted); border-left: 2px solid var(--line); padding: 2px 0 2px 10px; margin: 4px 0; max-width: 80ch; }
+td .src { margin-left: 4px; } .muted { color: var(--muted); }
+th.n abbr, td abbr { text-decoration: none; cursor: help; }
+</style>
+</head>
+<body>
+{% if preview %}<div class="preview">Internal preview, not published</div>{% endif %}
+<nav class="nav" aria-label="Site"><div class="nav-in">
+  <a class="brand" href="index.html">Therapeutics Pipeline Tracker</a>
+  <a class="l" href="index.html"{% if page == "index" %} aria-current="page"{% endif %}>Drug types</a>
+  <a class="l" href="tests.html"{% if page == "tests" %} aria-current="page"{% endif %}>Tests</a>
+  <a class="l" href="cdx.html"{% if page == "cdx" %} aria-current="page"{% endif %}>Companion diagnostics</a>
+  <a class="l" href="methods.html"{% if page == "methods" %} aria-current="page"{% endif %}>Methods</a>
+  <a class="l" href="status.html"{% if page == "status" %} aria-current="page"{% endif %}>Status</a>
+</div></nav>
+<main>
+{% block body %}{% endblock %}
+</main>
+<footer class="foot"><div class="foot-in">
+  <span>Snapshots: ClinicalTrials.gov {{ meta.snapshots.ctgov }} (eligibility text {{ meta.snapshots.eligibility }}), Drugs@FDA {{ meta.snapshots.drugsatfda }}, Purple Book {{ meta.snapshots.purplebook }}, FDA companion diagnostics list {{ meta.snapshots.cdx }}, OpenAlex {{ meta.snapshots.openalex }}. Built {{ meta.built }}.</span>
+  <span>A personal project by Joshua Ritchey; views are his own. Data only: no commentary.</span>
+</div></footer>
+<script>
+/* Search: drug families, drug types, tests and biomarkers; Enter opens the first match. */
+(() => {
+  const box = document.querySelector(".search input"); if (!box) return;
+  const list = document.querySelector(".search ul"), idx = {{ search | safe }};
+  const esc = t => t.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
+  let hits = [], on = 0;
+  const draw = () => { list.innerHTML = hits.map((h, i) => `<li><a href="${h.h}"${i === on ? ' class="on"' : ""}>${esc(h.l)}<small>${esc(h.k)}</small></a></li>`).join(""); list.hidden = !hits.length; };
+  box.addEventListener("input", () => {
+    const q = box.value.trim().toLowerCase(); on = 0;
+    hits = q ? idx.filter(h => h.l.toLowerCase().includes(q)).sort((a, b) => a.l.toLowerCase().indexOf(q) - b.l.toLowerCase().indexOf(q)).slice(0, 12) : [];
+    draw();
+  });
+  box.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); on = Math.max(0, Math.min(hits.length - 1, on + (e.key === "ArrowDown" ? 1 : -1))); draw(); }
+    if (e.key === "Enter" && hits[on]) location.href = hits[on].h;
+    if (e.key === "Escape") { hits = []; draw(); }
+  });
+})();
+</script>
+</body>
+</html>

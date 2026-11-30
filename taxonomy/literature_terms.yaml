@@ -1,0 +1,110 @@
+# Literature and patent terms for the demand signal. Drafted 2026-11-29; Josh reviews.
+# Demand for a test in a drug type = papers (OpenAlex, title + abstract) and US patents (PatentsView,
+# title + abstract) that name both a drug-type term and a test term, per year. A proxy for research
+# and development activity, not sales; the page says so.
+#
+# Rules
+# - Exact phrases, case-insensitive, hyphen/space tolerant. No bare acronyms that collide with other
+#   fields (ADC = apparent diffusion coefficient, ADA = adenosine deaminase, RCA = rolling circle
+#   amplification, NAT, DAR alone is kept only with conjugate types where it is unambiguous).
+# - No parentheses, commas, slashes or apostrophes inside a phrase (they break OpenAlex filters).
+# - Catch-all types get no terms (no phrase names "other cell therapies"); they show no demand signal.
+#   Same for small_molecule (every drug paper) and hormone_cytokine (no phrase separates it from
+#   therapeutic proteins in general).
+# - Drug-type terms favour therapeutic wording ("siRNA therapeutics", not "siRNA", a lab reagent).
+
+drug_types:
+  car_t: ["CAR-T", "CAR T cell", "CAR T cells", "chimeric antigen receptor T"]
+  car_other: ["CAR-NK", "CAR NK cells", "CAR macrophage", "CAR macrophages", "CAR-M"]
+  tcr_t: ["TCR-T", "TCR-engineered T", "TCR-transduced T", "T cell receptor-engineered", "TCR gene therapy"]
+  til: ["tumor-infiltrating lymphocyte therapy", "TIL therapy", "TIL product", "lifileucel", "adoptive transfer of tumor-infiltrating lymphocytes"]
+  nk_cell: ["NK cell therapy", "natural killer cell therapy", "adoptive NK cell", "NK cell product"]
+  dendritic_cell: ["dendritic cell vaccine", "dendritic cell vaccines", "DC vaccine", "DC vaccines", "sipuleucel-T"]
+  msc: ["mesenchymal stromal cells", "mesenchymal stem cells", "mesenchymal stromal cell", "mesenchymal stem cell"]
+  pluripotent_derived: ["iPSC-derived", "ESC-derived", "hPSC-derived", "pluripotent stem cell-derived"]
+  gene_editing: ["genome editing", "gene editing", "CRISPR-Cas9", "base editing", "prime editing", "zinc finger nuclease", "TALEN"]
+  ex_vivo_hsc_gene: ["ex vivo gene therapy", "lentiviral gene therapy", "gene-modified hematopoietic stem", "gene-corrected hematopoietic stem", "autologous gene therapy"]
+  aav: ["adeno-associated virus", "AAV vector", "AAV vectors", "rAAV", "AAV gene therapy"]
+  oncolytic_virus: ["oncolytic virus", "oncolytic viruses", "oncolytic adenovirus", "oncolytic herpes simplex", "oncolytic virotherapy"]
+  nonviral_gene: ["non-viral gene therapy", "nonviral gene therapy", "non-viral gene delivery", "nonviral gene delivery"]
+  vaccine_mrna: ["mRNA vaccine", "mRNA vaccines"]
+  vaccine_viral_vector: ["viral vector vaccine", "viral vector vaccines", "viral-vectored vaccine", "adenovirus-vectored vaccine", "ChAdOx1", "MVA vaccine", "rVSV vaccine"]
+  vaccine_dna: ["DNA vaccine", "DNA vaccines"]
+  vaccine_peptide_neoantigen: ["neoantigen vaccine", "neoantigen vaccines", "peptide vaccine", "peptide vaccines", "personalized cancer vaccine"]
+  vaccine_protein: ["subunit vaccine", "subunit vaccines", "recombinant protein vaccine", "conjugate vaccine", "conjugate vaccines", "virus-like particle vaccine"]
+  vaccine_whole_pathogen: ["inactivated vaccine", "inactivated vaccines", "live attenuated vaccine", "live attenuated vaccines", "whole-cell vaccine"]
+  radiopharmaceutical: ["radioligand therapy", "radiopharmaceutical therapy", "targeted radionuclide therapy", "peptide receptor radionuclide therapy", "177Lu-PSMA", "lutetium-177", "actinium-225", "radioimmunotherapy"]
+  adc: ["antibody-drug conjugate", "antibody-drug conjugates", "antibody drug conjugate", "antibody drug conjugates"]
+  aoc: ["antibody-oligonucleotide conjugate", "antibody-oligonucleotide conjugates", "antibody-siRNA conjugate", "antibody-siRNA conjugates"]
+  pdc: ["peptide-drug conjugate", "peptide-drug conjugates", "peptide drug conjugate", "small molecule-drug conjugate"]
+  sirna: ["siRNA therapeutic", "siRNA therapeutics", "GalNAc-siRNA", "RNAi therapeutic", "RNAi therapeutics", "siRNA drug", "siRNA drugs"]
+  aso: ["antisense oligonucleotide", "antisense oligonucleotides"]
+  aptamer: ["therapeutic aptamer", "therapeutic aptamers", "aptamer therapeutics", "aptamer drug", "pegaptanib"]
+  mrna_therapeutic: ["mRNA therapeutic", "mRNA therapeutics", "mRNA therapy", "mRNA-based therapy", "mRNA-based therapeutics"]
+  bispecific: ["bispecific antibody", "bispecific antibodies", "T cell engager", "T-cell engagers", "multispecific antibody", "multispecific antibodies"]
+  antibody_fragment: ["nanobody", "nanobodies", "single-domain antibody", "single-domain antibodies", "antibody fragment", "antibody fragments"]
+  fusion_protein: ["Fc-fusion protein", "Fc-fusion proteins", "Fc fusion protein", "Fc fusion proteins"]
+  monoclonal_antibody: ["therapeutic antibody", "therapeutic antibodies", "therapeutic monoclonal antibody", "therapeutic monoclonal antibodies", "antibody therapeutics", "monoclonal antibody therapeutics"]
+  polyclonal_plasma: ["plasma-derived medicinal products", "plasma-derived products", "plasma-derived factor", "plasma-derived therapies", "intravenous immunoglobulin", "subcutaneous immunoglobulin", "immunoglobulin replacement", "plasma fractionation", "hyperimmune globulin"]
+  enzyme_toxin: ["enzyme replacement therapy", "botulinum toxin"]
+  incretin_peptide: ["GLP-1 receptor agonist", "GLP-1 receptor agonists", "semaglutide", "tirzepatide", "liraglutide"]
+  degrader: ["PROTAC", "PROTACs", "molecular glue", "molecular glues", "targeted protein degradation", "protein degrader", "protein degraders"]
+  imaging_tracer: ["PET tracer", "PET tracers", "PET radiotracer", "PET radiotracers", "SPECT tracer"]
+  microbiome: ["live biotherapeutic", "live biotherapeutics", "microbiome therapeutic", "microbiome therapeutics", "fecal microbiota transplantation", "defined bacterial consortium"]
+  phage: ["phage therapy", "bacteriophage therapy", "phage cocktail", "phage cocktails"]
+  extracellular_vesicle: ["therapeutic exosomes", "exosome therapy", "exosome-based therapeutics", "extracellular vesicle therapeutics", "therapeutic extracellular vesicles", "EV-based therapeutics"]
+  allergen: ["allergen immunotherapy", "sublingual immunotherapy", "subcutaneous immunotherapy"]
+  botanical: ["botanical drug", "botanical drugs", "herbal medicinal product", "herbal medicinal products"]
+
+tests:
+  sequence_identity: ["sequence verification", "sequence-verified", "sequence confirmation", "vector sequencing", "plasmid sequencing", "full-length vector sequencing", "vector genome sequencing"]
+  off_target_editing: ["off-target editing", "off-target effects", "off-target mutations", "off-target activity", "off-target sites", "off-target cleavage"]
+  on_target_editing: ["editing efficiency", "on-target editing", "indel frequency", "indel frequencies"]
+  integration_site: ["integration site analysis", "integration site analyses", "integration sites", "integration site profiling", "insertion site analysis", "insertion sites", "vector integration", "clonal tracking"]
+  tumor_sequencing: ["whole-exome sequencing", "exome sequencing", "neoantigen prediction", "HLA typing", "tumor sequencing"]
+  strain_genome: ["phage genome", "phage genomes", "complete genome sequence", "genome annotation", "strain identity", "strain-level"]
+  genomic_stability: ["karyotype", "karyotyping", "normal karyotype", "genomic stability", "genomic integrity"]
+  adventitious_ngs: ["adventitious agent", "adventitious agents", "adventitious virus", "adventitious viruses", "adventitious agent testing"]
+  vector_genome_titer: ["vector genome titer", "vector genome titers", "genome titer", "genome titers", "physical titer", "vector titer", "vector titers"]
+  vector_copy_number: ["vector copy number", "transgene copy number"]
+  replication_competent_virus: ["replication-competent lentivirus", "replication-competent retrovirus", "replication-competent adenovirus", "replication-competent virus"]
+  shedding_biodistribution: ["viral shedding", "vector shedding", "shedding studies", "vector biodistribution", "viral biodistribution", "biodistribution studies", "biodistribution study", "biodistribution and shedding", "biodistribution profile", "AAV biodistribution"]
+  cellular_kinetics: ["cellular kinetics", "in vivo persistence", "in vivo expansion", "CAR-T persistence", "transgene copies"]
+  residual_dna: ["residual DNA", "residual host cell DNA", "host cell DNA impurities", "host cell DNA contamination", "host cell DNA clearance", "encapsidated host cell DNA", "plasmid DNA contamination", "residual plasmid DNA"]
+  mycoplasma: ["mycoplasma testing", "mycoplasma test", "mycoplasma contamination", "mycoplasma detection", "mycoplasma-free", "free of mycoplasma"]
+  donor_viral_markers: ["nucleic acid testing", "nucleic acid amplification testing", "donor testing", "viral marker", "viral markers", "transfusion-transmitted"]
+  cell_identity_phenotype: ["flow cytometry", "immunophenotyping", "immunophenotype", "surface marker", "surface markers"]
+  transgene_expression: ["CAR expression", "transduction efficiency", "transgene expression"]
+  viability_count: ["viable cell count", "viable cell counts", "viable cell density", "post-thaw viability", "post-thaw recovery", "product viability"]
+  residual_undifferentiated: ["residual undifferentiated", "residual pluripotent", "tumorigenicity", "teratoma risk", "tumorigenic risk"]
+  primary_structure: ["peptide mapping", "peptide map", "intact mass", "post-translational modification", "post-translational modifications", "sequence variant analysis"]
+  glycan_profile: ["glycosylation profile", "glycosylation profiles", "glycan profile", "glycan profiling", "glycan analysis", "glycosylation analysis", "N-glycan", "N-glycans", "glycoform", "glycoforms", "Fc glycosylation", "afucosylation", "afucosylated"]
+  host_cell_protein: ["host cell protein", "host cell proteins", "host-cell protein", "host-cell proteins"]
+  drug_antibody_ratio: ["drug-to-antibody ratio", "drug-antibody ratio", "drug to antibody ratio", "conjugation site", "conjugation sites", "oligonucleotide-to-antibody ratio"]
+  proteome_selectivity: ["proteome-wide", "global proteomics", "global proteomic", "proteomic profiling", "degradation selectivity", "degradation profile", "off-target degradation", "neosubstrate", "neosubstrates"]
+  pk_lcms: ["bioanalytical method", "bioanalysis", "determination in human plasma", "quantification in human plasma", "in human plasma by LC-MS", "plasma by LC-MS"]
+  purity_impurities: ["impurity", "impurities", "related substances", "impurity profiling", "double-stranded RNA", "dsRNA"]
+  aggregates_variants: ["protein aggregation", "aggregate formation", "high molecular weight species", "charge variants", "charge heterogeneity", "size variants", "subvisible particles"]
+  free_payload: ["free payload", "unconjugated payload", "unconjugated drug", "payload release", "linker stability"]
+  rna_integrity: ["mRNA integrity", "RNA integrity", "capping efficiency", "poly A tail", "polyA tail"]
+  plasmid_topology: ["supercoiled", "plasmid topology", "supercoiled plasmid"]
+  fingerprint: ["fingerprint", "fingerprinting", "chromatographic fingerprint"]
+  radiochemical_purity: ["radiochemical purity", "radiochemical yield", "radio-HPLC", "radio-TLC"]
+  ada: ["anti-drug antibody", "anti-drug antibodies", "antidrug antibody", "antidrug antibodies", "anti-therapeutic antibodies", "immunogenicity assessment", "immunogenicity testing", "unwanted immunogenicity"]
+  neutralizing_antibody: ["neutralizing anti-drug antibodies", "neutralizing antidrug antibodies", "anti-drug neutralizing antibodies", "neutralizing antibodies against the drug", "neutralizing antibodies to botulinum", "neutralizing antibodies against botulinum", "neutralising antidrug antibodies"]
+  pk_lba: ["ligand binding assay", "ligand-binding assay", "ligand binding assays", "ligand-binding assays", "pharmacokinetic assay", "pharmacokinetic assays", "pharmacokinetic ELISA", "bioanalytical assay"]
+  immune_response: ["immunogenicity", "antibody titers", "antibody titres", "T cell response", "T cell responses", "T-cell responses", "ELISpot", "seroconversion"]
+  allergen_potency: ["IgE binding", "IgE-binding", "allergen content", "standardized allergen extract", "standardised allergen", "allergen standardization"]
+  potency: ["potency assay", "potency assays", "potency testing", "relative potency", "mouse bioassay"]
+  infectious_titer: ["infectious titer", "infectious titre", "plaque assay", "TCID50", "plaque-forming units", "transducing units"]
+  sterility: ["sterility testing", "sterility test", "sterility tests", "rapid sterility", "sterility assurance", "rapid microbial"]
+  endotoxin: ["endotoxin testing", "endotoxin test", "endotoxin levels", "endotoxin contamination", "endotoxin content", "endotoxin removal", "bacterial endotoxins test", "endotoxin specification"]
+  patient_selection_imaging: ["PSMA PET", "patient selection", "SSTR PET", "68Ga-PSMA", "theranostic", "theranostics"]
+  dosimetry: ["dosimetry", "absorbed dose", "absorbed doses"]
+  full_empty_ratio: ["empty capsid", "empty capsids", "full capsids", "empty particles", "analytical ultracentrifugation", "charge detection mass spectrometry"]
+  particle_characterization: ["nanoparticle tracking analysis", "dynamic light scattering", "particle size", "particle concentration", "polydispersity", "cryo-electron microscopy", "cryo-TEM"]
+  elemental_impurities: ["elemental impurities", "heavy metals", "ICP-MS", "inductively coupled plasma"]
+
+# Pairs left out of the demand signal: the test phrase describes the drug type itself, so a co-mention
+# cannot pick out the test (oncolytic viruses are replication-competent by design).
+exclude_pairs: ["oncolytic_virus|replication_competent_virus"]

@@ -1,0 +1,100 @@
+{% extends "base.html.j2" %}
+{% block title %}Methods{% endblock %}
+{% block description %}What each figure counts, how drug types are classified, and how accurate each count is.{% endblock %}
+{% block body %}
+<h1>Methods</h1>
+<p class="lede">What each figure counts, and how often a checked sample agreed with it. Figures below a {{ (meta.low * 100) | int }}% accuracy bar are not shown, or are shown with a note.</p>
+<div class="toc"><a href="#trials">Trials</a><a href="#sponsors">Sponsor names</a><a href="#approvals">Approvals</a><a href="#tests">Tests</a><a href="#biomarkers">Biomarkers and companion diagnostics</a><a href="#funding">NIH funding</a><a href="#news">Milestone news</a><a href="#accuracy">Accuracy</a></div>
+
+<h2 id="trials">Trials</h2>
+<div class="prose">
+<ul>
+  <li><b>What counts:</b> interventional ClinicalTrials.gov studies starting {{ meta.years[0] }} or later that test a drug, biologic, genetic or combination product. A trial counts toward a drug type when at least one non-comparator intervention is classified there; each intervention gets exactly one drug type.</li>
+  <li><b>Default view:</b> industry lead sponsor. All-sponsor counts are kept and shown on each drug type page.</li>
+  <li><b>Year:</b> registered start date. Anticipated starts after the snapshot date are left out, so {{ meta.partial }} is partial.</li>
+  <li><b>Change:</b> trials started 2021-25 vs 2016-20. Shown full strength on a 2016-20 base of {{ meta.min_base }} or more, lower strength (*) on {{ meta.min_base_low }}-{{ meta.min_base - 1 }}, not shown below {{ meta.min_base_low }}.</li>
+  <li><b>Phase groups:</b> {{ meta.phases | join(", ") }}. Phase 1 includes early phase 1 and phase 1/2; phase 2 includes phase 2/3.</li>
+  <li><b>Classification:</b> drug names, ChEMBL codes and MeSH, with rules per drug type (INN stems, product names, descriptions). Only classified trials are shown; "Vaccines, platform not identified" counts toward the vaccines family total only.</li>
+</ul>
+</div>
+
+<h2 id="sponsors">Sponsor names</h2>
+<div class="prose"><ul>
+  <li><b>What is shown:</b> every drug type page lists the sponsor behind the trials, with the lead-sponsor names exactly as registered on ClinicalTrials.gov underneath, each with its own trial count. Grouping changes only the ranking and the stacking, never a name.</li>
+  <li><b>Legal-entity words</b> (Inc., LLC, Co., Ltd., A/S, B.V. and the like) are trimmed from the end of a group label. Nothing else in a name is rewritten.</li>
+  <li><b>Why a name joins a group:</b> <b>own name</b>, the registered name is or contains the group name; <b>stated</b>, the registered name itself names the parent ("Kite, A Gilead Company"); <b>ownership</b>, an outside fact, which carries a source and the quoted words below.</li>
+  <li><b>Not merged:</b> Merck Sharp &amp; Dohme (US Merck) and Merck KGaA are separate companies and stay separate. Any sponsor not listed below stands on its own, so a company whose subsidiary files under an unrelated name can still appear twice.</li>
+</ul></div>
+<div class="tw"><table><thead><tr><th>Sponsor</th><th>Registered names</th><th>Why</th></tr></thead><tbody>
+{% for g in sponsor_grouping %}
+<tr><td>{{ g.label }}</td>
+  <td class="wide">{% for m in g.members %}{{ m.name }}{{ "; " if not loop.last }}{% endfor %}</td>
+  <td class="cited">{% for m in g.members %}{% if m.basis == "ownership" %}{{ m.name }}: {{ m.note }}
+    <details><summary>Source</summary><p class="q">"{{ m.quote }}" <a href="{{ m.source }}">{{ m.source }}</a></p></details>
+  {% endif %}{% endfor %}
+  {% if g.members | selectattr("basis", "equalto", "ownership") | list | length == 0 %}<span class="muted">Registered names only</span>{% endif %}</td></tr>
+{% endfor %}
+</tbody></table></div>
+
+<h2 id="approvals">Approvals</h2>
+<div class="prose"><ul>
+  <li><b>What counts:</b> novel FDA approvals since 2010: new molecular entity NDAs from Drugs@FDA and original biologics licenses from the Purple Book (CDER and CBER). Biosimilars and new formulations of approved ingredients are not counted.</li>
+  <li><b>Check:</b> CDER yearly counts match FDA's published novel drug approvals in 5 of 7 checked years (others +2 and -1). Every approval since 2010 was typed and checked by hand.</li>
+</ul></div>
+
+<h2 id="tests">Tests</h2>
+<div class="prose"><ul>
+  <li><b>What counts:</b> a test appears for a drug type only when a published source names it for that drug type. Every quote is checked against the source's text, on the page cited.</li>
+  <li><b>Sources:</b> regulatory guidance (FDA, ICH, WHO, EMA, CFR) first; consensus statements and peer-reviewed reviews only where no guidance covers the drug type. Draft guidance is marked.</li>
+  <li><b>Papers:</b> OpenAlex works whose title or abstract names both the drug type and the test, 2021-25 vs 2016-20. A proxy for research attention, not testing volume or sales. Shown when the test's search terms pass the accuracy check and the pair has at least 20 papers; change uses the same base rule as trials.</li>
+</ul></div>
+
+<h2 id="biomarkers">Biomarkers and companion diagnostics</h2>
+<div class="prose"><ul>
+  <li><b>Companion diagnostic listings:</b> FDA's list of cleared or approved companion diagnostic devices, one row per device, drug and indication. Each device's platform is quoted from FDA's own text for that device. Withdrawn applications still on the list are counted and marked.</li>
+  <li><b>Biomarker-selected trials:</b> a trial counts when its eligibility criteria require a result for a biomarker on FDA's list (positive, negative, mandatory testing or tissue for the test). Mentions that do not select do not count: drug classes ("anti-HER2"), prior-therapy conditions ("patients with an ALK rearrangement must have received a TKI"), "regardless of" status, and optional testing.</li>
+  <li><b>Withheld:</b> {{ bkeys | rejectattr("shown") | list | length }} biomarkers and assays are counted toward the biomarker-selected share but not shown on their own, because their checked samples fell below the bar: {% for b in bkeys | rejectattr("shown") %}{{ b.label }} ({{ (b.precision * 100) | round | int }}%){{ ", " if not loop.last }}{% endfor %}.</li>
+</ul></div>
+
+<h2 id="funding">NIH funding</h2>
+<div class="prose"><ul>
+  <li><b>What counts:</b> NIH projects whose project title or abstract names a phrase for the drug type, from NIH RePORTER. The phrases are the ones the paper counts already use, so a phrase change moves both figures.</li>
+  <li><b>Project-years, not grants:</b> a five-year grant counts once in each fiscal year NIH funded it. Dollars are that fiscal year's obligation, not the value of the whole award and not spending.</li>
+  <li><b>Scope:</b> all NIH institutes, intramural projects included, by federal fiscal year. Basic science counts: NIH funds the research under a modality, not only its development.</li>
+  <li><b>Not shown:</b> a drug type with no phrase that separates it from drug research in general carries no figure, as in the paper counts. A drug type whose checked sample fell below the {{ (meta.low * 100) | int }}% bar says so on its page instead of showing a number.</li>
+  <li><b>Not a budget:</b> these are the projects NIH describes in these words, not NIH's spending on a modality, and they say nothing about industry spending.</li>
+</ul></div>
+
+<h2 id="news">Milestone news</h2>
+<div class="prose"><ul>
+  <li><b>What counts:</b> approvals and regulatory actions, trial readouts, clinical holds, deals and acquisitions, and new testing-product launches. Quarterly results, investor conferences, personnel moves and awards do not.</li>
+  <li><b>Sources:</b> FDA's own press feed and the sponsors' newsroom or investor-relations feeds (<code>reference/news_sources.yaml</code>), read weekly. No aggregators and no trade press: every link goes to the source that published it.</li>
+  <li><b>Stored:</b> the headline, its link, its date and the publisher. No article text.</li>
+  <li><b>How a headline reaches a drug type:</b> the headline names the drug type ("CAR-T", "mRNA vaccine"), using the same phrases the paper and funding figures use, or it names a drug this site has already classified from its trials and approvals, in which case that drug's type carries over. A headline that does neither is not published.</li>
+  <li><b>Reviewed by hand:</b> nothing publishes automatically. Each headline is opened and confirmed against its source before it appears, which is why this layer carries no sampled accuracy figure: every item on the site was checked, not a sample of them.</li>
+</ul></div>
+
+<h2 id="accuracy">Accuracy</h2>
+<p class="sub">Each count is checked by labeling a random sample of what it counted by hand. Precision = share of sampled entries that were correct; the 95% interval is the Wilson interval.</p>
+<h3>Drug types</h3>
+<p class="sub">Sampled trial entries per drug type.</p>
+<div class="tw"><table><thead><tr><th>Drug type</th><th class="n">Sampled</th><th class="n">Correct</th><th class="n">95% low</th></tr></thead><tbody>
+{% for r in prec.drug_types | sort(attribute="precision") %}<tr><td>{% if types[r.id].page %}<a href="{{ r.id }}.html">{{ r.label }}</a>{% else %}{{ r.label }}{% endif %}{% if r.low %} <span class="flag">Lower accuracy</span>{% endif %}</td><td class="n">{{ r.sampled }}</td><td class="n">{{ r.precision | fmt("pct") }}</td><td class="n">{{ r.ci_low | fmt("pct") }}</td></tr>{% endfor %}
+</tbody></table></div>
+<h3>Biomarkers and assays in eligibility criteria</h3>
+<p class="sub">Sampled trials per biomarker or assay, scored on draws the matching rules were not tuned on. The biomarker-selected share is scored as its own sample: {{ (summary.biomarker_share.precision * 100) | round | int }}% of {{ summary.biomarker_share.n }}.</p>
+<div class="tw"><table><thead><tr><th>Biomarker or assay</th><th class="n">Sampled</th><th class="n">Correct</th><th class="n">95% low</th><th>Shown</th></tr></thead><tbody>
+{% for b in bkeys %}<tr><td>{{ b.label }} <span class="muted">({{ b.kind }})</span></td><td class="n">{{ b.n }}</td><td class="n">{{ b.precision | fmt("pct") }}</td><td class="n">{{ b.ci_low | fmt("pct") }}</td><td>{{ "Yes" if b.shown else "Withheld" }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% if prec.funding %}
+<h3>NIH funding search phrases</h3>
+<p class="sub">Sampled project-years per drug type: did the project title or abstract use the phrase for that modality?</p>
+<div class="tw"><table><thead><tr><th>Drug type</th><th class="n">Sampled</th><th class="n">Correct</th><th class="n">95% low</th><th>Shown</th></tr></thead><tbody>
+{% for r in prec.funding | sort(attribute="precision") %}<tr><td>{{ r.label }}</td><td class="n">{{ r.n }}</td><td class="n">{{ r.precision | fmt("pct") }}</td><td class="n">{{ r.ci_low | fmt("pct") }}</td><td>{{ "Withheld" if r.low else "Yes" }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endif %}
+<h3>Test search terms (papers)</h3>
+<div class="tw"><table><thead><tr><th>Test</th><th class="n">Sampled</th><th class="n">Correct</th><th class="n">95% low</th><th>Shown</th></tr></thead><tbody>
+{% for r in prec.tests | sort(attribute="precision") %}<tr><td>{{ tests[r.key].label if r.key in tests else r.key }}</td><td class="n">{{ r.n }}</td><td class="n">{{ r.precision | fmt("pct") }}</td><td class="n">{{ r.ci_low | fmt("pct") }}</td><td>{{ "Withheld" if r.low else "Yes" }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,148 @@
+# Biomarkers for the biomarker/CDx layer. The set is every biomarker on FDA's companion diagnostic list
+# (ingest/cdx.py), so each one is cited by at least one FDA-approved or cleared test.
+#   cdx:    regex over the CDx list's biomarker column (or, for group claims, the claim text); first match wins,
+#           so specific entries come before general ones.
+#   trials: phrases for ClinicalTrials.gov eligibility criteria. CT.gov's search only collects candidates (it
+#           expands terms with synonyms, e.g. ESR1 -> estrogen receptor, and splits "HLA-A*02" into "HLA-A");
+#           a trial counts only when one of these phrases is in its criteria text (transform/biomarker_trials.py).
+#           Empty = not searched, with the reason.
+#           Phrases are specific on purpose: plain "EGFR" also matches eGFR (kidney function), "MET" matches
+#           metabolic equivalents, "ALK" alkaline phosphatase, and "PD-L1" prior anti-PD-L1 therapy.
+# Precision of the trial phrases is sampled (precision/sample_biomarkers.py) against the 0.9 bar.
+
+biomarkers:
+  her2:       {label: "HER2 (ERBB2)", cdx: 'HER2|ERBB2|HER-2',
+               trials: ["HER2-positive", "HER2 positive", "HER2-negative", "HER2 negative", "HER2-low", "HER2 low",
+                        "HER2 status", "HER2 expression", "HER2 overexpression", "HER2-overexpressing",
+                        "HER2 amplification", "HER2-amplified", "HER2 mutation", "HER2-mutant", "HER2 mutant",
+                        "ERBB2 mutation", "ERBB2 amplification", "HER2 IHC"]}
+  egfr:       {label: "EGFR mutation", cdx: '\bEGFR\b',
+               trials: ["EGFR mutation", "EGFR mutations", "EGFR-mutant", "EGFR mutant", "EGFR-mutated",
+                        "EGFR mutated", "EGFR exon 19", "EGFR exon 20", "EGFR L858R", "EGFR T790M",
+                        "EGFR-sensitizing", "EGFR sensitizing", "EGFR wild-type", "EGFR wild type",
+                        "EGFR-positive", "EGFR positive", "EGFR status", "activating EGFR"]}
+  braf:       {label: "BRAF", cdx: 'BRAF',
+               trials: ["BRAF V600", "BRAF V600E", "BRAF mutation", "BRAF-mutant", "BRAF mutant", "BRAF-mutated",
+                        "BRAF mutated", "BRAF wild-type", "BRAF wild type", "BRAF status"]}
+  ras:        {label: "KRAS / NRAS", cdx: 'KRAS|NRAS',
+               trials: ["KRAS", "NRAS", "RAS mutation", "RAS wild-type", "RAS wild type", "RAS-mutant",
+                        "RAS mutant", "RAS status"]}
+  pdl1:       {label: "PD-L1 expression", cdx: 'PD-L1',
+               trials: ["PD-L1 expression", "PD-L1 positive", "PD-L1-positive", "PD-L1 negative", "PD-L1-negative",
+                        "PD-L1 status", "PD-L1 TPS", "PD-L1 CPS", "PD-L1 IHC", "PD-L1 high", "PD-L1-high",
+                        "tumor proportion score", "combined positive score", "PD-L1 expressing", "PD-L1 22C3",
+                        "PD-L1 SP263"]}
+  brca:       {label: "BRCA1 / BRCA2", cdx: 'BRCA',
+               trials: ["BRCA1", "BRCA2", "BRCA mutation", "BRCA-mutated", "BRCA mutated", "BRCA-mutant",
+                        "gBRCA", "BRCAm", "BRCA1/2", "BRCA status"]}
+  hrd:        {label: "HRD / HRR genes", cdx: 'HRD|Homologous recombination|ATM',
+               trials: ["homologous recombination deficiency", "homologous recombination deficient",
+                        "homologous recombination repair", "HRD-positive", "HRD positive", "HRR gene",
+                        "HRR mutation", "HRR alteration", "HRR gene alteration", "HRD status"]}
+  alk:        {label: "ALK fusion", cdx: '\bALK\b',
+               trials: ["ALK-positive", "ALK positive", "ALK rearrangement", "ALK-rearranged", "ALK rearranged",
+                        "ALK fusion", "ALK gene", "ALK translocation", "ALK alteration", "ALK-negative",
+                        "ALK negative"]}
+  ros1:       {label: "ROS1 fusion", cdx: 'ROS1', trials: ["ROS1"]}
+  ret:        {label: "RET fusion or mutation", cdx: '\bRET\b',
+               trials: ["RET fusion", "RET-fusion", "RET rearrangement", "RET-rearranged", "RET mutation",
+                        "RET-mutant", "RET mutant", "RET-mutated", "RET alteration", "RET-altered", "RET gene"]}
+  met:        {label: "MET alteration", cdx: '\bMET\b',
+               trials: ["MET exon 14", "METex14", "MET amplification", "MET-amplified", "MET amplified",
+                        "MET overexpression", "c-Met overexpression", "MET alteration", "MET-altered",
+                        "MET mutation", "c-MET expression", "MET expression", "MET IHC"]}
+  esr1:       {label: "ESR1 mutation", cdx: 'ESR1', trials: ["ESR1"]}
+  pi3k_akt:   {label: "PIK3CA / AKT1 / PTEN", cdx: 'PIK3CA|AKT1|PTEN',
+               trials: ["PIK3CA", "AKT1", "PTEN loss", "PTEN-deficient", "PTEN deficient", "PTEN mutation",
+                        "PTEN alteration", "PI3K pathway alteration", "PIK3CA/AKT1/PTEN"]}
+  msi_mmr:    {label: "MSI / mismatch repair", cdx: 'MSI|MSS|mismatch repair|MMR|ACVR2A',
+               trials: ["microsatellite instability", "microsatellite instability-high", "MSI-H", "MSI-high",
+                        "MSI high", "mismatch repair deficient", "mismatch repair-deficient",
+                        "deficient mismatch repair", "dMMR", "pMMR", "mismatch repair proficient",
+                        "proficient mismatch repair", "microsatellite stable", "MSS"]}
+  idh:        {label: "IDH1 / IDH2", cdx: 'IDH',
+               trials: ["IDH1", "IDH2", "IDH mutation", "IDH-mutant", "IDH mutant", "IDH-mutated", "IDH mutated",
+                        "IDH1/2"]}
+  flt3:       {label: "FLT3", cdx: 'FLT3', trials: ["FLT3"]}
+  ntrk:       {label: "NTRK fusion", cdx: 'NTRK', trials: ["NTRK", "TRK fusion", "NTRK fusion", "NTRK1"]}
+  fgfr:       {label: "FGFR2 / FGFR3", cdx: 'FGFR',
+               trials: ["FGFR2", "FGFR3", "FGFR alteration", "FGFR alterations", "FGFR fusion", "FGFR mutation",
+                        "FGFR genetic alteration"]}
+  tmb:        {label: "Tumor mutational burden", cdx: 'TMB',
+               trials: ["tumor mutational burden", "tumour mutational burden", "tumor mutation burden",
+                        "tumour mutation burden", "TMB-high", "TMB-H", "TMB high", "TMB"]}
+  kit:        {label: "KIT mutation", cdx: '\bKIT\b',
+               trials: ["KIT D816V", "KIT mutation", "c-KIT mutation", "KIT-mutant", "KIT mutant", "KIT exon",
+                        "D816V"]}
+  pdgfr:      {label: "PDGFRA / PDGFRB", cdx: 'PDGFR', trials: ["PDGFRA", "PDGFRB", "PDGFR rearrangement"]}
+  bcr_abl:    {label: "BCR-ABL (Philadelphia chromosome)", cdx: 'Philadelphia|BCR',
+               trials: ["BCR-ABL", "BCR-ABL1", "BCR::ABL1", "Philadelphia chromosome", "Ph-positive", "Ph positive"]}
+  hla:        {label: "HLA type (HLA-A*02)", cdx: '\bHLA\b',
+               trials: ["HLA-A*02", "HLA-A*02:01", "HLA-A*0201", "HLA-A2", "HLA-A02", "HLA-A*02:01-positive",
+                        "HLA-A2 positive", "HLA-A2-positive"]}
+  ctdna:      {label: "ctDNA / molecular residual disease", cdx: 'ctDNA|residual disease',
+               # ctDNA as the specimen for another marker ("EGFR mutation in tissue or ctDNA") is the liquid-biopsy
+               # assay, not this biomarker; only ctDNA status counts here
+               trials: ["ctDNA-positive", "ctDNA positive", "ctDNA-negative", "ctDNA negative", "ctDNA status",
+                        "ctDNA clearance", "ctDNA-guided", "ctDNA-MRD", "ctDNA MRD", "molecular residual disease",
+                        "ctDNA detected", "detectable ctDNA", "ctDNA positivity", "persistent ctDNA",
+                        "ctDNA-detected", "positive ctDNA", "negative ctDNA"]}
+  aav_antibodies: {label: "Anti-AAV antibodies", cdx: 'AAV', drug_context: false,
+               trials: ["anti-AAV", "AAV antibodies", "AAV antibody", "AAV neutralizing", "neutralizing antibodies to AAV",
+                        "AAV5 antibodies", "anti-AAV5", "anti-AAVrh74", "AAV-neutralizing", "neutralizing antibodies against AAV",
+                        "antibodies to AAV", "anti-capsid"]}
+  cldn18:     {label: "Claudin 18.2", cdx: 'CLDN18|Claudin',
+               trials: ["CLDN18.2 positive", "CLDN18.2-positive", "CLDN18.2 expression", "CLDN18.2 positivity",
+                        "CLDN18.2 negative", "CLDN18.2-negative", "CLDN18.2 IHC", "CLDN18.2 testing", "CLDN18.2 status",
+                        "claudin 18.2 positive", "claudin18.2 positive", "claudin 18.2 expression",
+                        "claudin18.2 expression", "claudin 18.2-positive", "claudin 18.2 negative",
+                        "positive CLDN18.2", "CLDN18.2 positive expression"]}
+  folr1:      {label: "Folate receptor alpha", cdx: 'FOLR1',
+               exclude_line: 'autoantibod',
+               trials: ["FOLR1", "folate receptor alpha", "FRα", "folate receptor-alpha"]}
+  mage_a4:    {label: "MAGE-A4", cdx: 'MAGE', trials: ["MAGE-A4"]}
+  tp53:       {label: "TP53 / 17p deletion", cdx: 'TP53|17p',
+               trials: ["TP53", "17p deletion", "del(17p)", "del 17p", "17p13"]}
+  kmt2a:      {label: "KMT2A rearrangement", cdx: 'KMT2A',
+               trials: ["KMT2A", "MLL rearrangement", "MLL-rearranged", "MLL rearranged", "KMT2A-rearranged"]}
+  ezh2:       {label: "EZH2 mutation", cdx: 'EZH2',
+               trials: ["EZH2 mutation", "EZH2-mutant", "EZH2 mutant", "EZH2-mutated", "EZH2 mutated", "mutated EZH2",
+                        "EZH2 alteration", "EZH2 wild-type", "EZH2 wild type", "wild-type EZH2", "EZH2 status",
+                        "EZH2 gain-of-function", "EZH2 activating"]}
+  pomc_lepr:  {label: "POMC / PCSK1 / LEPR deficiency", cdx: 'POMC|LEPR',
+               trials: ["POMC", "PCSK1", "LEPR", "leptin receptor deficiency", "BBS gene"]}
+  # Not searched in trials: these markers mostly appear in eligibility as safety screening or disease
+  # monitoring, not as selection for the drug (HBsAg as a hepatitis B exclusion, antithrombin and iron as labs).
+  hbsag:      {label: "Hepatitis B surface antigen", cdx: 'HBsAg|Hepatitis B', trials: []}
+  antithrombin: {label: "Antithrombin activity", cdx: 'Antithrombin', trials: []}
+  drug_level: {label: "Drug concentration (concizumab)", cdx: 'Concizumab', trials: []}
+  liver_iron: {label: "Liver iron concentration", cdx: 'iron', trials: []}
+
+# Group claims have no biomarker column; their claim text names it. Checked in order.
+group_claims: ["egfr", "braf", "alk", "ros1", "ras", "her2"]
+
+# Assay platforms named in eligibility criteria (how the biomarker status must be determined). Same search and
+# precision check as biomarkers. Plain "NGS", "IHC", "PCR" and "FISH" are acronyms that rarely mean anything
+# else in eligibility text; precision sampling confirms. Proteomics platforms (Olink, SomaScan) were evaluated:
+# "Olink" appears anywhere in only 62 in-scope trial records (6 in outcome measures), too sparse to show.
+assays:
+  ngs:    {label: "Next-generation sequencing", tracker: short_read_ngs,
+           trials: ["next-generation sequencing", "next generation sequencing", "NGS", "whole exome sequencing",
+                    "whole genome sequencing", "targeted sequencing", "genomic profiling",
+                    "comprehensive genomic profiling", "FoundationOne", "Guardant360"]}
+  pcr:    {label: "PCR", tracker: qpcr_dpcr,
+           # most PCR in eligibility is infection screening, drug persistence or "protein-to-creatinine ratio"; PCR
+           # counts only on a criteria line that names a genetic marker, and never on an infection line
+           require_line: '\b(?:mutation|mutant|mutated|fusion|translocation|rearrang|transcript|microsatellite|MSI|MSS|genotyp|allele|variant|amplification|deletion|BCR|IGH|t\(\d)',
+           exclude_line: 'HIV|hepatitis|HBV|HCV|HBsAg|COVID|SARS|coronavirus|influenza|viral load|virus|viral|CMV|EBV|tubercul|infect|toxin|parasit|leishmania|bacteri|fung',
+           trials: ["PCR", "polymerase chain reaction", "RT-PCR", "qPCR", "digital PCR", "ddPCR", "real-time PCR"]}
+  ihc:    {label: "Immunohistochemistry", tracker: "",
+           trials: ["immunohistochemistry", "immunohistochemical", "IHC"]}
+  ish:    {label: "In situ hybridization (FISH, CISH)", tracker: "",
+           trials: ["FISH", "fluorescence in situ hybridization", "in situ hybridization", "ISH", "CISH"],
+           exclude_line: 'WHO-ISH|Society of Hypertension'}
+  liquid: {label: "Liquid biopsy (blood ctDNA)", tracker: "",
+           trials: ["liquid biopsy", "ctDNA", "circulating tumor DNA", "circulating tumour DNA", "cell-free DNA",
+                    "cfDNA", "plasma genotyping"]}
+  flow:   {label: "Flow cytometry", tracker: flow_cytometry,
+           trials: ["flow cytometry", "flow cytometric", "immunophenotyping"]}

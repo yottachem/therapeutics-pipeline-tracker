@@ -1,0 +1,729 @@
+# Platforms layer: for each test in taxonomy/tests.yaml, the methods that measure it and the commercial
+# products that run each method. Drafted 2026-11-30 (Josh: "there are platforms available but aren't listed",
+# e.g. NanoMosaic and Refeyn for full/empty/partial analysis).
+#
+# Inclusion rule, the same for every vendor: a product is listed only where a source names it for that test.
+# No vendor is added or left out for any other reason. Josh's connection to a listed company is not noted
+# (decision 2026-11-30).
+#
+#   methods:   method entries, keyed by id: label, and the lifesci-tools-tracker technology id where one fits
+#   platforms: one block per test id
+#     method:  method id below
+#     source:  reference/platform_sources.yaml id, with a verbatim quote naming the method for that test
+#     quote:   verbatim from the source text (normalized whitespace); tests/test_platforms.py checks it
+#     page:    PDF page (1-based) for PDF sources; omitted for HTML and XML sources
+#     products: [{name, vendor, source, quote, page}] - each product cited the same way, to a source that
+#               names that product for that test. The source must be independent of the vendor (Josh, call 1,
+#               2026-11-30); a vendor's own page (tier: vendor) is a last resort, used only where leaving the
+#               product off would misstate the market, and it then renders a Self-reported chip on the page.
+#               It never supports a method row, a comparison or a performance claim.
+#
+# Nothing here is a recommendation or a ranking: products are listed in the order their method is listed,
+# then alphabetically. No commentary (brainstorm Q13).
+
+methods:
+  auc: {label: Analytical ultracentrifugation}
+  mass_photometry: {label: Mass photometry}
+  cdms: {label: Charge detection mass spectrometry}
+  native_ms: {label: Native mass spectrometry, tracker: ms_proteomics}
+  nanoneedle: {label: Nanoneedle single-molecule assay}
+  aex: {label: Anion-exchange chromatography}
+  sec_mals: {label: Size-exclusion chromatography with multi-angle light scattering}
+  uv_spectroscopy: {label: UV spectroscopy (A260/A280)}
+  tem: {label: Transmission electron microscopy}
+  ddpcr: {label: Digital PCR, tracker: qpcr_dpcr}
+  qpcr: {label: Real-time PCR, tracker: qpcr_dpcr}
+  long_read: {label: Long-read sequencing, tracker: long_read_sequencing}
+  ce_sds: {label: Capillary electrophoresis (CE-SDS)}
+  lc_ms_peptide_map: {label: LC-MS peptide mapping, tracker: ms_proteomics}
+  flow: {label: Flow cytometry, tracker: flow_cytometry}
+  membrane_filtration: {label: Membrane filtration culture (compendial)}
+  automated_culture: {label: Automated microbial detection in liquid culture}
+  culture_indicator: {label: Culture and indicator cell methods (compendial)}
+  nat_pcr: {label: Nucleic acid amplification (PCR), tracker: qpcr_dpcr}
+  hilic_flr_ms: {label: HILIC separation with fluorescence and MS detection of released glycans}
+  sec_hplc: {label: Size-exclusion chromatography (SEC-HPLC)}
+  cex: {label: Cation-exchange chromatography}
+  icief: {label: Imaged capillary isoelectric focusing (icIEF)}
+  elisa: {label: ELISA}
+  lc_ms_hcp: {label: LC-MS/MS proteomics, tracker: ms_proteomics}
+  hic_uv: {label: Hydrophobic interaction chromatography with UV/Vis detection}
+  triple_quad_ms: {label: Reversed-phase LC with a triple quadrupole mass analyzer}
+  tof_ms: {label: Reversed-phase LC with a time-of-flight mass analyzer}
+  gel_clot: {label: Gel clot LAL assay}
+  chromogenic_lal: {label: Chromogenic LAL assay}
+  rfc: {label: Recombinant Factor C assay}
+  ifn_release: {label: Interferon gamma release assay (ELISA or ELISpot)}
+  cytotoxicity: {label: Target cell killing assay}
+  ip_rp_hplc: {label: Ion-pair reversed-phase HPLC}
+  ce_mce: {label: Capillary and microchip gel electrophoresis}
+  lc_ms_oligo: {label: LC-MS of RNase digestion products}
+  dls: {label: Dynamic light scattering}
+  ngs_short_read: {label: Short-read sequencing, tracker: short_read_ngs}
+  cell_culture_av: {label: In vitro cell culture assays}
+  g_banding: {label: G-banded karyotyping}
+  ogm: {label: Optical genome mapping}
+  snp_array: {label: SNP microarray}
+  wes: {label: Whole-exome sequencing, tracker: short_read_ngs}
+  bridging_elisa: {label: Bridging ELISA}
+  ecl: {label: Electrochemiluminescence immunoassay}
+  micro_immunoassay: {label: Automated microfluidic immunoassay}
+  icp_ms: {label: Inductively coupled plasma mass spectrometry}
+  pet_ct: {label: PET/CT imaging}
+  spect_ct: {label: Quantitative SPECT/CT imaging}
+  amplicon_seq: {label: Amplicon sequencing of the target site, tracker: short_read_ngs}
+  smfish_flow: {label: Single-molecule FISH read by flow cytometry, tracker: flow_cytometry}
+  lc_msms_quant: {label: LC-MS/MS quantification in plasma or serum}
+  auto_immunoanalyzer: {label: Automated clinical immunoanalyzer (ECL)}
+  micro_neutralization: {label: Live-virus microneutralization (cytopathic effect)}
+  focus_reduction: {label: Live-virus focus reduction (immunospot)}
+  pseudovirus_luc: {label: Pseudovirus luciferase neutralization}
+  radio_hplc: {label: Radio-HPLC}
+  radio_tlc: {label: Radio-TLC}
+  serology_immunoassay: {label: Serological immunoassay (HBsAg, anti-HCV, HIV antigen/antibody)}
+  dia_proteomics: {label: Data-independent acquisition proteomics, tracker: ms_proteomics}
+  hplc_fingerprint: {label: HPLC or UHPLC fingerprinting}
+  hptlc: {label: High-performance thin-layer chromatography (HPTLC)}
+  ige_inhibition: {label: IgE-binding potency against pooled human sera}
+  auto_cell_counting: {label: Automated image-based cell counting}
+
+platforms:
+
+  full_empty_ratio:
+    - method: auc
+      source: mccoll_2024
+      quote: 'Quantification of percent full, intermediate, and empty AAV capsids was performed using an Optima AUC (Beckman Coulter).'
+      products:
+        - {name: Optima AUC, vendor: Beckman Coulter, source: mccoll_2024,
+           quote: 'Quantification of percent full, intermediate, and empty AAV capsids was performed using an Optima AUC (Beckman Coulter).'}
+    - method: mass_photometry
+      source: wagner_2023
+      quote: 'Here we demonstrate that mass photometry can be used as an orthogonal method to AUC to accurately quantify the proportions of empty, partially filled, full and overfull particles in AAV samples'
+      products:
+        - {name: SamuxMP, vendor: Refeyn, source: mp_aav_2025,
+           quote: 'The mass photometry data were acquired using a SamuxMP mass photometer (Refeyn Ltd., Oxford, UK) and Refeyn AcquireMP software, v2023R1, under default settings.'}
+    - method: cdms
+      source: colldepena_2022
+      quote: 'charge detection mass spectrometry (CDMS)'
+      products:
+        - {name: Charge detection mass spectrometry service, vendor: Megadalton Solutions, source: mccoll_2024,
+           quote: 'CDMS testing was performed by Megadalton Solutions (Bloomington, IN, USA), according to their procedure'}
+    - method: nanoneedle
+      source: garg_2026
+      quote: "Capsid Titer Assays were performed according to the manufacturer's capsid kit instructions (NanoMosaic True Empty/Full/Partial Kit, AAV9 serotype)."
+      products:
+        - {name: Tessie, vendor: NanoMosaic, source: garg_2026,
+           quote: 'To evaluate the empty/full ratio, we measured the capsid titer'}
+    - method: aex
+      source: colldepena_2022
+      quote: 'anion-exchange chromatography (AEX)'
+    - method: sec_mals
+      source: colldepena_2022
+      quote: 'size-exclusion chromatography multiangle light scattering (SEC-MALS)'
+    - method: uv_spectroscopy
+      source: colldepena_2022
+      quote: 'optical density (OD)'
+    - method: tem
+      source: colldepena_2022
+      quote: 'transmission electron microscopy (TEM)'
+
+  vector_genome_titer:
+    - method: ddpcr
+      source: mccoll_2024
+      quote: 'VG titer was measured by standard droplet digital polymerase chain reaction (ddPCR).'
+      products:
+        - {name: QX200 Droplet Digital PCR, vendor: Bio-Rad, source: mccoll_2024,
+           quote: 'samples were amplified to the endpoint in a thermal cycler and subsequently scanned on a QX200 droplet reader (BioRad)'}
+    - method: nanoneedle
+      source: garg_2026
+      quote: 'We applied the NanoMosaic Tessie nanoneedle platform to quantify AAV9 capsid and genome titers'
+      products:
+        - {name: Tessie, vendor: NanoMosaic, source: garg_2026,
+           quote: 'We applied the NanoMosaic Tessie nanoneedle platform to quantify AAV9 capsid and genome titers'}
+
+  residual_dna:
+    - method: qpcr
+      source: mccoll_2024
+      quote: 'The amount of residual human DNA was determined by quantitative PCR (qPCR) using a commercially available kit'
+      products:
+        - {name: QuantStudio 6 Flex, vendor: Thermo Fisher Scientific, source: mccoll_2024,
+           quote: 'qPCR was performed on the DNA using a primer/probe set directed to a repetitive element in the human DNA and a Quantstudio'}
+    - method: ddpcr
+      source: mccoll_2024
+      quote: 'ddPCR was used to measure residual nucleic acid impurities, including Rep/Cap, manufacturing plasmid sequences and adenovirus E1A.'
+      products:
+        - {name: QX200 Droplet Digital PCR, vendor: Bio-Rad, source: mccoll_2024,
+           quote: 'samples were amplified to the endpoint in a thermal cycler and subsequently scanned on a QX200 droplet reader (BioRad)'}
+
+  purity_impurities:
+    - method: ce_sds
+      source: mccoll_2024
+      quote: 'VP purity and VP1:VP2:VP3 ratios were determined by capillary electrophoresis and performed in the presence of sodium dodecyl sulfate (CE-SDS).'
+      products:
+        - {name: PA800 Plus, vendor: AB Sciex, source: mccoll_2024,
+           quote: 'separated at 18 kV on a PA800 Plus CE system with an uncoated, fused silica capillary (AB Sciex, Framingham MA, USA)'}
+
+  primary_structure:
+    - method: lc_ms_peptide_map
+      source: mccoll_2024
+      quote: 'Sequence coverage was confirmed according to the primary amino acid sequence using BioPharma Finder'
+      products:
+        - {name: Q Exactive HF, vendor: Thermo Fisher Scientific, source: mccoll_2024,
+           quote: 'Data was collected using data-dependent acquisition (DDA, Top 5) in positive mode on a Q Exactive'}
+
+  sequence_identity:
+    - method: long_read
+      source: mccoll_2024
+      quote: 'To characterize encapsidated DNA further, DNA was extracted from OXBS1, OXBS1-F, and OXBS1-I samples and prepared for long-read next generation sequencing using the PacBio platform.'
+      products:
+        - {name: Revio, vendor: Pacific Biosciences, source: garg_2026,
+           quote: 'Prepared libraries were loaded onto the PacBio Revio instrument.'}
+        - {name: Sequel II, vendor: Pacific Biosciences, source: mccoll_2024,
+           quote: 'Next generation sequencing was performed on the PacBio Sequel II.'}
+
+  cell_identity_phenotype:
+    - method: flow
+      source: cai_2021
+      quote: 'identity testing may be performed with molecular assays, but it is often preformed using flow cytometry'
+      products:
+        - {name: CytoFLEX, vendor: Beckman Coulter, source: msc_identity_2026,
+           quote: 'Then, cells were washed and resuspended in 500 μL PBS and analyzed using a CytoFLEX flow cytometer (Beckman Coulter, Brea, CA, USA).'}
+        - {name: FACSCanto II, vendor: BD Biosciences, source: cai_2021,
+           quote: 'the samples were washed on BD FACS'}
+
+  transgene_expression:
+    - method: flow
+      source: cai_2021
+      quote: 'to determine the transduction efficiency of FGFR4 CAR T-cells and KK-LC-1 TCR T-cells'
+      products:
+        - {name: FACSCanto II, vendor: BD Biosciences, source: cai_2021,
+           quote: 'The percentage of cells expressing the transduction efficiency and identity markers on each of the three cryopreserved CAR/TCR T-cell products was measured and compared using BD FACSCanto II (Canto II) and BD FACSCanto 10-Color (Canto X) instruments'}
+
+  viability_count:
+    - method: flow
+      source: cai_2021
+      quote: 'The viability, CD3 percentage, CD4/CD8 composition and transduction efficiency and identity were examined by flow cytometry.'
+      products:
+        - {name: FACSCanto II, vendor: BD Biosciences, source: cai_2021,
+           quote: 'the samples were washed on BD FACS'}
+    - method: auto_cell_counting
+      source: luna_count_2026
+      quote: 'The most widely used methods include manual cell counting using a hemocytometer and automated cell counters.'
+      products:
+        - {name: LUNA-II, vendor: Logos Biosystems, source: luna_count_2026,
+           quote: 'The total cell, viable, and non-viable cell numbers were assessed using a LUNA-II™ automated cell counter (Logos Biosystems, Anyang, South Korea).'}
+        - {name: Vi-CELL BLU, vendor: Beckman Coulter, source: luna_count_2026,
+           quote: 'Vi-CELL® BLU cell viability analyzer provided accurately measuring viability, ranging 0% to 100%'}
+
+  sterility:
+    - method: membrane_filtration
+      source: pinto_2015
+      quote: 'The aims of this study were to evaluate the performance of the BacT/ALERT R 3D system in detecting microorganisms in large-volume parenteral solutions that were intentionally contaminated and to compare this system to pharmacopoeia sterility testing using the membrane filtration method.'
+    - method: automated_culture
+      source: pinto_2015
+      quote: 'The results indicated that there were no significant differences between the methods regarding the ability to detect microbial contamination; however, detection with the BacT/ALERT R 3D system was faster compared to the pharmacopoeia method.'
+      products:
+        - {name: BacT/ALERT 3D, vendor: bioMérieux, source: pinto_2015,
+           quote: 'Therefore, the BacT/ALERT R 3D system is a viable alternative for assessing the sterility of injectable products.'}
+
+  mycoplasma:
+    - method: culture_indicator
+      source: dabrazhynetskaya_2020
+      quote: 'Conventionally, cell therapy products are tested for Mycoplasma contamination by culture and cell indicator methods, as described in the European and United States Pharmacopeias.'
+    - method: nat_pcr
+      source: dabrazhynetskaya_2020
+      quote: 'Nucleic acid amplification technique (NAT) methods have been gaining favor for Mycoplasma testing due to their speed and specificity; however, they must first be qualified as meeting or exceeding the sensitivity of the compendial method.'
+      products:
+        - {name: CytoCheck Mycoplasma detection kit, vendor: Greiner, source: nubling_2011,
+           quote: 'CytoCheck® from Greiner, MycoTOOL® from Roche, MycoSEQ® Mycoplasma detection kit from Life Technologies.'}
+        - {name: MycoTOOL PCR Mycoplasma detection kit, vendor: Roche, source: dabrazhynetskaya_2020,
+           quote: 'Briefly, our Mycoplasma detection assay utilizes the commercially available MycoTOOL PCR Mycoplasma detection kit (Roche) with a modified protocol in order to obtain the required 10 CFU/mL sensitivity level.'}
+        - {name: MycoSEQ Mycoplasma detection kit, vendor: Thermo Fisher Scientific (Life Technologies), source: nubling_2011,
+           quote: 'CytoCheck® from Greiner, MycoTOOL® from Roche, MycoSEQ® Mycoplasma detection kit from Life Technologies.'}
+
+  glycan_profile:
+    - method: hilic_flr_ms
+      source: yu_2020
+      quote: 'The analysis of released N-glycans is commonly conducted by HILIC separation, followed by identification using either retention time or accurate mass.'
+      products:
+        - {name: BioAccord system, vendor: Waters, source: yu_2020,
+           quote: 'The labeled released N-glycans were analyzed on a Waters BioAccord system.'}
+
+  aggregates_variants:
+    - method: sec_hplc
+      source: hlx01_2019
+      quote: 'SEC-HPLC was performed to quantify molecular size variants on an Agilent 1260 HPLC system'
+      products:
+        - {name: 1260 Infinity HPLC, vendor: Agilent, source: hlx01_2019,
+           quote: 'SEC-HPLC was performed to quantify molecular size variants on an Agilent 1260 HPLC system'}
+    - method: cex
+      source: hlx01_2019
+      quote: 'The distribution of charge variant was evaluated by CEX analysis using ProPac WCX-10'
+      products:
+        - {name: 1260 Infinity HPLC, vendor: Agilent, source: hlx01_2019,
+           quote: 'The distribution of charge variant was evaluated by CEX analysis using ProPac WCX-10 (Thermo Scientific, 4.0 mm × 250 mm) on an Agilent 1260 HPLC system.'}
+    - method: icief
+      source: hlx01_2019
+      quote: 'The icIEF method was used to determine isoelectric point (pI) values of charge variants in the sample.'
+      products:
+        - {name: iCE3 icIEF, vendor: ProteinSimple, source: hlx01_2019,
+           quote: 'The mixture was loaded onto an iCE3 icIEF instrument (Protein Simple) and resolved by pre-focusing for 1 min at 1500 V, and focusing for 6 min at 3000 V.'}
+
+  host_cell_protein:
+    - method: elisa
+      source: astral_2026
+      quote: 'Multianalyte enzyme-linked immunosorbent assays (ELISAs) are the current gold standard for determining total HCP concentration and are the primary release assay used in industry.'
+    - method: lc_ms_hcp
+      source: astral_2026
+      quote: 'Due to its ability to determine individual HCP concentrations, liquid chromatography tandem mass spectrometry is increasingly utilized as an orthogonal method to ELISA for HCP monitoring.'
+      products:
+        - {name: Orbitrap Astral, vendor: Thermo Fisher Scientific, source: astral_2026,
+           quote: 'In this study the Orbitrap Astral MS was utilized to perform HCP analysis on a wide range of protein biotherapeutics including IgG1, IgG2, IgG4, bispecific and Fc-fusion products.'}
+
+  drug_antibody_ratio:
+    - method: hic_uv
+      source: chen_adc_2019
+      quote: 'For comparison, analyses were also performed using a time-of-flight (TOF) mass analyzer and hydrophobic interaction chromatography with ultraviolet and visual light detector (HIC-UV/Vis).'
+    - method: native_ms
+      source: chen_adc_2019
+      quote: 'the trend in ADC analysis has been moving towards native mass spectrometry (MS) characterization using high-resolving MS (HRMS) instruments for drug-to-antibody ratio (DAR) determination'
+    - method: triple_quad_ms
+      source: chen_adc_2019
+      quote: 'In this publication, a triple quadrupole mass spectrometer with a mass window up to 2040 m / z was evaluated for average DAR and molecular weight (Mw) determination of cysteine-linked trastuzumab-vcMMAE ADCs with eight distinct average DAR values.'
+      products:
+        - {name: Xevo TQ-S Micro, vendor: Waters, source: chen_adc_2019,
+           quote: 'Triple quadrupole mass analyses were performed using a Waters Xevo TQ-S Micro MS equipped with a Z-spray ESI source connected to a Waters Acquity UPLC system.'}
+    - method: tof_ms
+      source: chen_adc_2019
+      quote: "For comparison, all samples were also analyzed using Agilent's QTOF 6550 iFunnel LC/MS equipped with an ESI source connected to Agilent's 1290 Infinity II LC system."
+      products:
+        - {name: 6550 iFunnel Q-TOF, vendor: Agilent, source: chen_adc_2019,
+           quote: "For comparison, all samples were also analyzed using Agilent's QTOF 6550 iFunnel LC/MS equipped with an ESI source connected to Agilent's 1290 Infinity II LC system."}
+
+  endotoxin:
+    - method: gel_clot
+      source: smulders_2012
+      quote: 'In general, three different LAL assays are used worldwide: gel clot, turbidimetric (increase in turbidity) and chromogenic (color formation) assay.'
+      products:
+        - {name: PYROGENT Plus LAL assay, vendor: Lonza, source: smulders_2012,
+           quote: 'The gel clot PYROGENT® Plus LAL assay and the endpoint chromogenic QCL-1000® LAL assay were purchased from Lonza (Verviers, Belgium).'}
+    - method: chromogenic_lal
+      source: smulders_2012
+      quote: 'The chromogenic-based LAL assays (chromogenic LAL assay and the Endosafe-PTS) are, compared to the semiquantitative gel clot LAL assay, more quantitative.'
+      products:
+        - {name: Endosafe Endochrome-K, vendor: Charles River, source: bolden_2020,
+           quote: "The kinetic chromogenic LAL assay (Endosafe Endochrome-K™, Charles River Laboratories) was used according to the manufacturer's instructions."}
+        - {name: Endosafe Portable Test System (PTS), vendor: Charles River, source: smulders_2012,
+           quote: 'The Endosafe®-Portable Test System (PTS) Cartridges were purchased from Charles River (Wilmington, United States).'}
+        - {name: QCL-1000 endpoint chromogenic LAL assay, vendor: Lonza, source: smulders_2012,
+           quote: 'The gel clot PYROGENT® Plus LAL assay and the endpoint chromogenic QCL-1000® LAL assay were purchased from Lonza (Verviers, Belgium).'}
+    - method: rfc
+      source: bolden_2020
+      quote: 'In contrast, recombinant Factor C (rFC) assays are purely endotoxin-specific, as all additional Horseshoe Crab blood constituents are eliminated.'
+      products:
+        - {name: ENDOLISA, vendor: bioMérieux (Hyglos), source: bolden_2020,
+           quote: 'As alternative to the LAL test, two tests based on recombinant Factor C (ENDOZYME ® , ENDOLISA ® , Hyglos GmbH, a bioMérieux company, Bernried, Germany) were used.'}
+        - {name: ENDOZYME, vendor: bioMérieux (Hyglos), source: bolden_2020,
+           quote: 'As alternative to the LAL test, two tests based on recombinant Factor C (ENDOZYME ® , ENDOLISA ® , Hyglos GmbH, a bioMérieux company, Bernried, Germany) were used.'}
+
+  potency:
+    - method: ifn_release
+      source: unitc_2026
+      quote: 'Currently, the most performed potency test is the quantification of interferon-gamma (IFN-γ) production after CAR-T cell stimulation.'
+    - method: cytotoxicity
+      source: unitc_2026
+      quote: 'Currently, four techniques can be used for this measurement: Chromium-51 release, bioluminescence (luciferase-luciferin reaction), enzymatic release assays, impedance-based assays, and flow cytometry.'
+      products:
+        - {name: Incucyte, vendor: Sartorius, source: potency_lnp_2026,
+           quote: 'Kinetics of immune cell-mediated target cytolysis were quantified using the image-based Sartorius Incucyte system.'}
+        - {name: Spark microplate reader, vendor: Tecan, source: potency_lnp_2026,
+           quote: 'The plate was immediately placed into a Tecan Spark Microplate Reader for analysis of total luminescence.'}
+    - method: flow
+      source: potency_atmp
+      quote: 'These data suggest that quantitative analysis of CAR expression can indeed be used as a rapid and surrogate potency assay for GMP release, instead of more laborious cytotoxicity assays.'
+
+  vector_copy_number:
+    - method: ddpcr
+      source: vcn_multi
+      quote: 'More recently, droplet digital PCR (ddPCR) has emerged as a more accurate and precise method for quantification of vector copy number (VCN) as a surrogate for CAR T cell persistence in clinical trials.'
+      products:
+        - {name: QX ONE Droplet Digital PCR, vendor: Bio-Rad, source: vcn_titer,
+           quote: 'Thermal cycling for all ddPCR experiments was performed using a Bio-Rad QX ONE workstation'}
+        - {name: QX200 Droplet Digital PCR, vendor: Bio-Rad, source: vcn_multi,
+           quote: 'ddPCR duplex and multiplex assays were performed using a Bio-Rad Auto DG QX200 ddPCR system (Bio-Rad Laboratories, Hercules, CA)'}
+    - method: qpcr
+      source: vcn_titer
+      quote: 'A common analysis implements vector-specific targets where primer and probe sets are customized for each vector, and measurement includes qPCR, ddPCR, and digital PCR (dPCR).'
+
+  infectious_titer:
+    - method: ddpcr
+      source: vcn_titer
+      quote: 'Development of a universal method to determine lentivirus infectious titer and vector copy number (VCN) of lenti-modified cells was performed using droplet digital PCR (ddPCR).'
+      products:
+        - {name: QX ONE Droplet Digital PCR, vendor: Bio-Rad, source: vcn_titer,
+           quote: 'Thermal cycling for all ddPCR experiments was performed using a Bio-Rad QX ONE workstation'}
+    - method: flow
+      source: vcn_titer
+      quote: 'Results of this study suggest comparability among our established ddPCR and flow cytometry assays for the determination of lentivirus infectious titer.'
+
+  rna_integrity:
+    - method: ip_rp_hplc
+      source: mrna_lc_2025
+      quote: 'IP-RP HPLC methods for mRNA integrity analysis have been described, with the aim of separating full-length mRNA from partial-length products, including degraded mRNA.'
+    - method: ce_mce
+      source: mrna_lc_2025
+      quote: 'CE and mCE approaches are typically employed for the analysis of mRNA integrity, achieving high resolution separations of large RNAs under denaturing conditions.'
+      products:
+        - {name: Fragment Analyzer, vendor: Agilent, source: mrna_lc_2025,
+           quote: 'Comparative analysis of mRNA separations on commercial capillary gel electrophoresis instruments demonstrated higher resolution was achieved on the Sciex PA800 Plus, while other commercial systems such as the Fragment Analyzer were more appropriate for high-throughput analysis'}
+        - {name: PA800 Plus, vendor: AB Sciex, source: mrna_lc_2025,
+           quote: 'Comparative analysis of mRNA separations on commercial capillary gel electrophoresis instruments demonstrated higher resolution was achieved on the Sciex PA800 Plus, while other commercial systems such as the Fragment Analyzer were more appropriate for high-throughput analysis'}
+    - method: lc_ms_oligo
+      source: mrna_lc_2025
+      quote: 'Both LC-MS and LC-MS/MS methods can be used for quantitative evaluation of 5′ capping efficiency.'
+
+  particle_characterization:
+    - method: dls
+      source: lnp_size
+      quote: 'The hydrodynamic diameter and particle size distribution of nanoparticles were measured using a dynamic light scattering method with a Nano ZS Zetasizer, Malvern Instruments Corp, UK.'
+      products:
+        - {name: Zetasizer Nano ZS, vendor: Malvern Panalytical, source: lnp_size,
+           quote: 'The hydrodynamic diameter and particle size distribution of nanoparticles were measured using a dynamic light scattering method with a Nano ZS Zetasizer, Malvern Instruments Corp, UK.'}
+
+  adventitious_ngs:
+    - method: cell_culture_av
+      source: avd_ngs_2026
+      quote: 'As expected, a higher sensitivity of virus detection was seen in the cell culture assays compared with NGS.'
+    - method: ngs_short_read
+      source: avd_ngs_2026
+      quote: 'NGS was agreed to be superior to classical methods in terms of breadth of detection and overall quality and performance of the technology, particularly for replacing the in vivo assays.'
+      products:
+        - {name: NextSeq 2000, vendor: Illumina, source: avd_ngs_2026,
+           quote: 'Illumina NextSeq 2000 uses sequencing by synthesis, releasing fluorophores as new nucleotides are incorporated into the new strand; it produces hundreds of millions of short reads and is extremely accurate'}
+    - method: long_read
+      source: avd_ngs_2026
+      quote: 'The long-read sequencing technology used was Oxford Nanopore sequencing'
+      products:
+        - {name: PromethION, vendor: Oxford Nanopore Technologies, source: avd_ngs_2026,
+           quote: 'Adaptive sampling is a unique feature available on the PromethION that allows the enrichment or depletion of target sequences.'}
+
+  genomic_stability:
+    - method: g_banding
+      source: ipsc_stab_2025
+      quote: 'Karyotyping by G banding analysis is a standard approach for identifying chromosomal anomalies in hiPSCs, yet it is limited to detecting alterations exceeding 5 Mb in size and lacks the precision to pinpoint the exact sites of variation.'
+    - method: ogm
+      source: ipsc_stab_2025
+      quote: 'Optical Genome Mapping (OGM) generates long, labeled DNA molecules that enable the rapid and efficient assembly of comprehensive whole-genome maps'
+      products:
+        - {name: Saphyr, vendor: Bionano Genomics, source: ipsc_stab_2025,
+           quote: 'The labeled DNA, at a concentration of 4 to 15 ng/mL, was loaded onto the Saphyr Chip G2.3 (Bionano Genomics) and run on a Bionano Saphyr Gen2 instrument.'}
+    - method: snp_array
+      source: ipsc_stab_2025
+      quote: 'Additionally, microarray-based techniques such as the KaryoStat™ HD Assay have been used to detect chromosomal abnormalities in clinical grade iPSCs with a higher resolution than G-banding.'
+      products:
+        - {name: KaryoStat HD Assay, vendor: Thermo Fisher Scientific, source: ipsc_stab_2025,
+           quote: 'Additionally, microarray-based techniques such as the KaryoStat™ HD Assay have been used to detect chromosomal abnormalities in clinical grade iPSCs with a higher resolution than G-banding.'}
+    - method: wes
+      source: ipsc_stab_2025
+      quote: 'All iPSC lines underwent rigorous quality control, including tests for pluripotency, differentiation potential, genomic integrity (analyzed by G-banded karyotyping and WES), and microbiological safety (including sterility and mycoplasma screening).'
+      products:
+        - {name: NovaSeq X Plus, vendor: Illumina, source: ipsc_stab_2025,
+           quote: 'The library was sequenced on NovaSeq X Plus sequencing platform (Illumina) using the Paired-end 150 bp (PE150) sequencing strategy.'}
+
+  ada:
+    - method: bridging_elisa
+      source: ada_platforms
+      quote: 'In recent times, the most common ADA assay format is a bridging assay and the traditional enzyme-linked immunosorbent assay (ELISA) is often a suitable option.'
+      products:
+        - {name: Synergy HT microplate reader, vendor: BioTek, source: ada_platforms,
+           quote: 'ELISA Absorbance was measured on the Synergy HT instrument (Biotek, Luzern, Switzerland).'}
+    - method: ecl
+      source: ada_platforms
+      quote: 'However, new immunoassay platforms have been developed including MSD, Gyrolab, and AlphaLISA with improved sensitivity, accuracy, variability, reduced assay time, and reduced sample volume requirements.'
+      products:
+        - {name: Sector Imager 6000, vendor: Meso Scale Discovery, source: ada_platforms,
+           quote: 'MSD Electrochemiluminescence was measured on the Sector Imager 6000 instrument (Meso Scale Discovery, Rockville, MD, United States).'}
+    - method: micro_immunoassay
+      source: ada_platforms
+      quote: 'An acid dissociation step successfully improved the drug tolerance for all 4 technology platforms and the required drug tolerance was achieved with the Gyrolab and MSD platforms.'
+      products:
+        - {name: Gyrolab Workstation, vendor: Gyros, source: ada_platforms,
+           quote: 'Gyrolab Fluorescence was measured on the Gyrolab Workstation with the Gyrolab Control software (v5.4.0) (Gyros AB, Uppsala, Sweden).'}
+
+  elemental_impurities:
+    - method: icp_ms
+      source: ei_icpms
+      quote: 'we developed high throughput ICP-MS method for the quantitative determination of 62 elemental impurities in high matric calcium carbonate samples and validated according to USP 233.'
+      products:
+        - {name: 7900 ICP-MS, vendor: Agilent, source: ei_icpms,
+           quote: 'All element determinations were performed on an Agilent 7900 ICP-MS system equipped with standard nickel sampling and skimmer cones, a glass concentric nebulizer, quartz spray chamber, and quartz torch with a 2.5 mm internal diameter injector.'}
+        - {name: iCAP RQ ICP-MS, vendor: Thermo Fisher Scientific, source: ei_icap,
+           quote: 'ICP-MS experiments were carried out using an iCAP RQ mass spectrometer (Thermo Fisher Scientific, USA) equipped with an ASX-560 autosampler (Teledyne Cetac Technologies).'}
+
+  patient_selection_imaging:
+    - method: pet_ct
+      source: psma_dosi
+      quote: 'Based on the [ 68 Ga]Ga-PSMA-PET/CT signal, an index lesion was defined for each patient (taking into account SUV max value as well as suitable lesion size for dosimetry).'
+      products:
+        - {name: Biograph mCT, vendor: Siemens Healthineers, source: psma_elig_2026,
+           quote: 'All patients underwent PSMA PET/CT on a Biograph mCT system (Siemens Healthineers, Zürich, Switzerland).'}
+
+  dosimetry:
+    - method: spect_ct
+      source: psma_dosi
+      quote: 'For dosimetry, all patients received SPECT/CT imaging at 1, 24, 48, 72, and 168 h after each therapy on either a Symbia T16 or Symbia Intevo Bold system (Siemens Healthineers, Erlangen, Germany).'
+      products:
+        - {name: Symbia Intevo Bold, vendor: Siemens Healthineers, source: psma_dosi,
+           quote: 'For dosimetry, all patients received SPECT/CT imaging at 1, 24, 48, 72, and 168 h after each therapy on either a Symbia T16 or Symbia Intevo Bold system (Siemens Healthineers, Erlangen, Germany).'}
+        - {name: Symbia T16, vendor: Siemens Healthineers, source: psma_dosi,
+           quote: 'For dosimetry, all patients received SPECT/CT imaging at 1, 24, 48, 72, and 168 h after each therapy on either a Symbia T16 or Symbia Intevo Bold system (Siemens Healthineers, Erlangen, Germany).'}
+
+  on_target_editing:
+    - method: amplicon_seq
+      source: star_ge_2026
+      quote: 'The protocol consists of four distinct stages: (1) generation of genome-edited cell populations, (2) amplicon library preparation and sequencing, (3) data upload and processing in CleanFinder, and (4) analysis and interpretation of genome editing outcomes.'
+      products:
+        - {name: MiSeq i100 Plus, vendor: Illumina, source: star_ge_2026,
+           quote: 'In this study, libraries were sequenced on an Illumina MiSeq i100 Plus instrument, which demonstrated robust performance with low-diversity amplicon libraries.'}
+
+  integration_site:
+    - method: long_read
+      source: aav_isa_2026
+      quote: 'When combined with long-read nanopore sequencing, this CRISPR-Cas9-based workflow preserves native AAV integration states and enables unbiased detection of integration junctions.'
+      products:
+        - {name: PromethION, vendor: Oxford Nanopore Technologies, source: aav_isa_2026,
+           quote: 'Sequencing was performed on a PromethION platform using R10.4.1 flow cells (Oxford Nanopore Technologies, FLO-MIN114, Oxford, UK)'}
+    - method: ngs_short_read
+      source: lv_scd_2026
+      quote: 'VISA was performed at the National Gene Vector Biorepository using a modification of the INSPIIRED method adapted for NextSeq sequencing (Illumina, San Diego, CA).'
+      products:
+        - {name: NextSeq 2000, vendor: Illumina, source: aav_isa_2026,
+           quote: 'A total of 8 prepared DNA libraries, which consisted of seven Hela-AAV2-eGFP single-cell clones and an untransduced HeLa cell negative control sample, were sequenced using NextSeq 1000/2000 P1 reagents (300 cycles) on the NextSeq 2000 (Illumina)'}
+
+  residual_undifferentiated:
+    - method: qpcr
+      source: resid_ipsc_2020
+      quote: 'could be used to detect residual cells in a highly sensitive manner using qPCR'
+    - method: ddpcr
+      source: resid_ipsc_2020
+      quote: 'We estimated the actual RNA count of these markers in one undifferentiated iPSC by droplet digital PCR'
+      products:
+        - {name: QX200 Droplet Digital PCR, vendor: Bio-Rad, source: resid_ipsc_2020,
+           quote: 'After the PCR, the samples were analyzed using a QX200 Droplet Reader (Bio-Rad) and QuantaSoft (Bio-Rad).'}
+    - method: smfish_flow
+      source: resid_ipsc_2020
+      quote: 'We applied the single-molecule FISH (smFISH) method followed by flow cytometry analysis.'
+
+  plasmid_topology:
+    - method: ce_mce
+      source: pdna_cge_2025
+      quote: 'the suitability of CGE for the quantification of different types of DNA damage and the related isoforms, such as supercoiled, open-circular and linear plasmid DNA'
+      products:
+        - {name: QIAxcel Advanced, vendor: Qiagen, source: pdna_cge_2025,
+           quote: 'The capillary gel electrophoresis measurements were performed on a QIaxcel Advanced system (Qiagen-Hilden, Germany) in combination with the standard QIaxcel DNA Screening Kit'}
+    - method: aex
+      source: ivt_analytics_2026
+      quote: 'Beyond monolithic platforms, packed-bed strong and weak anion-exchange columns are frequently employed for the separation of plasmid isoforms.'
+
+  free_payload:
+    - method: lc_msms_quant
+      source: adc_lcms_2026
+      quote: 'LC-MS/MS methods for measuring unconjugated payload concentrations have been described in 16 publications.'
+      products:
+        - {name: Triple Quad 5500, vendor: SCIEX, source: crb701_2026,
+           quote: 'The assay was performed on an AB SCIEX LC-30 system (SCIEX) equipped with an ACQUITY Ultra-Performance Liquid Chromatography ethylene bridged hybrid C18 column (1.7 μm, 2.1 × 50 mm) and an AB SCIEX Triple Quad 5500 mass spectrometer.'}
+
+  pk_lcms:
+    - method: lc_msms_quant
+      source: tdm_lcms_2025
+      quote: 'This study presents the development and full validation of a rapid, selective, and sensitive LC-MS/MS method for the simultaneous quantification of these three drugs in spiked human plasma.'
+      products:
+        - {name: LCMS-8050 triple quadrupole, vendor: Shimadzu, source: tdm_lcms_2025,
+           quote: 'The chromatographic separation was performed using a Shimadzu UHPLC-MS/MS system consisting of a Nexera-i LC-2040C UHPLC (Shimadzu, Kyoto, Japan) coupled with an LCMS-8050 triple quadrupole mass spectrometer equipped with an electrospray ionization (ESI) source.'}
+        - {name: Xevo TQ-S, vendor: Waters, source: vnx_lcms_2026,
+           quote: 'The sample analysis was performed by UPLC-MS/MS consisting of a Waters Xevo TQ-S triple quadrupole tandem mass spectrometer (Milford, MA, USA) and a Waters Acquity UPLC I-Class system (Milford, MA, USA).'}
+
+  pk_lba:
+    - method: micro_immunoassay
+      source: gyrolab_pk_2026
+      quote: 'A microfluidic ligand binding assay platform, Gyrolab, has been employed for the analysis of biotherapeutics due to its high-throughput capabilities and reduced assay development time.'
+      products:
+        - {name: Gyrolab, vendor: Gyros Protein Technologies, source: gyrolab_pk_2026,
+           quote: 'The pharmacokinetic study in monkeys was conducted in a previous study, and sample analysis in the present study was performed using the Gyrolab system.'}
+    - method: elisa
+      source: bvz_lba_2026
+      quote: 'We developed and evaluated PK assays for BVZ in human serum using enzyme-linked immunosorbent assays (ELISA) and Meso Scale Discovery (MSD) immunoassay platforms to assess sensitivity and performance.'
+      products:
+        - {name: Synergy H1 microplate reader, vendor: BioTek, source: bvz_lba_2026,
+           quote: 'ELISA used a Synergy H1 multimode Microplate reader for absorbance measurements, and the BioTek Microplate washer ensured efficient washing of the plates.'}
+    - method: ecl
+      source: bvz_lba_2026
+      quote: 'In contrast, the MSD assay utilized electrochemiluminescence detection with Sulfo Tag labeling, offering a 20-fold higher sensitivity and detecting BVZ at concentrations as low as 500 pg/mL.'
+      products:
+        - {name: Sector S 600, vendor: Meso Scale Discovery, source: bvz_lba_2026,
+           quote: 'Sector S 600 Micro plate Reader used for ECL signal detection in MSD assays.'}
+    - method: auto_immunoanalyzer
+      source: cobas_lba_2026
+      quote: 'This study assessed the automated cobas e411 immunoanalyzer as a high-efficiency alternative to manual ELISA for pharmacokinetic and pharmacodynamic analyses.'
+      products:
+        - {name: cobas e411, vendor: Roche Diagnostics, source: cobas_lba_2026,
+           quote: 'The cobas e411 benchtop immunoanalyzer (Roche Diagnostics GmbH, Mannheim, Germany) was our choice due to internal availability and its optimal balance of reliable and simple assay execution, efficient throughput, and a small footprint.'}
+
+  off_target_editing:
+    - method: ngs_short_read
+      source: tracking_seq2_2026
+      quote: 'In the targeted amplicon sequencing and hybrid-capture targeted sequencing data analysis, off-target sites with mapping rates below 10% or mapped reads below 1000 were considered failures and excluded.'
+      products:
+        - {name: NovaSeq 6000, vendor: Illumina, source: tracking_seq2_2026,
+           quote: 'Sequencing was conducted on the Illumina NovaSeq 6000 platform.'}
+        - {name: DNBSEQ-T7, vendor: MGI, source: tracking_seq2_2026,
+           quote: 'Finally, the library was amplified using VAHTS HiFi Amplification Mix and sequenced on the DNBSEQ-T7 platform.'}
+
+  replication_competent_virus:
+    - method: cell_culture_av
+      source: rcaav_qpcr_2025
+      quote: 'Here, we have developed a sensitive, cell-based assay for detection of rcAAV in AAV8 preparations.'
+    - method: qpcr
+      source: rcaav_qpcr_2025
+      quote: 'qPCR was performed targeting amplification of the rep2 gene with the QuantStudio 7 Flex (Applied Biosystems, Waltham, MA).'
+      products:
+        - {name: QuantStudio 7 Flex, vendor: Thermo Fisher Scientific (Applied Biosystems), source: rcaav_qpcr_2025,
+           quote: 'qPCR was performed targeting amplification of the rep2 gene with the QuantStudio 7 Flex (Applied Biosystems, Waltham, MA).'}
+
+  cellular_kinetics:
+    - method: flow
+      source: cart_kinetics_2026
+      quote: 'Assessments of chimeric antigen receptor (CAR) T-cell pharmacokinetics by flow cytometry (FC) and a droplet digital PCR (ddPCR) assay were compared in adult patients with relapsed/refractory (R/R) B-cell acute lymphoblastic leukemia (B-ALL) following treatment with obecabtagene autoleucel (obe-cel) in the phase Ib/II FELIX study'
+      products:
+        - {name: FACSLyric, vendor: BD Biosciences, source: cart_kinetics_2026,
+           quote: 'Cells were counted using the Becton Dickinson (BD) FACSLyric FC system incorporating the BD cytometer and tracking beads for automated cytometer setup.'}
+        - {name: MACSQuant Analyzer 10, vendor: Miltenyi Biotec, source: cart_enrich_2026,
+           quote: 'CAR-T cell analysis was performed using the automated enrichment, EnrichS acquisition mode on the MACSQuant Analyzer 10 (Miltenyi Biotec'}
+    - method: ddpcr
+      source: cart_kinetics_2026
+      quote: 'More recently, methods for monitoring CAR T-cell expansion and persistence using droplet digital PCR (ddPCR) have been described'
+      products:
+        - {name: QX200 Droplet Digital PCR, vendor: Bio-Rad, source: cart_kinetics_2026,
+           quote: 'Droplet fluorescence was measured using the QX200 Droplet Reader, and data analyzed using QX Manager v1.2 (Bio-Rad).'}
+
+  neutralizing_antibody:
+    - method: micro_neutralization
+      source: nab_assays_2026
+      quote: 'To investigate mechanisms causing these absolute titer differences, we compared 28 samples with three assays: a live virus cytopathic effect (CPE)-based microneutralization assay, a live virus focus reduction (immunospot, IS) assay, and a pseudotyped virus luciferase expression reduction (pseudovirus, PV) assay.'
+    - method: focus_reduction
+      source: nab_assays_2026
+      quote: 'Plates were imaged using an ImmunoSpot S6 Ultra-V analyzer (Cellular Technologies Europe), and foci were counted using the BioSpot counting module.'
+      products:
+        - {name: ImmunoSpot S6 Ultra-V, vendor: Cellular Technology Limited, source: nab_assays_2026,
+           quote: 'Plates were imaged using an ImmunoSpot S6 Ultra-V analyzer (Cellular Technologies Europe), and foci were counted using the BioSpot counting module.'}
+    - method: pseudovirus_luc
+      source: nab_assays_2026
+      quote: 'Luminescence signal was measured using the Nano-Glo Luciferase Assay System (Promega, #N1130), and RLU values were obtained using a FLUOstar Omega plate reader (BMG Labtech).'
+      products:
+        - {name: FLUOstar Omega, vendor: BMG Labtech, source: nab_assays_2026,
+           quote: 'Luminescence signal was measured using the Nano-Glo Luciferase Assay System (Promega, #N1130), and RLU values were obtained using a FLUOstar Omega plate reader (BMG Labtech).'}
+
+  immune_response:
+    - method: ifn_release
+      source: hbv_vax_2026
+      quote: 'IFN-γ ELISpot assays were performed using a commercial kit (BD Biosciences, San Jose, CA, USA).'
+      products:
+        - {name: Automated ELISpot reader, vendor: AID, source: hbv_vax_2026,
+           quote: 'counted using an automated ELISpot reader (AID GmbH, Strassberg, Germany)'}
+    - method: flow
+      source: hbv_vax_2026
+      quote: 'To further characterize the T-cell subsets activated by different vaccine modalities, we analyzed splenocytes stimulated with the HBsAg peptide pool by flow cytometry.'
+
+  radiochemical_purity:
+    - method: radio_hplc
+      source: ga_fapi_2026
+      quote: 'Radiochemical purity exceeded the acceptance threshold of 95.0% by radio-TLC and radio-HPLC at release.'
+      products:
+        - {name: Acquity H-Class UPLC, vendor: Waters, source: ga_fapi_2026,
+           quote: 'Radio-HPLC and UV-HPLC analyses were carried out on an Acquity H-Class UPLC system (Waters, Saint-Quentin-en-Yveline, France)'}
+        - {name: HERM LB 500 NaI detector, vendor: Berthold, source: ga_fapi_2026,
+           quote: 'coupled to a NaI detector (HERM LB 500, Berthold, Bad Wildbad, Germany)'}
+    - method: radio_tlc
+      source: ga_fapi_2026
+      quote: 'Analytical methods were validated in accordance with ICH Q2(R2) (ICH Q2 2024) for radio-TLC, radio-HPLC and UV-HPLC analyses'
+
+  shedding_biodistribution:
+    - method: ddpcr
+      source: ad_shed_2025
+      quote: 'To consider the future setting of acceptance criteria for method validation in a guideline, we aimed to develop and validate a method for quantifying a model adenoviral (Ad) vector vaccine (Ad-hCovHKU1S-2A-GFP) using dPCR and qPCR in biological matrices and assessed its biodistribution in mice.'
+      products:
+        - {name: QX200 Droplet Digital PCR, vendor: Bio-Rad, source: ad_shed_2025,
+           quote: 'Reference material was DNA extracted from the Ad-hCovHKU1S-2A-GFP vector, and the DNA copy number of reference material was confirmed using both dPCR on QX200 (Bio-Rad, Hercules, CA, US) and QuantStudio 3D (Thermo Fisher Scientific, Waltham, MA, US)'}
+        - {name: QuantStudio 3D Digital PCR, vendor: Thermo Fisher Scientific, source: ad_shed_2025,
+           quote: 'Reference material was DNA extracted from the Ad-hCovHKU1S-2A-GFP vector, and the DNA copy number of reference material was confirmed using both dPCR on QX200 (Bio-Rad, Hercules, CA, US) and QuantStudio 3D (Thermo Fisher Scientific, Waltham, MA, US)'}
+    - method: qpcr
+      source: ad_shed_2025
+      quote: 'The pre-defined acceptance criteria on dPCR and qPCR may be applicable to the biodistribution and shedding of viral vector-based vaccines.'
+
+  donor_viral_markers:
+    - method: nat_pcr
+      source: donor_nat_2026
+      quote: 'Since its initial implementation in the 1990s, NAT has substantially improved the detection of human immunodeficiency virus (HIV), hepatitis C virus (HCV), and hepatitis B virus (HBV)'
+      products:
+        - {name: cobas TaqScreen MPX, vendor: Roche Diagnostics, source: donor_nat_2026,
+           quote: 'Screening for HBV DNA, HCV, HIV‐1 (group M, O), and HIV‐2 RNA: Donor samples were tested in pools of six and resolution of positive pools was performed individually, by a multiplex PCR test (cobas Taq screen MPX, roche).'}
+    - method: serology_immunoassay
+      source: donor_nat_2026
+      quote: 'The study recommends the parallel use of both serology and NAT screening of donated blood in countries that have high seroprevalence of these viral infections.'
+      products:
+        - {name: Architect i2000, vendor: Abbott, source: donor_nat_2026,
+           quote: 'Serological screening: HBsAg, anti‐HCV, and HIV antigen‐antibody combination assay on an automated immunoassay analyser, (Architect i2000, Abbott).'}
+        - {name: Elecsys HIV Duo, vendor: Roche Diagnostics, source: donor_sero_2026,
+           quote: 'In this study, we compared the performances of Elecsys® HIV Duo, HCV Duo, Anti‐HCV II and HBsAg II immunoassays with those of comparator assays HIV Ag/Ab Combo, Anti‐HCV II and HBsAg on the Alinity® s platform and HIV Ag/Ab Combo, Anti‐HCV and HBsAg Qualitative II on the Alinity i platform.'}
+        - {name: Alinity s, vendor: Abbott, source: donor_sero_2026,
+           quote: 'In this study, we compared the performances of Elecsys® HIV Duo, HCV Duo, Anti‐HCV II and HBsAg II immunoassays with those of comparator assays HIV Ag/Ab Combo, Anti‐HCV II and HBsAg on the Alinity® s platform and HIV Ag/Ab Combo, Anti‐HCV and HBsAg Qualitative II on the Alinity i platform.'}
+
+  tumor_sequencing:
+    - method: wes
+      source: neoantigen_2025
+      quote: 'Whole-exome sequencing (WES) was performed on tumor and matched normal DNA using the Agilent SureSelect Human All Exon V7 kit for library preparation, followed by 150 bp paired-end sequencing on the Illumina NovaSeq 6000 platform.'
+      products:
+        - {name: NovaSeq 6000, vendor: Illumina, source: neoantigen_2025,
+           quote: 'Whole-exome sequencing (WES) was performed on tumor and matched normal DNA using the Agilent SureSelect Human All Exon V7 kit for library preparation, followed by 150 bp paired-end sequencing on the Illumina NovaSeq 6000 platform.'}
+
+  strain_genome:
+    - method: ngs_short_read
+      source: phage_wgs_2026
+      quote: 'Here, we report the complete genome sequence and annotation of Escherichia coli bacteriophage vB_EcoP_EcoN5, isolated from river water in Barranquilla, Colombia.'
+      products:
+        - {name: MiSeq, vendor: Illumina, source: phage_wgs_2026,
+           quote: 'Fragments between 500 and 750 bp were selected using a BluePippin system (Sage Science), pooled with PhiX control DNA, and sequenced on an Illumina MiSeq platform using a v3 flow cell.'}
+
+  proteome_selectivity:
+    - method: dia_proteomics
+      source: vav1_glue_2026
+      quote: 'Dose-response proteomics confirms VAV1 as the primary target and reveals LIMD1, bearing a canonical G-loop, as an off-target, showing that one glue can engage disparate degrons.'
+      products:
+        - {name: Orbitrap Astral, vendor: Thermo Fisher Scientific, source: vav1_glue_2026,
+           quote: 'All the LC-MS/MS data was collected on the Vanquish Neo coupled to an Orbitrap Astral mass spectrometer through an EASY-Spray source (Thermo Fisher Scientifics).'}
+
+  fingerprint:
+    - method: hplc_fingerprint
+      source: botanical_id_2026
+      quote: 'For HPLC or UHPLC fingerprinting, the constituents'' peak relative retention time and intensity are compared to an RS, usually as a Botanical Extract.'
+      products:
+        - {name: 1290 UHPLC, vendor: Agilent, source: usp_mate_2026,
+           quote: 'Analysis was performed on a Waters Acquity H-Class UPLC with a photodiode array detector and an Agilent 1290 UHPLC system using a DAD (Santa Clara, CA, USA).'}
+        - {name: Acquity H-Class UPLC, vendor: Waters, source: usp_mate_2026,
+           quote: 'Analysis was performed on a Waters Acquity H-Class UPLC with a photodiode array detector and an Agilent 1290 UHPLC system using a DAD (Santa Clara, CA, USA).'}
+    - method: hptlc
+      source: botanical_id_2026
+      quote: 'When using chemical fingerprinting by HPTLC, HPLC, or UHPLC, it is important not to directly extend the identification test used for botanical raw materials to botanical extracts without previous method validation'
+      products:
+        - {name: TLC Scanner 4, vendor: CAMAG, source: hptlc_gelsemium_2026,
+           quote: 'Using the TLC Scanner 4 (CAMAG, Switzerland), the spectra of the corresponding zones ranged from 200 to 400 nm.'}
+        - {name: TLC Visualizer, vendor: CAMAG, source: hptlc_gelsemium_2026,
+           quote: 'With the aid of a TLC Visualizer (CAMAG, Switzerland), the plate images were captured under white light and at UV 254 and 366 nm.'}
+
+  allergen_potency:
+    - method: ige_inhibition
+      source: allergen_std_2021
+      quote: 'Nevertheless, most European allergen extracts are standardized for potency according to their capacity to bind IgE in human sera pooled from 10-15 donors.'
+      products:
+        - {name: Phadia, vendor: Thermo Fisher Scientific, source: feld7_ige_2025,
+           quote: 'In total, 23 different serum samples were tested by commercial allergy diagnostic systems, such as Phadia (Thermo Fisher Scientific, USA), to confirm their reactivity with cat allergen extract as reported by the supplier (Table S1 ).'}

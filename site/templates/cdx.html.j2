@@ -1,0 +1,38 @@
+{% extends "base.html.j2" %}
+{% block title %}Companion diagnostics{% endblock %}
+{% block description %}FDA companion diagnostic listings by platform and biomarker, and the share of industry trials that select patients on a biomarker.{% endblock %}
+{% block body %}
+{% set s = summary %}
+<h1>Companion diagnostics</h1>
+<p class="lede">Which test platforms FDA-listed companion diagnostics use, and how often industry trials select patients on a biomarker.</p>
+<div class="figs">
+  <div class="fig"><b>{{ s.cdx_listings }}</b><span>listings on FDA's companion diagnostic list ({{ s.cdx_devices }} devices)</span></div>
+  <div class="fig"><b>{{ cdx.table[0]["2021-25"] }}</b><span>sequencing (NGS) listings 2021-25, from {{ cdx.table[0]["2015 and earlier"] }} through 2015</span></div>
+  <div class="fig"><b>{{ s.biomarker_share.recent.share | fmt("pct") }}</b><span>of industry trials 2021-25 require a biomarker result ({{ s.biomarker_share.early.share | fmt("pct") }} in 2016-20)</span></div>
+</div>
+
+<h2>Listings per year, by platform</h2>
+<p class="sub">One listing = one device for one drug in one indication, dated by its FDA decision. Platform is quoted from FDA's own text for each device (summary of safety and effectiveness, decision summary or label). {{ cdx.withdrawn }} listings belong to applications FDA's database marks withdrawn but the list still carries; they are counted and marked. Source: <a href="https://www.fda.gov/medical-devices/in-vitro-diagnostics/list-cleared-or-approved-companion-diagnostic-devices-in-vitro-and-imaging-tools">FDA list of cleared or approved companion diagnostic devices</a>{% if cdx.as_of %}, page current as of {{ cdx.as_of }}{% endif %}.</p>
+<div class="cw">{{ chart | safe }}</div>
+<div class="tw"><table><thead><tr><th>Platform</th>{% for b in cdx.bins %}<th class="n">{{ b }}{% if b == meta.partial | string %} (partial){% endif %}</th>{% endfor %}</tr></thead><tbody>
+{% for r in cdx.table %}<tr><td>{{ r.platform }}</td>{% for b in cdx.bins %}<td class="n">{{ r[b] }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div>
+
+<h2>Biomarker selection in industry trials</h2>
+<p class="sub">Share of therapeutic trials with an industry lead sponsor whose eligibility criteria require a biomarker result to enroll, for any biomarker on FDA's list. Drug types with at least {{ meta.min_base }} trials in a period (– = fewer). In a checked sample, {{ (s.biomarker_share.precision * 100) | round | int }}% of trials counted here did require the result. Source: ClinicalTrials.gov eligibility criteria (<a href="methods.html#biomarkers">how</a>).</p>
+<div class="tw"><table><thead><tr><th>Drug type</th><th class="n">2016-20</th><th class="n">2021-25</th><th class="n">Trials 2021-25</th></tr></thead><tbody>
+{% for r in share_rows %}<tr><td><a href="{{ r.t.id }}.html#biomarkers">{{ r.t.label }}</a></td><td class="n">{{ r.early.share | fmt("pct") if r.early else "–" }}</td><td class="n">{{ r.recent.share | fmt("pct") }}</td><td class="n">{{ r.recent.trials | fmt }}</td></tr>{% endfor %}
+</tbody></table></div>
+
+<h2>Biomarkers on FDA's list</h2>
+<p class="sub">Listings and devices per biomarker. A device that claims a group of biomarkers counts once for each.</p>
+<div class="tw"><table><thead><tr><th>Biomarker</th><th class="n">Listings</th><th class="n">Devices</th></tr></thead><tbody>
+{% for b in cdx.biomarkers %}<tr id="bm-{{ b.id }}"><td>{{ b.label }}</td><td class="n">{{ b.listings }}</td><td class="n">{{ b.devices }}</td></tr>{% endfor %}
+</tbody></table></div>
+
+<details><summary>All {{ cdx.listings | length }} listings</summary>
+<div class="tw"><table><thead><tr><th>Device</th><th>Drug</th><th>Drug type</th><th>Biomarker</th><th>Platform</th><th class="n">Listed</th></tr></thead><tbody>
+{% for c in cdx.listings %}<tr><td>{% if c.source_url %}<a href="{{ c.source_url }}">{{ c.device }}</a>{% else %}{{ c.device }}{% endif %}<br><span class="muted">{{ c.manufacturer }} · {{ c.app }}</span>{% if c.withdrawn %} <span class="flag">Withdrawn {{ c.withdrawn }}</span>{% endif %}</td><td>{{ c.drug }}</td><td>{% if c.drug_type in types and types[c.drug_type].page %}<a href="{{ c.drug_type }}.html">{{ types[c.drug_type].label }}</a>{% else %}<span class="muted">–</span>{% endif %}</td><td>{{ c.biomarker }}</td><td>{{ c.platform_label }}</td><td class="n">{{ c.year }}</td></tr>{% endfor %}
+</tbody></table></div>
+</details>
+{% endblock %}

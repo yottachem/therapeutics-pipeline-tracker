@@ -1,0 +1,24 @@
+{% extends "base.html.j2" %}
+{% block title %}Status{% endblock %}
+{% block description %}Data sources, snapshot dates and what each covers.{% endblock %}
+{% block body %}
+<h1>Status</h1>
+<p class="lede">Where each figure comes from and how current it is. The site rebuilds monthly.</p>
+<div class="tw"><table><thead><tr><th>Source</th><th>Used for</th><th class="n">Snapshot</th><th>Coverage</th></tr></thead><tbody>
+  <tr><td><a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a></td><td>Trials, phases, lead sponsors</td><td class="n">{{ meta.snapshots.ctgov }}</td><td>Interventional drug and biologic studies starting {{ meta.years[0] }} or later; {{ meta.partial }} partial</td></tr>
+  <tr><td><a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a> eligibility criteria</td><td>Biomarker-selected trials</td><td class="n">{{ meta.snapshots.eligibility }}</td><td>Criteria text of candidate trials for each biomarker and assay</td></tr>
+  <tr><td><a href="https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files">Drugs@FDA</a></td><td>Novel drug approvals (NDAs)</td><td class="n">{{ meta.snapshots.drugsatfda }}</td><td>All approved applications</td></tr>
+  <tr><td><a href="https://purplebooksearch.fda.gov/">Purple Book</a></td><td>Licensed biologics (BLAs)</td><td class="n">{{ meta.snapshots.purplebook }}</td><td>CDER and CBER licensed biologics; monthly file</td></tr>
+  <tr><td><a href="https://www.fda.gov/medical-devices/in-vitro-diagnostics/list-cleared-or-approved-companion-diagnostic-devices-in-vitro-and-imaging-tools">FDA companion diagnostics list</a></td><td>Companion diagnostic listings</td><td class="n">{{ meta.snapshots.cdx }}</td><td>Platform per device from FDA's device pages and summaries</td></tr>
+  <tr><td><a href="https://openalex.org/">OpenAlex</a></td><td>Papers naming a drug type and a test</td><td class="n">{{ meta.snapshots.openalex }}</td><td>Indexing lags publication by weeks to months</td></tr>
+  <tr><td><a href="https://reporter.nih.gov/">NIH RePORTER</a></td><td>NIH project-years and obligations per drug type</td><td class="n">{{ meta.snapshots.reporter or "–" }}</td><td>All institutes, intramural included; project-years, not grants{% if summary.funding_types == 0 %}; not shown yet, the accuracy sample is unscored{% endif %}</td></tr>
+  <tr><td>FDA press feed and sponsor newsroom feeds</td><td>Milestone news</td><td class="n">{{ meta.snapshots.news or "–" }}</td><td>Headline, link, date and publisher only; each item reviewed by hand before it publishes{% if summary.news_items == 0 %}; none published yet{% endif %}</td></tr>
+  <tr><td>Published guidance and reviews</td><td>Tests each drug type needs</td><td class="n">–</td><td>{{ summary.test_sources }} sources, each quote checked against its text</td></tr>
+</tbody></table></div>
+<h2>Not yet on the site</h2>
+<div class="prose"><ul>
+  <li>NIH funding per drug type.</li>
+  <li>Milestone news (approvals, phase readouts, clinical holds, deals, testing-product launches).</li>
+  <li>Company detail beyond the lead-sponsor lists on each drug type page.</li>
+</ul></div>
+{% endblock %}

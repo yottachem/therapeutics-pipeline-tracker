@@ -1,0 +1,221 @@
+# Tests layer: which drug types need which test, each backed by a published source.
+# Drafted 2026-11-29; Josh reviews.
+#   types:  drug types (taxonomy/drug_types.yaml) the source applies to
+#   test:   test ID (taxonomy/tests.yaml)
+#   stage:  release (lot release and in-process) | characterization (product and cell-bank
+#           characterization) | nonclinical | clinical (measured in trial participants) |
+#           patient_selection | follow_up (long-term monitoring after dosing)
+#   source: reference/test_sources.yaml ID
+#   page:   PDF page (1-based, as a PDF viewer counts) for PDF sources; omitted for web and XML
+#           full-text sources, which are one page
+#   quote:  verbatim from the source (normalized whitespace); tests/test_test_needs.py checks it
+#           appears on that page
+# Coverage rule: a drug type with no entry here shows "no type-specific source found", never a guess.
+
+groups:
+  gene_therapy: [gene_editing, ex_vivo_hsc_gene, aav, oncolytic_virus, other_viral_vector, nonviral_gene]
+  viral_vector: [aav, oncolytic_virus, other_viral_vector, ex_vivo_hsc_gene, car_t, car_other, tcr_t]
+  integrating_modified_cells: [ex_vivo_hsc_gene, car_t, car_other, tcr_t]
+  cell_therapy: [car_t, car_other, tcr_t, til, other_t_cell, nk_cell, dendritic_cell, msc, pluripotent_derived, other_cell, ex_vivo_hsc_gene]
+  protein_biologic: [monoclonal_antibody, bispecific, antibody_fragment, fusion_protein, enzyme_toxin, hormone_cytokine, adc, aoc]
+  vaccine: [vaccine_mrna, vaccine_viral_vector, vaccine_dna, vaccine_peptide_neoantigen, vaccine_protein, vaccine_whole_pathogen]
+  licensed_biologic: [vaccine_mrna, vaccine_viral_vector, vaccine_dna, vaccine_peptide_neoantigen, vaccine_protein, vaccine_whole_pathogen, polyclonal_plasma, allergen]
+  chemical: [small_molecule, degrader]
+  oligo: [sirna, aso, aptamer, other_oligo, aoc]
+  peptide: [incretin_peptide, other_peptide, pdc]
+  radioactive: [radiopharmaceutical, imaging_tracer]
+
+needs:
+  # ---------------- Gene therapies ----------------
+  - {types: [group:gene_therapy], test: sequence_identity, stage: characterization, source: fda_gt_cmc, page: 27,
+     quote: "We recommend that you fully sequence all vectors that are 40 kb or smaller, analyze the sequence, and submit an annotated sequence of the entire vector."}
+  - {types: [aav, oncolytic_virus, other_viral_vector], test: vector_genome_titer, stage: release, source: fda_gt_cmc, page: 33,
+     quote: "assays used to determine dose (e.g., vector genome titer by quantitative polymerase chain reaction (qPCR), transducing units, plaque-forming units, flow cytometry for transduced cells) should be qualified as suitable for use prior to initiating clinical studies."}
+  - {types: [aav, oncolytic_virus, other_viral_vector], test: full_empty_ratio, stage: release, source: fda_gt_cmc, page: 32,
+     quote: "These impurities should be measured and may be reported as a ratio, for example, full:empty particles or virus particles:infectious units."}
+  - {types: [group:viral_vector], test: replication_competent_virus, stage: release, source: fda_gt_cmc, page: 35,
+     quote: "For non-replicating gene therapy viral vectors, we recommend specific testing, due to the potential for these vectors to recombine or revert to a parental or wild-type (WT) phenotype at a low frequency."}
+  - {types: [group:gene_therapy], test: residual_dna, stage: release, source: fda_gt_cmc, page: 34,
+     quote: "purity (including endotoxin and contaminants, such as residual host cell DNA, bovine serum albumin (BSA), DNase), and potency/strength."}
+  - {types: [group:gene_therapy], test: sterility, stage: release, source: fda_gt_cmc, page: 48,
+     quote: "a sterility test, compliant with 21 CFR 610.12, on the final formulated product."}
+  - {types: [group:gene_therapy], test: mycoplasma, stage: release, source: fda_gt_cmc, page: 22,
+     quote: "Ensure absence of microbial contamination, including sterility, mycoplasma (and spiroplasma for insect cells), and adventitious viral agents."}
+  - {types: [group:gene_therapy], test: adventitious_ngs, stage: release, source: fda_gt_cmc, page: 24,
+     quote: "WCB testing should include, but is not limited to, sterility, mycoplasma, identity, and in vitro adventitious agent tests."}
+  - {types: [group:gene_therapy], test: endotoxin, stage: release, source: fda_gt_cmc, page: 34,
+     quote: "purity (including endotoxin and contaminants"}
+  - {types: [group:gene_therapy, group:cell_therapy], test: potency, stage: release, source: fda_potency_cgt, page: 3,
+     quote: "The goal of a potency assurance strategy is to ensure that every lot of a product released will have the specific ability or capacity to achieve the intended therapeutic effect."}
+  - {types: [aav, oncolytic_virus, other_viral_vector, nonviral_gene], test: shedding_biodistribution, stage: clinical, source: fda_shedding, page: 11,
+     quote: "Often an assay with a quantitative readout, like quantitative polymerase chain reaction (qPCR), is used because of the ease of performing/standardizing the assay, high throughput format, rapid turnaround time, and assay sensitivity."}
+  - {types: [oncolytic_virus], test: infectious_titer, stage: clinical, source: fda_shedding, page: 11,
+     quote: "for replication competent products, detection of nucleic acids should be followed up with infectivity or growth-based assays."}
+  - {types: [group:integrating_modified_cells], test: integration_site, stage: follow_up, source: fda_gt_ltfu, page: 24,
+     quote: "We recommend that you perform assays to assess the pattern of vector integration sites in relevant surrogate cells"}
+  - {types: [gene_editing], test: off_target_editing, stage: nonclinical, source: fda_genome_editing, page: 14,
+     quote: "Multiple methods (e.g., in silico, biochemical, cellular-based assays) that include a genome-wide analysis are recommended to reduce bias in identification of potential off-target sites."}
+  - {types: [gene_editing], test: off_target_editing, stage: nonclinical, source: fda_ngs_genome_editing, page: 5,
+     quote: "Sponsors routinely use NGS-based methods and bioinformatics tools to assess off-target editing risk of their drug product(s)."}
+  - {types: [gene_editing], test: on_target_editing, stage: release, source: fda_genome_editing, page: 10,
+     quote: "Release testing of ex vivo-modified human GE DPs should include evaluation of on-target editing efficiency and the total number (or frequency) of genome-edited cells."}
+
+  # ---------------- Cell therapies ----------------
+  - {types: [group:cell_therapy], test: sterility, stage: release, source: fda_somatic_cell_cmc, page: 17,
+     quote: "microbiological testing (including sterility, mycoplasma, and adventitious viral agent testing) to ensure safety"}
+  - {types: [group:cell_therapy], test: mycoplasma, stage: release, source: fda_somatic_cell_cmc, page: 17,
+     quote: "microbiological testing (including sterility, mycoplasma, and adventitious viral agent testing) to ensure safety"}
+  - {types: [group:cell_therapy], test: endotoxin, stage: release, source: fda_somatic_cell_cmc, page: 17,
+     quote: "assessments of other product characteristics such as identity, purity (including endotoxin), viability, and potency."}
+  - {types: [group:cell_therapy], test: viability_count, stage: release, source: fda_somatic_cell_cmc, page: 17,
+     quote: "assessments of other product characteristics such as identity, purity (including endotoxin), viability, and potency."}
+  - {types: [group:cell_therapy], test: cell_identity_phenotype, stage: release, source: fda_somatic_cell_cmc, page: 21,
+     quote: "We recommend that you verify the identity of the MCB, WCB, and the final product by assays that will identify the product and distinguish it from other products being processed in the same facility."}
+  - {types: [dendritic_cell], test: cell_identity_phenotype, stage: characterization, source: fda_somatic_cell_cmc, page: 10,
+     quote: "Testing for activity of cells (e.g., activated lymphocytes, dopamine secretion, insulin secretion) and cell maturation (e.g., dendritic cells)."}
+  - {types: [car_t, car_other, tcr_t], test: vector_copy_number, stage: release, source: fda_car_t, page: 16,
+     quote: "For integrating vector systems, the average number of integrations per CAR-positive cell, generally referred to as VCN, should be determined and reported on the Certificate of Analysis (COA) for each lot."}
+  - {types: [car_t, car_other, tcr_t], test: transgene_expression, stage: release, source: fda_car_t, page: 13,
+     quote: "In-process testing regimens for CAR T cells typically assess multiple parameters (e.g., viability, cell number, cell phenotype, CAR expression)."}
+  - {types: [car_t, car_other, tcr_t], test: cellular_kinetics, stage: clinical, source: fda_car_t, page: 32,
+     quote: "Samples, such as blood samples, should be collected with a specified schedule to monitor in vivo persistence and proliferation of CAR T cells."}
+  - {types: [car_t, car_other, tcr_t], test: adventitious_ngs, stage: release, source: fda_car_t, page: 10,
+     quote: "Vector safety testing should include microbiological testing such as sterility, mycoplasma, endotoxin, and adventitious agent testing to ensure that the CAR T cell DP is not contaminated."}
+  - {types: [group:integrating_modified_cells], test: replication_competent_virus, stage: release, source: fda_rcr, page: 7,
+     quote: "Therefore, we recommend that each lot of ex vivo retroviral transduced cells be tested for RCR."}
+  - {types: [msc], test: cell_identity_phenotype, stage: release, source: isct_msc, page: 2,
+     quote: "must express CD105, CD73 and CD90, as measured by flow cytometry."}
+  - {types: [msc], test: potency, stage: characterization, source: isct_msc, page: 1,
+     quote: "Third, MSC must differentiate to osteoblasts, adipocytes and chondroblasts in vitro."}
+  - {types: [pluripotent_derived], test: residual_undifferentiated, stage: characterization, source: isscr_standards, page: 18,
+     quote: "Minimally, however, the undifferentiated status of the cells should be monitored by quantitative marker analysis"}
+  - {types: [pluripotent_derived], test: genomic_stability, stage: characterization, source: isscr_standards, page: 25,
+     quote: "assessing the cells for presence of recurrent copy number variants not readily detected by karyotype analysis (e.g., 20q11.21 for hPSCs) and point mutations (e.g., in TP53 for hPSCs) is recommended."}
+
+  # ---------------- Antibodies and proteins ----------------
+  - {types: [group:protein_biologic], test: potency, stage: release, source: ich_q6b, page: 15,
+     quote: "A relevant, validated potency assay (section II.A.2) should be part of the specifications for a biotechnological or biological drug substance and/or drug product."}
+  - {types: [group:protein_biologic], test: primary_structure, stage: characterization, source: ich_q6b, page: 20,
+     quote: "The amino acid sequence of the desired product should be determined to the extent possible"}
+  - {types: [group:protein_biologic], test: glycan_profile, stage: characterization, source: ich_q6b, page: 21,
+     quote: "For glycoproteins, the carbohydrate content (neutral sugars, amino sugars, and sialic acids) is determined."}
+  - {types: [group:protein_biologic], test: host_cell_protein, stage: release, source: ich_q6b, page: 9,
+     quote: "cell substrates (e.g., host cell proteins, host cell DNA)"}
+  - {types: [group:protein_biologic], test: residual_dna, stage: release, source: ich_q6b, page: 9,
+     quote: "cell substrates (e.g., host cell proteins, host cell DNA)"}
+  - {types: [group:protein_biologic], test: aggregates_variants, stage: release, source: ich_q6b, page: 18,
+     quote: "Such changes may occur as a result of manufacture and/or storage (e.g., deamidation, oxidation, aggregation, proteolysis)."}
+  - {types: [group:protein_biologic], test: adventitious_ngs, stage: release, source: ich_q5a, page: 14,
+     quote: "It is recommended that manufacturers develop programs to routinely test for adventitious viruses in production batches."}
+  - {types: [group:protein_biologic, group:peptide], test: ada, stage: clinical, source: fda_ada_assays, page: 8,
+     quote: "phase 1 and phase 2 studies using suitable screening, confirmatory, and in some instances neutralization assays."}
+  - {types: [group:protein_biologic], test: neutralizing_antibody, stage: clinical, source: fda_ada_assays, page: 8,
+     quote: "phase 1 and phase 2 studies using suitable screening, confirmatory, and in some instances neutralization assays."}
+  - {types: [group:protein_biologic], test: pk_lba, stage: clinical, source: ich_m10, page: 7,
+     quote: "The guidance is applicable to the bioanalytical methods used to measure concentrations of chemical and biological drug(s) and their metabolite(s) in biological samples"}
+
+  # ---------------- Conjugates and radiopharmaceuticals ----------------
+  - {types: [adc], test: free_payload, stage: clinical, source: fda_adc_clinpharm, page: 8,
+     quote: "bioanalytical assays for the unconjugated payload should be sufficiently sensitive to detect small changes in systemic exposure that could be clinically meaningful."}
+  - {types: [adc], test: ada, stage: clinical, source: fda_adc_clinpharm, page: 12,
+     quote: "including a confirmatory assessment detecting anti-drug antibodies (ADAs) against the ADC."}
+  - {types: [adc, aoc], test: drug_antibody_ratio, stage: characterization, source: rev_aoc,
+     quote: "Typical standard drug to antibody ratio (DAR) characterization for ADCs involves reverse-phase HPLC and/or hydrophobic interaction chromatography (HIC), which rely on the hydrophobicity of the drug-linker."}
+  - {types: [aoc], test: drug_antibody_ratio, stage: characterization, source: rev_aoc,
+     quote: "while most mass-spectrometry (MS)-based methods used in the characterization of ADCs rely on detection using the positive mode, AOCs with their many negative charges are almost invisible under those detection conditions."}
+  - {types: [group:radioactive], test: radiochemical_purity, stage: release, source: fda_pet_cgmp, page: 32,
+     quote: "PET drug product specifications include radiochemical identity and purity, assay (including radioconcentration), specific activity, radioactive and nonradioactive impurities, and sterility."}
+  - {types: [group:radioactive], test: sterility, stage: release, source: fda_pet_cgmp, page: 32,
+     quote: "radioactive and nonradioactive impurities, and sterility."}
+  - {types: [radiopharmaceutical], test: dosimetry, stage: clinical, source: fda_radiopharm_dose, page: 10,
+     quote: "Each novel molecular entity should have dosimetry studies performed early in its clinical development program"}
+  - {types: [radiopharmaceutical], test: patient_selection_imaging, stage: patient_selection, source: fda_pluvicto_label, page: 1,
+     quote: "Select patients for treatment using LOCAMETZ® or another approved PSMA positron emission tomography (PET) product based on PSMA expression in tumors."}
+
+  # ---------------- Nucleic acid drugs ----------------
+  - {types: [group:oligo], test: pk_lcms, stage: clinical, source: fda_oligo_clinpharm, page: 6,
+     quote: "appropriate bioanalytical methods should be used to characterize the parent oligonucleotide and any relevant metabolites if applicable."}
+  - {types: [group:oligo], test: ada, stage: clinical, source: fda_oligo_clinpharm, page: 4,
+     quote: "(2) performing immunogenicity risk assessment"}
+  - {types: [vaccine_mrna, mrna_therapeutic], test: rna_integrity, stage: release, source: who_mrna, page: 9,
+     quote: "mRNA integrity: the proportion of the mRNA that is the correct size and contains the 5′ cap and poly(A) tail. In addition, the correct sequence of the mRNA should be confirmed."}
+  - {types: [vaccine_mrna, mrna_therapeutic], test: sequence_identity, stage: release, source: who_mrna, page: 9,
+     quote: "In addition, the correct sequence of the mRNA should be confirmed."}
+  - {types: [vaccine_mrna, mrna_therapeutic], test: purity_impurities, stage: release, source: who_mrna, page: 7,
+     quote: "This type of dsRNA is an impurity that should be removed from the mRNA during the manufacturing process, or its amount in the product at least determined and controlled."}
+  - {types: [vaccine_mrna, mrna_therapeutic], test: particle_characterization, stage: release, source: who_mrna, page: 42,
+     quote: "For the final vaccine (drug product), additional attributes should include lipid/polymer identification and content, nanoparticle size, mRNA-lipid ratio and polydispersity index."}
+
+  # ---------------- Peptides ----------------
+  - {types: [group:peptide], test: ada, stage: clinical, source: fda_peptide_clinpharm, page: 6,
+     quote: "sponsors should generally assess the immunogenicity risk for all peptide drug products."}
+  - {types: [group:peptide], test: pk_lcms, stage: clinical, source: fda_peptide_clinpharm, page: 5,
+     quote: "All bioanalytical methods should be validated and reported as recommended in the FDA guidance entitled M10 Bioanalytical Method Validation and Study Sample Analysis (November 2022)."}
+  - {types: [pdc], test: free_payload, stage: characterization, source: rev_pdc,
+     quote: "Linkers used in PDCs must exhibit stability to prevent premature and nonspecific drug release."}
+
+  # ---------------- Small molecules ----------------
+  - {types: [group:chemical], test: purity_impurities, stage: release, source: ich_q3a, page: 6,
+     quote: "any impurity at a level greater than (>) the identification threshold in any batch manufactured by the proposed commercial process should be identified."}
+  - {types: [group:chemical], test: purity_impurities, stage: release, source: ich_q6a, page: 11,
+     quote: "A specific, stability-indicating procedure should be included to determine the content of the new drug substance."}
+  - {types: [group:chemical], test: elemental_impurities, stage: release, source: ich_q3d, page: 8,
+     quote: "The classification scheme is intended to focus the risk assessment on those elements that are the most toxic but also have a reasonable probability of inclusion in the drug product"}
+  - {types: [group:chemical], test: pk_lcms, stage: clinical, source: ich_m10, page: 6,
+     quote: "Concentration measurements of chemical and biological drug(s) and their metabolite(s) in biological matrices are an important aspect of drug development."}
+  - {types: [degrader], test: proteome_selectivity, stage: nonclinical, source: rev_degrader,
+     quote: "For a full characterization of the degrader's downstream effects thorough proteomic analysis is inevitable."}
+
+  # ---------------- Vaccines ----------------
+  - {types: [group:licensed_biologic], test: sterility, stage: release, source: cfr_610,
+     quote: "manufacturers of biological products must perform sterility testing of each lot of each biological product's final container material or other material"}
+  - {types: [group:licensed_biologic], test: potency, stage: release, source: cfr_610,
+     quote: "Tests for potency shall consist of either in vitro or in vivo tests, or both, which have been specifically designed for each product"}
+  - {types: [group:vaccine], test: immune_response, stage: clinical, source: who_vaccine_clinical, page: 18,
+     quote: "Immunological parameters are measures that describe the humoral immune response (for example, antibody concentrations or antibody titres, depending on the assay output) or the cell-mediated immune response (for example, percentages of sensitized T-cells)."}
+  - {types: [vaccine_dna], test: plasmid_topology, stage: release, source: who_dna_vaccine, page: 22,
+     quote: "The proportion of supercoiled plasmid should be determined and specifications set."}
+  - {types: [vaccine_dna, nonviral_gene], test: plasmid_topology, stage: release, source: fda_gt_cmc, page: 29,
+     quote: "For a DNA plasmid, this may include sterility, endotoxin, purity (including percent of supercoiled form and residual cell DNA, RNA, and protein levels), and identity testing (restriction digest and sequencing if sequencing was not performed on the bacterial bank)."}
+  - {types: [vaccine_dna], test: sequence_identity, stage: characterization, source: fda_dna_vaccine, page: 5,
+     quote: "However, complete sequencing of the bulk plasmid vaccine is prefered."}
+  - {types: [vaccine_dna], test: potency, stage: release, source: fda_dna_vaccine, page: 6,
+     quote: "You should develop a potency assay."}
+  - {types: [vaccine_dna], test: sequence_identity, stage: release, source: who_dna_vaccine, page: 25,
+     quote: "confirmation of identity by restriction enzyme mapping, sequencing and/or PCR should be considered."}
+  - {types: [vaccine_dna], test: endotoxin, stage: release, source: who_dna_vaccine, page: 24,
+     quote: "It is recommended that the specifications include an assessment of the identity, purity, physical state and quantity of the plasmid, any other relevant quality parameters, potency, endotoxin content and sterility."}
+  - {types: [vaccine_mrna], test: endotoxin, stage: release, source: who_mrna, page: 19,
+     quote: "Many of the general requirements for the quality control of biological products, such as tests for endotoxin, stability and sterility, should also be applied to mRNA vaccines."}
+  - {types: [vaccine_viral_vector], test: sequence_identity, stage: characterization, source: who_ebola_vector, page: 19,
+     quote: "The nucleotide sequence of the gene insert and of adjacent segments of the vector should be provided"}
+  - {types: [vaccine_viral_vector], test: infectious_titer, stage: characterization, source: who_ebola_vector, page: 20,
+     quote: "For some vectors (for example, adenoviral vectors), particle number should be measured in addition to infectivity titre."}
+  - {types: [vaccine_viral_vector, vaccine_whole_pathogen], test: adventitious_ngs, stage: release, source: who_cell_substrates, page: 37,
+     quote: "the cell bank (MCB or WCB) and/or cells at or beyond the level of production should be tested for adventitious agents of the species (e.g. bovine) of serum used"}
+  - {types: [vaccine_peptide_neoantigen], test: tumor_sequencing, stage: patient_selection, source: rev_neoantigen,
+     quote: "The combination of different algorithms to identify and predict the affinity of neoantigens to major histocompatibility complexes (MHCs) or the immunogenicity of neoantigens is mainly based on the whole-exome sequencing technology."}
+
+  # ---------------- Other biologics ----------------
+  - {types: [polyclonal_plasma], test: donor_viral_markers, stage: release, source: cfr_610,
+     quote: "Test each donation for evidence of infection due to the relevant transfusion-transmitted infections described in § 630.3(h)(1)(i) through (iii) of this chapter (HIV, HBV, and HCV)."}
+  - {types: [polyclonal_plasma], test: donor_viral_markers, stage: release, source: ema_plasma, page: 4,
+     quote: "The detection of HCV RNA by NAT, which became a mandatory requirement for plasma pool testing"}
+  - {types: [microbiome], test: potency, stage: release, source: fda_lbp_cmc, page: 14,
+     quote: "Potency of live microbial products is generally a measure of viable cells per unit or dose, i.e., colony-forming units (CFUs)."}
+  - {types: [microbiome], test: strain_genome, stage: characterization, source: fda_lbp_cmc, page: 9,
+     quote: "Summary of the phenotype and genotype of the product strains, with special attention to biological activity or genetic loci that may indicate activity or potency"}
+  - {types: [phage], test: strain_genome, stage: characterization, source: ema_phage, page: 5,
+     quote: "The entire bacterial genome (chromosome) and plasmids of the master cell bank (MCB) should be sequenced by using suitable technology (e.g., next-generation sequencing, NGS), followed by annotation by bioinformatic tools."}
+  - {types: [phage], test: host_cell_protein, stage: release, source: ema_phage, page: 8,
+     quote: "The residual host-cell proteins should be quantified."}
+  - {types: [extracellular_vesicle], test: particle_characterization, stage: characterization, source: misev2023,
+     quote: "Approximations of the abundance of EVs should be made (particle number, protein, and/or lipid content)."}
+  - {types: [extracellular_vesicle], test: cell_identity_phenotype, stage: characterization, source: misev2023,
+     quote: "EV preparations should be tested for the presence of components associated with EV subtypes or EVs generically"}
+  - {types: [allergen], test: allergen_potency, stage: release, source: ema_allergen, page: 5,
+     quote: "the total allergenic activity of the finished product should be determined by a competitive IgE-binding test."}
+  - {types: [botanical], test: fingerprint, stage: release, source: fda_botanical, page: 14,
+     quote: "The characteristic profile of chemical constituents can be determined based on spectroscopic and/or chromatographic methods."}
+  - {types: [botanical], test: elemental_impurities, stage: release, source: fda_botanical, page: 13,
+     quote: "tests for elemental impurities; microbial limits; tests for residual pesticides, including parent pesticides and their major toxic metabolites"}

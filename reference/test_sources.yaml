@@ -1,0 +1,311 @@
+# Sources for the tests layer (taxonomy/test_needs.yaml). Drafted 2026-11-29.
+# Tiers: guidance = regulator or ICH/WHO/pharmacopoeia text (preferred); consensus = professional-society
+# position paper; review = peer-reviewed review, used only where no guidance covers the drug type.
+# status: final | draft (draft guidance is cited as draft on the page) | published (papers).
+# Reviews carry a DOI; link is the page a reader follows when it differs from the fetched url.
+# Considered and not used (no passage stating a test requirement): SITC TIL consensus 2024 (clinical
+# management), Chabannon 2016 NK manufacturing review, Pirnay 2015 phage quality (EMA draft covers it).
+# ingest/test_sources.py downloads each url to data/raw/sources/<id>.pdf and extracts text to <id>.txt;
+# tests/test_test_needs.py checks every quote in test_needs.yaml against that text.
+
+fda_gt_cmc:
+  title: Chemistry, Manufacturing, and Control (CMC) Information for Human Gene Therapy Investigational New Drug Applications (INDs)
+  issuer: FDA CBER
+  year: 2020
+  tier: guidance
+  status: final
+  url: https://www.fda.gov/media/113760/download
+fda_car_t:
+  title: Considerations for the Development of Chimeric Antigen Receptor (CAR) T Cell Products
+  issuer: FDA CBER
+  year: 2024
+  tier: guidance
+  status: final
+  url: https://www.fda.gov/media/156896/download
+fda_genome_editing:
+  title: Human Gene Therapy Products Incorporating Human Genome Editing
+  issuer: FDA CBER
+  year: 2024
+  tier: guidance
+  status: final
+  url: https://www.fda.gov/media/156894/download
+fda_oligo_clinpharm:
+  title: Clinical Pharmacology Considerations for the Development of Oligonucleotide Therapeutics
+  issuer: FDA CDER
+  year: 2024
+  tier: guidance
+  status: final
+  url: https://www.fda.gov/media/159414/download
+fda_adc_clinpharm:
+  title: Clinical Pharmacology Considerations for Antibody-Drug Conjugates
+  issuer: FDA CDER
+  year: 2024
+  tier: guidance
+  status: final
+  url: https://www.fda.gov/media/155997/download
+fda_ada_assays:
+  title: Immunogenicity Testing of Therapeutic Protein Products, Developing and Validating Assays for Anti-Drug Antibody Detection
+  issuer: FDA CDER/CBER
+  year: 2019
+  tier: guidance
+  status: final
+  url: https://www.fda.gov/media/119788/download
+fda_somatic_cell_cmc:
+  title: Content and Review of Chemistry, Manufacturing, and Control (CMC) Information for Human Somatic Cell Therapy Investigational New Drug Applications (INDs)
+  issuer: FDA CBER
+  year: 2008
+  tier: guidance
+  status: final
+  url: https://www.fda.gov/media/73624/download
+fda_rcr:
+  title: Testing of Retroviral Vector-Based Human Gene Therapy Products for Replication Competent Retrovirus During Product Manufacture and Patient Follow-up
+  issuer: FDA CBER
+  year: 2020
+  tier: guidance
+  status: final
+  url: https://www.fda.gov/media/113790/download
+fda_gt_ltfu:
+  title: Long Term Follow-Up After Administration of Human Gene Therapy Products
+  issuer: FDA CBER
+  year: 2020
+  tier: guidance
+  status: final
+  url: https://www.fda.gov/media/113768/download
+fda_shedding:
+  title: Design and Analysis of Shedding Studies for Virus or Bacteria-Based Gene Therapy and Oncolytic Products
+  issuer: FDA CBER
+  year: 2015
+  tier: guidance
+  status: final
+  url: https://www.fda.gov/media/89036/download
+fda_dna_vaccine:
+  title: Considerations for Plasmid DNA Vaccines for Infectious Disease Indications
+  issuer: FDA CBER
+  year: 2007
+  tier: guidance
+  status: final
+  url: https://www.fda.gov/media/73667/download
+fda_lbp_cmc:
+  title: Early Clinical Trials With Live Biotherapeutic Products, Chemistry, Manufacturing, and Control Information
+  issuer: FDA CBER
+  year: 2016
+  tier: guidance
+  status: final
+  url: https://www.fda.gov/media/82945/download
+fda_botanical:
+  title: Botanical Drug Development
+  issuer: FDA CDER
+  year: 2016
+  tier: guidance
+  status: final
+  url: https://www.fda.gov/files/drugs/published/Botanical-Drug-Development--Guidance-for-Industry.pdf
+fda_peptide_clinpharm:
+  title: Clinical Pharmacology Considerations for Peptide Drug Products
+  issuer: FDA CDER
+  year: 2023
+  tier: guidance
+  status: draft
+  url: https://www.fda.gov/media/171901/download
+fda_pet_cgmp:
+  title: PET Drugs, Current Good Manufacturing Practice (CGMP)
+  issuer: FDA CDER
+  year: 2009
+  tier: guidance
+  status: final
+  url: https://www.fda.gov/files/drugs/published/PET-Drugs--Current-Good-Manufacturing-Practice-(CGMP)--Small-Entity-Compliance-Guide.pdf
+ich_q6b:
+  title: ICH Q6B Specifications, Test Procedures and Acceptance Criteria for Biotechnological/Biological Products
+  issuer: ICH (FDA edition)
+  year: 1999
+  tier: guidance
+  status: final
+  url: https://www.fda.gov/media/71510/download
+fda_potency_cgt:
+  title: Potency Assurance for Cellular and Gene Therapy Products
+  issuer: FDA CBER
+  year: 2026
+  tier: guidance
+  status: final
+  url: https://www.fda.gov/media/196183/download
+fda_ngs_genome_editing:
+  title: Use of Next Generation Sequencing to Assess the Safety of Human Genome Editing Products
+  issuer: FDA CBER
+  year: 2026
+  tier: guidance
+  status: draft
+  url: https://www.fda.gov/media/191966/download
+fda_radiopharm_dose:
+  title: Oncology Therapeutic Radiopharmaceuticals, Dosage Optimization During Clinical Development
+  issuer: FDA OCE
+  year: 2025
+  tier: guidance
+  status: draft
+  url: https://www.fda.gov/media/188270/download
+fda_pluvicto_label:
+  title: PLUVICTO (lutetium Lu 177 vipivotide tetraxetan) prescribing information
+  issuer: FDA (approved label, NDA 215833)
+  year: 2026
+  tier: guidance
+  status: final
+  url: https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215833s037lbl.pdf
+cfr_610:
+  title: 21 CFR Part 610, General Biological Products Standards
+  issuer: US Code of Federal Regulations (eCFR)
+  year: 2026
+  tier: guidance
+  status: final
+  url: https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-21?part=610
+  link: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-F/part-610
+ich_q6a:
+  title: ICH Q6A Specifications, Test Procedures and Acceptance Criteria for New Drug Substances and New Drug Products, Chemical Substances
+  issuer: ICH
+  year: 1999
+  tier: guidance
+  status: final
+  url: https://database.ich.org/sites/default/files/Q6A%20Guideline.pdf
+ich_q3a:
+  title: ICH Q3A(R2) Impurities in New Drug Substances
+  issuer: ICH
+  year: 2006
+  tier: guidance
+  status: final
+  url: https://database.ich.org/sites/default/files/Q3A%28R2%29%20Guideline.pdf
+ich_q3d:
+  title: ICH Q3D(R2) Guideline for Elemental Impurities
+  issuer: ICH
+  year: 2022
+  tier: guidance
+  status: final
+  url: https://database.ich.org/sites/default/files/Q3D-R2_Guideline_Step4_2022_0308.pdf
+ich_q5a:
+  title: ICH Q5A(R2) Viral Safety Evaluation of Biotechnology Products Derived from Cell Lines of Human or Animal Origin
+  issuer: ICH
+  year: 2023
+  tier: guidance
+  status: final
+  url: https://database.ich.org/sites/default/files/ICH_Q5A%28R2%29_Guideline_2023_1101.pdf
+ich_m10:
+  title: ICH M10 Bioanalytical Method Validation and Study Sample Analysis
+  issuer: ICH (FDA edition)
+  year: 2022
+  tier: guidance
+  status: final
+  url: https://www.fda.gov/media/162903/download
+who_mrna:
+  title: Evaluation of the quality, safety and efficacy of messenger RNA vaccines for the prevention of infectious diseases, regulatory considerations (TRS 1039, Annex 3)
+  issuer: WHO
+  year: 2021
+  tier: guidance
+  status: final
+  url: https://cdn.who.int/media/docs/default-source/biologicals/vaccine-standardization/annex-3---mrna-vaccines_who_trs_1039_web-2.pdf?sfvrsn=6e31a112_1&download=true
+who_dna_vaccine:
+  title: Guidelines for assuring the quality, safety, and efficacy of plasmid DNA vaccines (TRS 1028, Annex 2)
+  issuer: WHO
+  year: 2020
+  tier: guidance
+  status: final
+  url: https://cdn.who.int/media/docs/default-source/biologicals/vaccine-standardization/dna-vaccines/annex-2_dna_who_trs_1028_web-(1).pdf
+who_vaccine_clinical:
+  title: Guidelines on clinical evaluation of vaccines, regulatory expectations (TRS 1004, Annex 9)
+  issuer: WHO
+  year: 2017
+  tier: guidance
+  status: final
+  url: https://cdn.who.int/media/docs/default-source/biologicals/vaccine-standardization/clinical-evaluation-of-vaccines/who_trs_1004_web_annex_9.pdf?sfvrsn=902cbb42_3&download=true
+who_ebola_vector:
+  title: Guidelines on the quality, safety and efficacy of Ebola vaccines (viral-vectored) (TRS 1011, Annex 2)
+  issuer: WHO
+  year: 2018
+  tier: guidance
+  status: final
+  url: https://cdn.who.int/media/docs/default-source/biologicals/vaccine-standardization/ebola/annex-2-who-trs-1011-web-2.pdf?sfvrsn=bdc7ebb7_2&download=true
+who_cell_substrates:
+  title: Recommendations for the evaluation of animal cell cultures as substrates for the manufacture of biological medicinal products and for the characterization of cell banks (TRS 978, Annex 3)
+  issuer: WHO
+  year: 2013
+  tier: guidance
+  status: final
+  url: https://cdn.who.int/media/docs/default-source/biologicals/documents/trs_978_annex_3.pdf?sfvrsn=fe61af77_3&download=true
+ema_allergen:
+  title: Guideline on Allergen Products, Production and Quality Issues
+  issuer: EMA CHMP
+  year: 2008
+  tier: guidance
+  status: final
+  url: https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-allergen-products-production-and-quality-issues_en.pdf
+ema_plasma:
+  title: Guideline on Plasma-Derived Medicinal Products
+  issuer: EMA CHMP
+  year: 2011
+  tier: guidance
+  status: final
+  url: https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-plasma-derived-medicinal-products_en.pdf
+ema_phage:
+  title: Guideline on quality aspects of phage therapy medicinal products
+  issuer: EMA CHMP
+  year: 2023
+  tier: guidance
+  status: draft
+  url: https://www.ema.europa.eu/en/documents/scientific-guideline/draft-guideline-quality-aspects-phage-therapy-medicinal-products_en.pdf
+isscr_standards:
+  title: Standards for Human Stem Cell Use in Research
+  issuer: ISSCR
+  year: 2023
+  tier: consensus
+  status: final
+  url: https://www.ISSCR.org/s/ISSCR_Standards_Dec23_Update.pdf
+isct_msc:
+  title: Minimal criteria for defining multipotent mesenchymal stromal cells. The International Society for Cellular Therapy position statement
+  issuer: ISCT (Dominici et al., Cytotherapy 8:315-317)
+  year: 2006
+  tier: consensus
+  status: final
+  doi: 10.1080/14653240600855905
+  link: https://doi.org/10.1080/14653240600855905
+  url: https://www2.dti.ufv.br/noticia/files/anexos/phpCDlYcY_5654.pdf
+  note: Paywalled at the publisher; quotes verified against this accessible copy, citation links the DOI.
+misev2023:
+  title: Minimal information for studies of extracellular vesicles (MISEV2023)
+  issuer: ISEV (Welsh et al., J Extracell Vesicles 13:e12404)
+  year: 2024
+  tier: consensus
+  status: final
+  doi: 10.1002/jev2.12404
+  link: https://doi.org/10.1002/jev2.12404
+  url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10850029/fullTextXML
+rev_aoc:
+  title: Antibody-Oligonucleotide Conjugates, A Twist to Antibody-Drug Conjugates
+  issuer: Dugal-Tessier et al., J Clin Med 10:838
+  year: 2021
+  tier: review
+  status: published
+  doi: 10.3390/jcm10040838
+  link: https://doi.org/10.3390/jcm10040838
+  url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7922418/fullTextXML
+rev_degrader:
+  title: Prey for the Proteasome, Targeted Protein Degradation, A Medicinal Chemist's Perspective
+  issuer: Luh et al., Angew Chem Int Ed 59:15448-15466
+  year: 2020
+  tier: review
+  status: published
+  doi: 10.1002/anie.202004310
+  link: https://doi.org/10.1002/anie.202004310
+  url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7496094/fullTextXML
+rev_pdc:
+  title: Peptide-drug conjugates (PDCs), a novel trend of research and development on targeted therapy, hype or hope?
+  issuer: Fu et al., Acta Pharm Sin B 13:498-516
+  year: 2023
+  tier: review
+  status: published
+  doi: 10.1016/j.apsb.2022.07.020
+  link: https://doi.org/10.1016/j.apsb.2022.07.020
+  url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9978859/fullTextXML
+rev_neoantigen:
+  title: Neoantigen vaccine, an emerging tumor immunotherapy
+  issuer: Peng et al., Mol Cancer 18:128
+  year: 2019
+  tier: review
+  status: published
+  doi: 10.1186/s12943-019-1055-6
+  link: https://doi.org/10.1186/s12943-019-1055-6
+  url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6708248/fullTextXML

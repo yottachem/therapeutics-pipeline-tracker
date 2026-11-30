@@ -1,0 +1,40 @@
+kind,key,n,yes,precision,ci_low,ci_high,low,misses
+assays,liquid,35,30,0.857,0.71,0.94,True,name only (program title); not a selection criterion; not a selection criterion (on-treatment monitoring)
+biomarkers,ras,35,30,0.857,0.71,0.94,True,not a selection criterion; not a selection criterion (either status); prior therapy conditional on status
+biomarkers,braf,35,31,0.886,0.74,0.95,True,not a selection criterion; prior therapy conditional on status
+biomarkers,flt3,35,31,0.886,0.74,0.95,True,not a selection criterion; prior therapy only
+biomarkers,folr1,35,31,0.886,0.74,0.95,True,other sense (background statement); prior therapy conditional on status; prior therapy only
+biomarkers,pomc_lepr,11,10,0.909,0.62,0.98,False,other sense (plasma hormone level)
+biomarkers,bcr_abl,35,32,0.914,0.78,0.97,False,prior therapy conditional on status
+biomarkers,brca,35,32,0.914,0.78,0.97,False,prior therapy conditional on status
+biomarkers,tp53,35,32,0.914,0.78,0.97,False,not a selection criterion; testing optional
+biomarkers,esr1,29,27,0.931,0.78,0.98,False,not a selection criterion (retrospective testing); prior therapy conditional on status
+assays,ngs,35,33,0.943,0.81,0.98,False,infection diagnosis; not a selection criterion (retrospective testing)
+biomarkers,ctdna,35,33,0.943,0.81,0.98,False,name only (heading); not a selection criterion
+biomarkers,egfr,35,33,0.943,0.81,0.98,False,prior therapy conditional on status; prior therapy only
+biomarkers,fgfr,35,33,0.943,0.81,0.98,False,name only (single-patient narrative); not a selection criterion
+biomarkers,kmt2a,35,33,0.943,0.81,0.98,False,not a selection criterion; prior therapy only
+biomarkers,msi_mmr,35,33,0.943,0.81,0.98,False,prior therapy conditional on status
+biomarkers,pdgfr,35,33,0.943,0.81,0.98,False,not a selection criterion; prior therapy conditional on status
+biomarkers,pdl1,35,33,0.943,0.81,0.98,False,not a selection criterion (either status); not a selection criterion (exploratory testing)
+biomarkers,tmb,35,33,0.943,0.81,0.98,False,other sense (tumor board); prior therapy conditional on status
+biomarkers,alk,35,34,0.971,0.85,0.99,False,prior therapy conditional on status
+biomarkers,her2,35,34,0.971,0.85,0.99,False,not a selection criterion (either status)
+biomarkers,hla,35,34,0.971,0.85,0.99,False,not a selection criterion
+biomarkers,hrd,35,34,0.971,0.85,0.99,False,not a selection criterion
+biomarkers,idh,35,34,0.971,0.85,0.99,False,not a selection criterion (post-enrollment)
+union,any_biomarker,40,39,0.975,0.87,1.0,False,prior therapy conditional on status
+assays,flow,35,35,1.0,0.9,1.0,False,
+assays,ihc,35,35,1.0,0.9,1.0,False,
+assays,ish,35,35,1.0,0.9,1.0,False,
+assays,pcr,35,35,1.0,0.9,1.0,False,
+biomarkers,aav_antibodies,14,14,1.0,0.78,1.0,False,
+biomarkers,cldn18,35,35,1.0,0.9,1.0,False,
+biomarkers,ezh2,11,11,1.0,0.74,1.0,False,
+biomarkers,kit,35,35,1.0,0.9,1.0,False,
+biomarkers,mage_a4,13,13,1.0,0.77,1.0,False,
+biomarkers,met,35,35,1.0,0.9,1.0,False,
+biomarkers,ntrk,35,35,1.0,0.9,1.0,False,
+biomarkers,pi3k_akt,35,35,1.0,0.9,1.0,False,
+biomarkers,ret,35,35,1.0,0.9,1.0,False,
+biomarkers,ros1,35,35,1.0,0.9,1.0,False,

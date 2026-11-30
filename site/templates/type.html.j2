@@ -1,0 +1,153 @@
+{% extends "base.html.j2" %}
+{% block title %}{{ t.label }}{% endblock %}
+{% block description %}{{ t.label }}: industry trials by phase, novel FDA approvals, NIH funding, milestone news, the tests this drug type needs with sources, and biomarker selection.{% endblock %}
+{% block body %}
+{% set tr = t.trials %}
+<div class="crumb"><a href="index.html#fam-{{ t.family }}">{{ t.family_label }}</a></div>
+<h1>{{ t.label }}</h1>
+<p class="lede">{{ t.definition }}</p>
+{% if t.precision and t.precision.low %}
+<p class="pending">Lower accuracy: in a checked sample, {{ (t.precision.value * 100) | round | int }}% of trial entries counted here were this drug type (the bar is {{ (meta.low * 100) | int }}%). Counts on this page are approximate. <a href="methods.html#accuracy">Accuracy</a></p>
+{% endif %}
+<div class="figs">
+  <div class="fig"><b>{{ tr.recent | fmt }}</b><span>industry trials started 2021-25, {{ change }} vs 2016-20</span></div>
+  <div class="fig"><b>{{ t.approvals.count }}</b><span>novel FDA approvals since 2010</span></div>
+  <div class="fig"><b>{{ n_tests or "–" }}</b><span>{{ "tests with a cited source" if n_tests else "no type-specific source found" }}</span></div>
+  <div class="fig"><b>{{ share_recent.share | fmt("pct") if share_recent else "–" }}</b><span>of 2021-25 trials require a biomarker result to enroll</span></div>
+  <div class="fig"><b>{{ t.cdx | length }}</b><span>FDA companion diagnostic listings</span></div>
+</div>
+
+<details class="layer" open id="trials">
+  <summary><h2>Trials</h2><span class="what">Industry trials started per year, by phase</span></summary>
+  <p class="sub">Therapeutic trials with an industry lead sponsor, by registered start date; anticipated starts after {{ meta.snapshots.ctgov }} are left out, so {{ meta.partial }} is partial. Phase 1 includes early phase 1 and phase 1/2; phase 2 includes phase 2/3. All sponsors, 2021-25: {{ tr.all_sponsors_recent | fmt }} trials. Source: ClinicalTrials.gov.</p>
+  <div class="cw">{{ phase_chart | safe }}</div>
+  {% if tr.sponsors %}
+  <h3>Most active lead sponsors, 2021-25</h3>
+  <p class="sub">Industry trials started 2021-25 by the sponsor behind them, with the names as registered on ClinicalTrials.gov underneath. Subsidiaries count toward the parent where the registered name says so or a cited source does (<a href="methods.html#sponsors">how names are grouped</a>). {{ tr.sponsor_count | fmt }} registered sponsors, {{ tr.sponsor_groups | fmt }} after grouping.</p>
+  <div class="tw"><table><thead><tr><th>Lead sponsor</th><th class="n">Trials</th></tr></thead><tbody>
+  {% for s in tr.sponsors %}<tr><td>{{ s.label }}
+    {% if s.split %}<br><span class="muted">{% for m in s.members %}{{ m.name }} ({{ m.trials }}){{ "; " if not loop.last }}{% endfor %}</span>{% endif %}</td><td class="n">{{ s.trials }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% endif %}
+</details>
+
+<details class="layer" open id="approvals">
+  <summary><h2>FDA approvals</h2><span class="what">{{ t.approvals.count }} novel approval{{ "s" if t.approvals.count != 1 }} since 2010</span></summary>
+  <p class="sub">Novel approvals: new molecular entity NDAs (Drugs@FDA) and original biologics licenses (Purple Book), CDER and CBER, typed by this tracker's classifier and checked by hand. Biosimilars and new formulations are not counted.</p>
+  {% if ap_chart %}
+  <div class="cw">{{ ap_chart | safe }}</div>
+  {% set shown = t.approvals.list[:10] %}
+  <div class="tw"><table><thead><tr><th>Product</th><th>Ingredient</th><th>Sponsor</th><th class="n">Year</th><th>Application</th></tr></thead><tbody>
+  {% for a in shown %}<tr><td>{{ a.brand }}</td><td>{{ a.ingredient }}</td><td>{{ a.sponsor }}</td><td class="n">{{ a.year }}</td><td class="n">{{ a.appl }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% if t.approvals.list | length > 10 %}
+  <details><summary>All {{ t.approvals.count }} approvals</summary>
+  <div class="tw"><table><thead><tr><th>Product</th><th>Ingredient</th><th>Sponsor</th><th class="n">Year</th><th>Application</th></tr></thead><tbody>
+  {% for a in t.approvals.list[10:] %}<tr><td>{{ a.brand }}</td><td>{{ a.ingredient }}</td><td>{{ a.sponsor }}</td><td class="n">{{ a.year }}</td><td class="n">{{ a.appl }}</td></tr>{% endfor %}
+  </tbody></table></div></details>
+  {% endif %}
+  {% else %}
+  <p class="muted">None since 2010.</p>
+  {% endif %}
+</details>
+
+<details class="layer" open id="funding">
+  <summary><h2>NIH funding</h2><span class="what">{% if fund.status == "shown" %}{{ fund.amount_recent | fmt("usd") }} over {{ fund.projects_recent | fmt }} project-years, 2021-25{% else %}Not shown for this drug type{% endif %}</span></summary>
+  {% if fund.status == "shown" %}
+  <p class="sub">NIH project-years whose project title or abstract names this drug type, by fiscal year, and the dollars NIH obligated to them in that year. A multi-year grant counts once in each year it was funded, so these are project-years, not grants, and the dollars are that year's obligation, not the value of the whole award. All institutes, intramural projects included. Source: NIH RePORTER, snapshot {{ meta.snapshots.reporter }}. Terms: {{ fund.terms }}.</p>
+  <div class="figs">
+    <div class="fig"><b>{{ fund.amount_recent | fmt("usd") }}</b><span>2021-25 obligations</span></div>
+    <div class="fig"><b>{{ fund.projects_recent | fmt }}</b><span>2021-25 project-years</span></div>
+    <div class="fig"><b>{{ fund_change }}</b><span>Project-years 2021-25 vs 2016-20</span></div>
+  </div>
+  <div class="cw">{{ fund_chart | safe }}</div>
+  {% if fund.institutes %}
+  <h3>Institutes and organizations, 2021-25</h3>
+  <p class="sub">Most project-years, not most dollars, and not a ranking of programs: a large institute funds more of everything. Names are NIH's own, title-cased for reading.</p>
+  <div class="tw"><table><thead><tr><th>Institute</th><th class="n">Project-years</th><th>Organization</th><th class="n">Project-years</th></tr></thead><tbody>
+  {% for i in range(fund.institutes | length) %}
+  <tr><td>{{ fund.institutes[i].name }}</td><td class="n">{{ fund.institutes[i].projects }}</td>
+    <td>{{ fund.organizations[i].name if i < fund.organizations | length else "" }}</td>
+    <td class="n">{{ fund.organizations[i].projects if i < fund.organizations | length else "" }}</td></tr>
+  {% endfor %}
+  </tbody></table></div>
+  {% endif %}
+  {% elif fund.status == "no_terms" %}
+  <p class="sub">No funding figure: no search phrase separates this drug type from drug research in general, so counting NIH projects by phrase would be misleading. Same rule as the paper counts on this page.</p>
+  {% elif fund.status == "low_precision" %}
+  <p class="sub">Withheld: a labeled sample of the NIH projects these phrases return was {{ fund.precision | fmt("pct") }} correct for this drug type, below the {{ (meta.low * 100) | int }}% bar this site uses. The phrases need work before the figure is worth showing. See <a href="methods.html#funding">Methods</a>.</p>
+  {% else %}
+  <p class="sub">Not shown yet: the NIH projects these phrases return have not been sampled and labeled for this drug type. See <a href="methods.html#funding">Methods</a>.</p>
+  {% endif %}
+</details>
+
+<details class="layer" open id="news">
+  <summary><h2>Milestone news</h2><span class="what">{% if t.news %}{{ t.news | length }} since {{ t.news | map(attribute="date") | min }}{% else %}None published yet{% endif %}</span></summary>
+  {% if t.news %}
+  <p class="sub">Approvals and regulatory actions, trial readouts, clinical holds, deals and new testing products, from the regulator's or the company's own feed. A headline appears here only after someone opened the link and confirmed it is a milestone for this drug type, so this layer is read by hand rather than counted. Headline and link only: read the item at its source. Feed checked {{ meta.snapshots.news }}.</p>
+  <div class="tw"><table><thead><tr><th>Date</th><th>Headline</th><th>Source</th></tr></thead><tbody>
+  {% for n in t.news %}<tr><td class="nw">{{ n.date }}</td>
+    <td><a href="{{ n.url }}" rel="nofollow noopener">{{ n.title }}</a>
+      {% for e in n.events %}<span class="chip">{{ e }}</span>{% endfor %}</td>
+    <td class="nw">{{ n.publisher }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}
+  <p class="sub">No milestone news published for this drug type yet. The weekly job reads the regulator and company feeds in <code>reference/news_sources.yaml</code>; a headline publishes only once someone has opened it and confirmed it.</p>
+  {% endif %}
+</details>
+
+<details class="layer" open id="tests">
+  <summary><h2>Tests this drug type needs</h2><span class="what">{{ n_tests }} test{{ "s" if n_tests != 1 }}, each with a cited source</span></summary>
+  {% if t.tests %}
+  <p class="sub">Each test is required or recommended for this drug type by the source named beside it; open a row's source for the quoted passage. Papers: research papers naming both this drug type and the test in title or abstract, 2021-25, with change vs 2016-20 (OpenAlex). It measures research attention, not testing volume or sales; shown only where the test's search terms pass the accuracy check and there are at least 20 papers.</p>
+  {% for stage, rows in stages.items() %}
+  <h3>{{ stage }}</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Test</th><th>Method</th><th class="wide">Source</th><th>Platforms</th><th class="n">Papers 2021-25</th><th class="n">Change</th></tr></thead>
+    <tbody>
+    {% for x in rows %}
+    <tr>
+      <td><a href="tests.html#{{ x.test }}">{{ x.label }}</a>{% for tk in x.tracker %}<br><a class="src" href="{{ lifesci }}{{ tk }}.html" title="Technology page on the Life Science Tools Tracker">{{ tracker_labels[tk] }}</a>{% endfor %}</td>
+      <td>{{ x.method }}</td>
+      <td><a href="{{ x.source.link }}{% if x.source.page %}#page={{ x.source.page }}{% endif %}">{{ x.source.issuer or tiers[x.source.tier] }}{% if x.source.year %} {{ x.source.year }}{% endif %}</a>{% if x.source.status == "draft" %} <span class="flag">Draft guidance</span>{% endif %}
+        <details><summary>{{ x.source.title }}{% if x.source.page %}, p. {{ x.source.page }}{% endif %}</summary><p class="q">"{{ x.source.quote }}"</p></details></td>
+      <td>{% if x.platforms %}<a href="tests.html#{{ x.test }}">{% set np = x.platforms | nprod %}{{ np }} product{{ "s" if np != 1 }}, {{ x.platforms | length }} method{{ "s" if x.platforms | length != 1 }}</a>{% else %}<span class="muted">–</span>{% endif %}</td>
+      <td class="n">{% if x.papers %}{{ x.papers.recent | fmt }}{% else %}<abbr title="{{ {'too_few_papers': 'Fewer than 20 papers', 'low_precision': 'Search terms below the accuracy bar', 'no_terms': 'No search terms for this drug type'}.get(x.papers_status, 'Not measured') }}">–</abbr>{% endif %}</td>
+      <td class="n">{{ x.papers | chg if x.papers else "–" }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% endfor %}
+  {% else %}
+  <p class="muted">No type-specific source found. Tests are listed only where a published source names them for this drug type.</p>
+  {% endif %}
+</details>
+
+<details class="layer" open id="biomarkers">
+  <summary><h2>Biomarkers and companion diagnostics</h2><span class="what">Patient selection in trials, and FDA-listed tests</span></summary>
+  {% if share_recent %}
+  <p class="sub">Biomarker-selected: trials whose eligibility criteria require a biomarker result to enroll (a positive or negative result, or tissue for the test), for any biomarker on FDA's companion diagnostic list. Industry lead sponsor. Source: ClinicalTrials.gov eligibility criteria.</p>
+  <div class="figs">
+    <div class="fig"><b>{{ share_recent.share | fmt("pct") }}</b><span>2021-25: {{ share_recent.selected | fmt }} of {{ share_recent.trials | fmt }} trials</span></div>
+    {% if share_early %}<div class="fig"><b>{{ share_early.share | fmt("pct") }}</b><span>2016-20: {{ share_early.selected | fmt }} of {{ share_early.trials | fmt }} trials</span></div>{% endif %}
+  </div>
+  {% if t.biomarkers.named %}
+  <h3>Biomarkers and assays named in eligibility criteria, 2021-25</h3>
+  <div class="tw"><table><thead><tr><th>Biomarker or assay</th><th></th><th class="n">Trials</th><th class="n">Share of type</th></tr></thead><tbody>
+  {% for b in t.biomarkers.named[:12] %}<tr><td>{{ b.label }}</td><td class="muted">{{ "Assay" if b.kind == "assay" else "Biomarker" }}</td><td class="n">{{ b.trials }}</td><td class="n">{{ b.share | fmt("pct") }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  <p class="note-p">{{ withheld | length }} biomarkers and assays are not shown on their own because their counts did not pass the accuracy check: {{ withheld | join(", ") }} (<a href="methods.html#biomarkers">why</a>).</p>
+  {% endif %}
+  {% endif %}
+  <h3>FDA companion diagnostic listings</h3>
+  {% if t.cdx %}
+  <p class="sub">Each row is one listing on FDA's list of cleared or approved companion diagnostics: one device for one drug in one indication. Platform is quoted from FDA's own text for the device.</p>
+  <div class="tw"><table><thead><tr><th>Device</th><th>Drug</th><th>Biomarker</th><th>Platform</th><th>Sample</th><th class="n">Listed</th></tr></thead><tbody>
+  {% for c in t.cdx %}<tr><td>{% if c.source_url %}<a href="{{ c.source_url }}">{{ c.device }}</a>{% else %}{{ c.device }}{% endif %}<br><span class="muted">{{ c.manufacturer }}</span>{% if c.withdrawn %} <span class="flag">Withdrawn {{ c.withdrawn }}</span>{% endif %}</td><td>{{ c.drug }}</td><td>{{ c.biomarker }}</td><td>{{ c.platform_label }}</td><td>{{ c.sample or "–" }}</td><td class="n">{{ c.year }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}
+  <p class="muted">None listed for this drug type.</p>
+  {% endif %}
+</details>
+{% endblock %}

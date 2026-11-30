@@ -1,0 +1,417 @@
+drug_type,nct,name,reviewed
+aav,NCT03872479,EDIT-101,2026-11-29
+aav,NCT03952156,HMI-102,2026-11-29
+aav,NCT05429372,PF-06939926,2026-11-29
+aav,NCT06128564,delandistrogene moxeparvovec,2026-11-29
+adc,NCT01030536,CAT-8015 20 mcg/kg,2026-11-29
+adc,NCT05870319,SKB264,2026-11-29
+adc,NCT05749588,TQB2102 with TQB2868,2026-11-29
+adc,NCT07269899,WTX212A injection,2026-11-29
+adc,NCT07087860,Antibody-Drug Conjugate Therapy,2026-11-29
+adc,NCT03441061,Inotuzumab Ozogamicin,2026-11-29
+adc,NCT06278870,disitamab vedotin,2026-11-29
+allergen,NCT01999231,ESAT6-CFP10,2026-11-29
+allergen,NCT05119751,GRASS 2800 BAU,2026-11-29
+allergen,NCT02615249,Metal Allergen Epicutaneous Patch,2026-11-29
+allergen,NCT02243189,Nasal Allergen Challenge,2026-11-29
+allergen,NCT05440643,Peanut SLIT-tablet,2026-11-29
+allergen,NCT04200989,Peanut allergen,2026-11-29
+allergen,NCT02478398,Short ragweed pollen allergen extract,2026-11-29
+allergen,NCT04851860,sublingual immunotherapy,2026-11-29
+antibody_fragment,NCT07686367,Anti-PRAME T-cell Receptor/Anti-CD3 scFv Fusion Protein IMC-F106C,2026-11-29
+antibody_fragment,NCT02505542,Certolizumab Pegol,2026-11-29
+antibody_fragment,NCT05374590,Efgartigimod IV or Efgartigimod PH20 SC,2026-11-29
+antibody_fragment,NCT03293784,Nivolumab+Ipilimumab in combination with Anti TNF-α Certolizumab,2026-11-29
+antibody_fragment,NCT02060604,Ranibizumab,2026-11-29
+antibody_fragment,NCT01827722,Ranibizumab,2026-11-29
+antibody_fragment,NCT05080218,TNF Inhibitor,2026-11-29
+antibody_fragment,NCT06234514,intravitreal injections of 0.5mg ranibizumab,2026-11-29
+aoc,NCT07587242,AOC 1044,2026-11-29
+aoc,NCT05670730,AOC 1044,2026-11-29
+aptamer,NCT05018403,Intravenous AON-D21,2026-11-29
+aptamer,NCT01100307,pegaptanib sodium,2026-11-29
+aso,NCT05575011,BIIB115,2026-11-29
+aso,NCT05135663,NS-089/NCNP-02,2026-11-29
+aso,NCT02310906,SRP-4053,2026-11-29
+aso,NCT00903461,EGFR Antisense DNA,2026-11-29
+aso,NCT05026996,Pelacarsen,2026-11-29
+aso,NCT04849741,zilganersen,2026-11-29
+bispecific,NCT06764836,IMM2510,2026-11-29
+bispecific,NCT06788509,JNJ-75348780,2026-11-29
+bispecific,NCT07363694,PF-07275315 dose 1,2026-11-29
+bispecific,NCT04699968,SHR-1701,2026-11-29
+bispecific,NCT07619911,SHR-1701 consolidation therapy,2026-11-29
+bispecific,NCT05077423,CD33*CD3 BsAb,2026-11-29
+bispecific,NCT02369198,TargomiRs,2026-11-29
+bispecific,NCT06366451,AZD9592 + Volrustomig,2026-11-29
+bispecific,NCT07830732,Denecimig,2026-11-29
+bispecific,NCT07720375,Galvokimig,2026-11-29
+bispecific,NCT01042379,Rilvegostomig + TDXd,2026-11-29
+botanical,NCT01706484,BNO 1016,2026-11-29
+botanical,NCT03958981,Castor Oil,2026-11-29
+botanical,NCT02004067,Refresh Endura,2026-11-29
+botanical,NCT02135250,Xinkeshu tablets,2026-11-29
+botanical,NCT02844426,bifid triple viable capsule and pectin,2026-11-29
+botanical,NCT06615752,green tea and quercetin + docetaxel,2026-11-29
+botanical,NCT01739972,Desiccated thyroid extract,2026-11-29
+botanical,NCT04379479,Dialyzable Leukocyte Extract,2026-11-29
+botanical,NCT06672666,Hemp Derived Cannabidiol Extract,2026-11-29
+botanical,NCT07020429,Huanjingjian decoction,2026-11-29
+car_other,NCT07480954,Dual-target CAR-NK cell product,2026-11-29
+car_other,NCT07617805,EGFR/HER2 Dual-Target CAR-NK Cells,2026-11-29
+car_other,NCT05776355,NKG2D CAR-NK,2026-11-29
+car_other,NCT04623944,NKX101 - CAR NK cell therapy,2026-11-29
+car_other,NCT07444632,TGFBR2 KO CAR27/IL-15 NK cells,2026-11-29
+car_other,NCT06421701,anti-CD19 CAR-NK cells,2026-11-29
+car_other,NCT05570188,anti-CD19 UCAR-NK cells,2026-11-29
+car_t,NCT07085104,ALLO-329,2026-11-29
+car_t,NCT07903506,Anitocabtagene Autoleucel,2026-11-29
+degrader,NCT03989414,CC-92480,2026-11-29
+degrader,NCT03310619,CC-99282,2026-11-29
+degrader,NCT06206876,DDX5 Degrader FL118,2026-11-29
+degrader,NCT06107738,Iberdomide,2026-11-29
+degrader,NCT05896228,Iberdomide,2026-11-29
+degrader,NCT05826964,SERD+CDK4/6i,2026-11-29
+degrader,NCT04072952,Vepdegestrant,2026-11-29
+dendritic_cell,NCT01482949,AGS-003,2026-11-29
+dendritic_cell,NCT07260058,Autologous immune Cells,2026-11-29
+dendritic_cell,NCT02844881,MASCT,2026-11-29
+dendritic_cell,NCT04093323,Alpha-type-1 Polarized Dendritic Cells,2026-11-29
+dendritic_cell,NCT05195619,Autologous dendritic cell vaccine loaded with personalized peptides (PEP-DC vaccine),2026-11-29
+dendritic_cell,NCT01525017,Combig-DC (allogeneic dendritic cells) Cancer Vaccine,2026-11-29
+dendritic_cell,NCT01935635,HPDCs-T immune therapy,2026-11-29
+dendritic_cell,NCT06639074,Multi-epitope Folate Receptor Alpha-loaded Dendritic Cell Vaccine,2026-11-29
+dendritic_cell,NCT07365280,Personalized Dendritic Cell Vaccine ZSNeo-DC1.1,2026-11-29
+enzyme_toxin,NCT01819727,BMN 165,2026-11-29
+enzyme_toxin,NCT01898364,GZ402666,2026-11-29
+enzyme_toxin,NCT04683003,TAK-755,2026-11-29
+enzyme_toxin,NCT03976973,Bromelain,2026-11-29
+enzyme_toxin,NCT05431023,Lactoferrin,2026-11-29
+enzyme_toxin,NCT04435574,Lactoferrin,2026-11-29
+enzyme_toxin,NCT03806933,NT 201,2026-11-29
+enzyme_toxin,NCT01352546,BOTOX,2026-11-29
+enzyme_toxin,NCT01767519,BOTOX®,2026-11-29
+ex_vivo_hsc_gene,NCT03897361,CTNS-RD-04 (including CTNS-RD-04-LB manufactured with LentiBOOST),2026-11-29
+ex_vivo_hsc_gene,NCT05815004,Gene therapy,2026-11-29
+ex_vivo_hsc_gene,NCT05432310,A cryopreserved formulation of autologous mPB CD34+ hematopoietic stem and progenitor cells transduced ex vivo with the EFS-ADA lentiviral vector encoding the human ADA enzyme,2026-11-29
+ex_vivo_hsc_gene,NCT01347346,Autologous CD34 positive cells transduced with a lentiviral vector containing human WAS gene,2026-11-29
+ex_vivo_hsc_gene,NCT06938334,Autologous CD34+ cell enriched population containing HSPCs transduced ex vivo using a LVV encoding the hPD-L1 DNA,2026-11-29
+ex_vivo_hsc_gene,NCT01639690,Autologous CD34+ cells transduced with TNS9.3.55,2026-11-29
+ex_vivo_hsc_gene,NCT04091737,Autologous enriched CD34+ cell fraction that contains CD34+ cells transduced with lentiviral vector encoding human γ-globinG16D and short-hairpin RNA734,2026-11-29
+ex_vivo_hsc_gene,NCT04214886,CD19-CD34 CAR transduced T cells,2026-11-29
+ex_vivo_hsc_gene,NCT05702853,CD19-CD34t metabolically programmed CAR transduced T-cells,2026-11-29
+ex_vivo_hsc_gene,NCT01306019,Ex vivo culture and transduction of the patient's autologous CD34+ HSC with lentivirus vector VSV-G pseudotyped CL20- 4i-EF1alpha-hgammac-OPT vector,2026-11-29
+ex_vivo_hsc_gene,NCT04293185,bb1111,2026-11-29
+extracellular_vesicle,NCT07482423,Decellularized allogeneic human amniotic fluid,2026-11-29
+extracellular_vesicle,NCT07095231,STX-S,2026-11-29
+extracellular_vesicle,NCT04314661,Arthroscopy with Mesenchymal Stem Cells + Secretome + Secretome,2026-11-29
+extracellular_vesicle,NCT05261750,Combination of Auto DC and Allo-Dendritic Cell-Secretome (Allogeneic Dendritic Cell-Secretome as Adjuvant Therapy),2026-11-29
+extracellular_vesicle,NCT07665619,Exosomes (hUC-MSC-Exo),2026-11-29
+extracellular_vesicle,NCT04276987,MSCs-derived exosomes,2026-11-29
+extracellular_vesicle,NCT05520125,Mesenchymal stem cells enriched by extracellular vesicles,2026-11-29
+extracellular_vesicle,NCT04544215,No MPCs-derived exosomes,2026-11-29
+extracellular_vesicle,NCT04314661,Non Arthroscopy with Mesenchymal Stem Cells + Secretome + Secretome,2026-11-29
+fusion_protein,NCT04380519,RPH-104 80 mg,2026-11-29
+fusion_protein,NCT02802657,Conbercept,2026-11-29
+fusion_protein,NCT01642082,Dalantercept,2026-11-29
+fusion_protein,NCT02986139,New Formulation Etanercept,2026-11-29
+fusion_protein,NCT02230917,Sotatercept,2026-11-29
+fusion_protein,NCT06456567,Telitacicept,2026-11-29
+gene_editing,NCT07901933,CTX001,2026-11-29
+gene_editing,NCT07392255,CTx001,2026-11-29
+gene_editing,NCT04035434,CTX110,2026-11-29
+gene_editing,NCT06742593,MT027 cells suspension,2026-11-29
+gene_editing,NCT07053462,Ex Vivo CRISPR-Cas9 Gene Editing of Donor Kidney,2026-11-29
+gene_editing,NCT02800369,ZFN-603 and ZFN-758,2026-11-29
+hormone_cytokine,NCT03591887,ABY-035,2026-11-29
+hormone_cytokine,NCT06362265,LY3209590,2026-11-29
+hormone_cytokine,NCT04957914,LY3209590,2026-11-29
+hormone_cytokine,NCT03100630,RO7239361,2026-11-29
+hormone_cytokine,NCT06150417,Androgen receptor signaling inhibitor (ARSI),2026-11-29
+hormone_cytokine,NCT04978051,Firazyr,2026-11-29
+hormone_cytokine,NCT05603013,IL-2,2026-11-29
+hormone_cytokine,NCT05902520,Low dose IL-2,2026-11-29
+hormone_cytokine,NCT01262196,MP4OX,2026-11-29
+hormone_cytokine,NCT01358071,NGR-hTNF,2026-11-29
+hormone_cytokine,NCT02330445,PRTX-100,2026-11-29
+hormone_cytokine,NCT01749787,PRTX-100 at 240 mcg,2026-11-29
+hormone_cytokine,NCT03316651,GM-CSF,2026-11-29
+imaging_tracer,NCT04228666,HB-adMSCs,2026-11-29
+imaging_tracer,NCT07070349,HRS-6213,2026-11-29
+imaging_tracer,NCT07385430,LGW16-03,2026-11-29
+imaging_tracer,NCT01304485,Sodium Acetate C11,2026-11-29
+imaging_tracer,NCT05977322,68Ga-FF58,2026-11-29
+imaging_tracer,NCT03689582,68Ga-PSMA,2026-11-29
+imaging_tracer,NCT02805608,Injection of 18F-FDG,2026-11-29
+imaging_tracer,NCT02587247,TF2 antibody/68Ga-IMP-288,2026-11-29
+imaging_tracer,NCT07168785,[18F]-AraG radiotracer,2026-11-29
+incretin_peptide,NCT05407961,Dulaglutide,2026-11-29
+incretin_peptide,NCT03167411,Exenatide Injection,2026-11-29
+incretin_peptide,NCT01761318,Liraglutide,2026-11-29
+incretin_peptide,NCT05390307,Liraglutide or Semaglutide / Dapagliflozin,2026-11-29
+incretin_peptide,NCT04524832,Oral semaglutide,2026-11-29
+incretin_peptide,NCT04903509,Saxenda®,2026-11-29
+incretin_peptide,NCT05227196,Semaglutide D Dose 3,2026-11-29
+microbiome,NCT03829475,Fecal Microbiota Transplantation,2026-11-29
+microbiome,NCT03552458,Lactobacillus Reuteri Oral Solution [BioGaia],2026-11-29
+microbiome,NCT06772090,Lactobacillus and Bifidobacterium,2026-11-29
+monoclonal_antibody,NCT02273960,BMS-986004 1500 mg IV,2026-11-29
+monoclonal_antibody,NCT05940428,ASKG712,2026-11-29
+monoclonal_antibody,NCT02624492,BI 836826,2026-11-29
+monoclonal_antibody,NCT01122875,MFGR1877S,2026-11-29
+monoclonal_antibody,NCT05136846,Durvalumab,2026-11-29
+monoclonal_antibody,NCT04174677,Inebilzumab+VIB4920,2026-11-29
+monoclonal_antibody,NCT06843239,Tibulizumab,2026-11-29
+monoclonal_antibody,NCT04656535,Zimberelimab,2026-11-29
+monoclonal_antibody,NCT06809946,injection with 25 mg bevacizumab-800CW before bronchoscopy,2026-11-29
+mrna_therapeutic,NCT06088004,ABO2011 Injection,2026-11-29
+mrna_therapeutic,NCT01337518,EZN-4176,2026-11-29
+mrna_therapeutic,NCT07657611,Inhaled mRNA,2026-11-29
+mrna_therapeutic,NCT07334119,MT-304,2026-11-29
+mrna_therapeutic,NCT07587879,mRNA-LNP,2026-11-29
+mrna_therapeutic,NCT02834208,quantitative measures of mRNA,2026-11-29
+msc,NCT04347967,UMC119-06,2026-11-29
+msc,NCT04097652,UMC119-06,2026-11-29
+msc,NCT02923219,Adipose-derived stem cells,2026-11-29
+msc,NCT01459640,Autologous bone marrow-derived mesenchymal stem cells,2026-11-29
+msc,NCT02108132,Cellular therapy,2026-11-29
+msc,NCT07452822,Human umbilical cord mesenchymal stem cells injection,2026-11-29
+msc,NCT05261360,SF-MSC-EX,2026-11-29
+msc,NCT02192736,Trophic factors from umbilical cord mesenchymal stem cells,2026-11-29
+msc,NCT03137199,hMSCs,2026-11-29
+msc,NCT02336230,remestemcel-L,2026-11-29
+nk_cell,NCT04990063,Adoptive TKC transfer therapy,2026-11-29
+nk_cell,NCT03939585,Cellular therapy product,2026-11-29
+nk_cell,NCT05099549,SNK01,2026-11-29
+nk_cell,NCT04991870,Cord Blood-derived Expanded Allogeneic Natural Killer Cells,2026-11-29
+nk_cell,NCT06152809,Cytokine-Induced Memory-like Natural Killer Cells,2026-11-29
+nk_cell,NCT07202611,In vitro culture of autologous dendritic and natural killer cells for the treatment of patients with non-small cell lung cancer,2026-11-29
+nk_cell,NCT02854839,MG4101,2026-11-29
+nk_cell,NCT06641648,NK cell,2026-11-29
+nk_cell,NCT07144384,Universal Donor Expanded TGF-beta-imprinted NK Cells,2026-11-29
+nonviral_gene,NCT01304524,VGX 3100,2026-11-29
+nonviral_gene,NCT03363165,VM202,2026-11-29
+nonviral_gene,NCT03444376,GX-188E,2026-11-29
+nonviral_gene,NCT02144610,HGF Plasmid (AMG0001),2026-11-29
+nonviral_gene,NCT01859325,HIV-Mag pDNA,2026-11-29
+nonviral_gene,NCT01578889,IL-12 pDNA adjuvant,2026-11-29
+nonviral_gene,NCT01064440,Low Dose VM202,2026-11-29
+nonviral_gene,NCT01664273,Plasmid AMEP,2026-11-29
+nonviral_gene,NCT05703971,quaratusugene ozeplasmid,2026-11-29
+oncolytic_virus,NCT01469611,JX-594,2026-11-29
+oncolytic_virus,NCT02285816,AdMA3,2026-11-29
+oncolytic_virus,NCT07260591,VSV-02 Injection,2026-11-29
+oncolytic_virus,NCT04102618,Pelareorep,2026-11-29
+oncolytic_virus,NCT03071094,Pexastimogene Devacirepvec (Pexa Vec),2026-11-29
+oncolytic_virus,NCT02978625,Talimogene Laherparepvec,2026-11-29
+oncolytic_virus,NCT06898970,Vusolimogene Oderparepvec (VO),2026-11-29
+other_cell,NCT03283826,ATA188,2026-11-29
+other_cell,NCT04310592,CYNK-001,2026-11-29
+other_cell,NCT04365101,CYNK-001,2026-11-29
+other_cell,NCT05218408,CYNK-001 systemic and Intra cavity administration,2026-11-29
+other_cell,NCT05296525,GDA-201,2026-11-29
+other_cell,NCT03301597,NLA101,2026-11-29
+other_cell,NCT05901818,Autologous induced neural stem cell-derived DA precursor cells,2026-11-29
+other_cell,NCT02117635,CTX DP,2026-11-29
+other_cell,NCT06090864,Cell infusion,2026-11-29
+other_cell,NCT01782287,"Dendritic vaccine, autologous hematopoietic stem cells, cytotoxic lymphocytes",2026-11-29
+other_cell,NCT02378922,Gene-Modified HIV-Protected Hematopoietic Stem Cells,2026-11-29
+other_cell,NCT01916577,Plerixafor mobilization of autologous CD117 stem cells,2026-11-29
+other_cell,NCT02660281,Pre-Stem Cell Infusion Mesna,2026-11-29
+other_cell,NCT07214974,Stem Cell Therapy - Experimental,2026-11-29
+other_cell,NCT02748850,Stem cell donation,2026-11-29
+other_cell,NCT03913026,Transplant with an expanded ECT-001 cord blood,2026-11-29
+other_cell,NCT02117024,Viagenpumatucel-L,2026-11-29
+other_cell,NCT06132542,stem cell therapy,2026-11-29
+other_oligo,NCT02254772,SD-101,2026-11-29
+other_oligo,NCT02075203,AERAS-404,2026-11-29
+other_oligo,NCT06351904,RAG-01,2026-11-29
+other_oligo,NCT06186492,WVE-006,2026-11-29
+other_oligo,NCT01243073,Imetelstat,2026-11-29
+other_oligo,NCT01299662,Poly ICLC,2026-11-29
+other_oligo,NCT02661100,Poly-ICLC,2026-11-29
+other_oligo,NCT01158898,TPI ASM8,2026-11-29
+other_oligo,NCT07658196,ACM-CpG,2026-11-29
+other_oligo,NCT01164514,CPG 7909,2026-11-29
+other_oligo,NCT02507882,miRNA quantification,2026-11-29
+other_oligo,NCT01828918,microRNAs,2026-11-29
+other_oligo,NCT05576168,overexpression STRA6/miRNA3,2026-11-29
+other_peptide,NCT06933472,AP301,2026-11-29
+other_peptide,NCT07030595,AP301 Low Dose,2026-11-29
+other_peptide,NCT03113825,AVB-620,2026-11-29
+other_peptide,NCT01486784,Birinapant,2026-11-29
+other_peptide,NCT05025800,CD47 Antagonist ALX148,2026-11-29
+other_peptide,NCT01764594,CDP7657,2026-11-29
+other_peptide,NCT05326087,GnRH antagonist,2026-11-29
+other_peptide,NCT05889351,"LTX-109 3% gel, 4 + 2 applications",2026-11-29
+other_peptide,NCT04322253,Neladenoson bialanate (BAY 1067197),2026-11-29
+other_peptide,NCT06766825,Plitidepsin 1.5 mg/day,2026-11-29
+other_peptide,NCT00925093,Teicoplanin,2026-11-29
+other_peptide,NCT04701528,Voclosporin,2026-11-29
+other_peptide,NCT05248919,Epclusa (nucleotide HCV NS5B polymerase inhibitors).,2026-11-29
+other_peptide,NCT07409753,Intravenous Oxytocin,2026-11-29
+other_peptide,NCT05048901,Lanreotide,2026-11-29
+other_peptide,NCT02344550,Leuprolide(Lorelin Depot),2026-11-29
+other_peptide,NCT07572825,Nicotinamide Mononucleotide (NMN) Nucleosidase,2026-11-29
+other_peptide,NCT05199038,Octreotide,2026-11-29
+other_peptide,NCT03819231,Oxytocin,2026-11-29
+other_t_cell,NCT07679412,LB-DTK-CMV,2026-11-29
+other_t_cell,NCT03501056,Activated CIK and CD3-MUC1 Bispecific Antibody in Treating Lung cancer,2026-11-29
+other_t_cell,NCT03435796,Gene-modified (GM) T cell therapy,2026-11-29
+other_t_cell,NCT06861348,Inotuzumab Ozogamicin±Donor Lymphocyte Infusion,2026-11-29
+other_t_cell,NCT03462316,NY-ESO-1（TCR Affinity Enhancing Specific T cell Therapy）,2026-11-29
+other_t_cell,NCT03362606,OC-CTLs,2026-11-29
+other_t_cell,NCT05088356,Purified regulatory T-cells (Treg) plus CD34+ HSPC,2026-11-29
+other_t_cell,NCT02673008,donor lymphocyte infusion,2026-11-29
+other_viral_vector,NCT01260506,VB-111,2026-11-29
+other_viral_vector,NCT07048808,XC001,2026-11-29
+other_viral_vector,NCT01512888,CL20-i4-EF1α-hγc-OPT,2026-11-29
+other_viral_vector,NCT04186650,COL7A1-SIN retroviral vector engineered autologous tissue-engineered skin,2026-11-29
+other_viral_vector,NCT03217617,Direct intravenous injection of ivlv-X1 lentiviral vector,2026-11-29
+other_viral_vector,NCT02994771,Lymfactin® [1 x 10E11 vp],2026-11-29
+other_viral_vector,NCT01269424,MGMTP140K-encoding retroviral vector,2026-11-29
+other_viral_vector,NCT03536143,Topical beremagene geperpavec,2026-11-29
+other_viral_vector,NCT01470794,Toca 511 vector,2026-11-29
+pdc,NCT05465590,MB1707,2026-11-29
+pdc,NCT06840483,Zelenectide pevedotin (BT8009),2026-11-29
+phage,NCT07228702,Mycobacteriophage Muddy_HRMN0052,2026-11-29
+phage,NCT05182749,bacteriophage,2026-11-29
+phage,NCT05973721,phage,2026-11-29
+pluripotent_derived,NCT06342986,FT536,2026-11-29
+pluripotent_derived,NCT06600581,IMM01-STEM,2026-11-29
+pluripotent_derived,NCT04802733,MSK-DA01,2026-11-29
+pluripotent_derived,NCT06955624,RNA and/or DNA methylation and/or protein analysis,2026-11-29
+pluripotent_derived,NCT05886205,iPSC-Exos,2026-11-29
+pluripotent_derived,NCT07464119,iPSC-derived islet cell,2026-11-29
+polyclonal_plasma,NCT02774291,Anti-thyroglobulin mTCR-transduced Autologous Peripheral Blood Lymphocytes,2026-11-29
+polyclonal_plasma,NCT04690322,Eloctate,2026-11-29
+polyclonal_plasma,NCT05952804,"Immune Globulin Infusion (Human), 10% Solution",2026-11-29
+polyclonal_plasma,NCT03159611,Tenoten for children,2026-11-29
+polyclonal_plasma,NCT03019237,anti-IgE,2026-11-29
+polyclonal_plasma,NCT06026267,20% Reduced Dose Albumin,2026-11-29
+polyclonal_plasma,NCT05466747,Another Available A1PI,2026-11-29
+polyclonal_plasma,NCT02162420,Anti-thymocyte globulin,2026-11-29
+polyclonal_plasma,NCT02702960,Antithymocyte globulin,2026-11-29
+polyclonal_plasma,NCT01623167,Extension Cohort,2026-11-29
+polyclonal_plasma,NCT04478084,Human rabies immunoglobulins (HRIG) (only Group 5 and Group 6),2026-11-29
+polyclonal_plasma,NCT03943589,Imlifidase,2026-11-29
+polyclonal_plasma,NCT01017159,Subcutaneous immunoglobulin,2026-11-29
+radiopharmaceutical,NCT06970119,INR102 injection,2026-11-29
+radiopharmaceutical,NCT06964958,177Lu-PSMA-617,2026-11-29
+radiopharmaceutical,NCT01381211,90Y-RE,2026-11-29
+radiopharmaceutical,NCT04644770,JNJ-69086420,2026-11-29
+radiopharmaceutical,NCT06145633,Lutetium Lu 177 Vipivotide Tetraxetan,2026-11-29
+radiopharmaceutical,NCT03753776,Radium bromatum/Apis mellifica/Belladonna pills,2026-11-29
+radiopharmaceutical,NCT05620771,Y90 + TKI,2026-11-29
+sirna,NCT06172894,APN401,2026-11-29
+sirna,NCT07908251,High dose Arm,2026-11-29
+sirna,NCT07943520,SYH2053,2026-11-29
+sirna,NCT01559077,ALN-TTR02,2026-11-29
+sirna,NCT02191878,TKM-080301,2026-11-29
+sirna,NCT04225715,siRNA (RO7445482),2026-11-29
+small_molecule,NCT02944448,CR845 tablet 1 mg,2026-11-29
+small_molecule,NCT01667367,RG1662,2026-11-29
+small_molecule,NCT02063100,Shenyankangfu tablets,2026-11-29
+small_molecule,NCT01342497,isoniazide,2026-11-29
+small_molecule,NCT03539900,"Bupropion Hydrochloride, Naltrexone Hydrochoride Drug Combination",2026-11-29
+small_molecule,NCT05553366,HB/APAP,2026-11-29
+small_molecule,NCT03351205,estradiol valerate tablets+dydrogesterone tablets,2026-11-29
+tcr_t,NCT06619886,"Autologous, engineered T Cells targeting TP53 R248Q",2026-11-29
+tcr_t,NCT05539833,KSH01 injection,2026-11-29
+tcr_t,NCT07307053,TC-N201,2026-11-29
+tcr_t,NCT06942143,Super1 TCR-T,2026-11-29
+tcr_t,NCT05648994,TCR-T cells,2026-11-29
+til,NCT07106814,Metabolically Armed TIL cells,2026-11-29
+til,NCT04842812,"TILs and CAR-TILs targeting HER2, Mesothelin, PSCA, MUC1, Lewis-Y, GPC3, AXL, EGFR, Claudin18.2/6, ROR1, GD1, or B7-H3",2026-11-29
+til,NCT07498595,TILs infusion,2026-11-29
+vaccine_dna,NCT05047445,COVIDITY (SCOV2 only) administered via needle-free intradermal injection to vaccine naive and/or previously vaccinated participants,2026-11-29
+vaccine_dna,NCT04049864,Salmonella oral vaccine,2026-11-29
+vaccine_dna,NCT01502345,Vaccine/device combination for prevention of HFRS,2026-11-29
+vaccine_dna,NCT04844775,DNA-HIV-PT123 4mg and CN54gp140/MPLA-L,2026-11-29
+vaccine_dna,NCT01403155,INO-3401 + EP,2026-11-29
+vaccine_dna,NCT04588428,INO-4700,2026-11-29
+vaccine_dna,NCT04251117,INO-9012,2026-11-29
+vaccine_dna,NCT03606213,INO-9012,2026-11-29
+vaccine_dna,NCT02431312,INO-9112,2026-11-29
+vaccine_mrna,NCT05019456,COVID-19 Vaccine,2026-11-29
+vaccine_mrna,NCT06189040,BNT162b2 20µg,2026-11-29
+vaccine_mrna,NCT05227001,PF-07836395 Influenza saRNA,2026-11-29
+vaccine_mrna,NCT07949071,"pp65/tumor mRNA RNA-LPs""",2026-11-29
+vaccine_other,NCT05769569,A244d11 gp120,2026-11-29
+vaccine_other,NCT04666012,AdCLD-CoV19,2026-11-29
+vaccine_other,NCT04522089,AdimrSC-2f,2026-11-29
+vaccine_other,NCT01995227,AlloVax,2026-11-29
+vaccine_other,NCT02491541,Changchun Werersai,2026-11-29
+vaccine_other,NCT05894954,"Hormones and Medications tailored to lab tests, combined with devices that support stress management and brain exercises",2026-11-29
+vaccine_other,NCT05401448,Influenza,2026-11-29
+vaccine_other,NCT01026051,MKC1106-MT,2026-11-29
+vaccine_other,NCT06813729,Manuel Pressure,2026-11-29
+vaccine_other,NCT06472245,OSE2101,2026-11-29
+vaccine_other,NCT05751798,Part B: OSE-279 600 mg and OSE2101,2026-11-29
+vaccine_other,NCT05357898,SQZ-eAPC-HPV,2026-11-29
+vaccine_other,NCT01992107,TIV2c,2026-11-29
+vaccine_other,NCT05528952,UCPVax,2026-11-29
+vaccine_other,NCT04349553,ZH9PA,2026-11-29
+vaccine_other,NCT05477186,CV0501 (6 μg),2026-11-29
+vaccine_other,NCT02032160,Fendrix IM injection - 20ug,2026-11-29
+vaccine_other,NCT03586869,GI-6207,2026-11-29
+vaccine_other,NCT05067946,GX-19N,2026-11-29
+vaccine_other,NCT01239043,"Menomune®: A, C, Y, W 135 Meningococcal Polysaccharide",2026-11-29
+vaccine_other,NCT01539824,Mycobacterium obuense,2026-11-29
+vaccine_other,NCT04978818,PedvaxHIB,2026-11-29
+vaccine_other,NCT01337167,PedvaxHIB™,2026-11-29
+vaccine_other,NCT04131426,Remune,2026-11-29
+vaccine_other,NCT01451801,Twinrix,2026-11-29
+vaccine_other,NCT03964415,Clade C and Mosaic gp140 HIV bivalent vaccine,2026-11-29
+vaccine_other,NCT02004262,GVAX Pancreas Vaccine,2026-11-29
+vaccine_other,NCT06975878,Hexyon vaccine,2026-11-29
+vaccine_other,NCT01416571,"Influenza A (H5N1) Virus Monovalent Vaccine, Adjuvanted",2026-11-29
+vaccine_other,NCT01678677,NTHI vaccine GSK2838508A (formulation 7),2026-11-29
+vaccine_other,NCT01810016,NY-ESO-1 OLP4 Vaccine with Poly-ICLC,2026-11-29
+vaccine_other,NCT01976520,Oncoquest-CLL vaccine,2026-11-29
+vaccine_other,NCT02657161,PIKA rabies vaccine with an accelerated regimen,2026-11-29
+vaccine_other,NCT06803524,Pertagen® vaccine,2026-11-29
+vaccine_other,NCT03191383,RSV vaccine (GSK3003891A) formulation 2,2026-11-29
+vaccine_other,NCT02466750,Western Equine Encephalitis (WEE) Vaccine,2026-11-29
+vaccine_other,NCT02692976,mDC vaccination,2026-11-29
+vaccine_other,NCT01342224,tadalafil and vaccination,2026-11-29
+vaccine_peptide_neoantigen,NCT03184467,GV1001 0.56 mg,2026-11-29
+vaccine_peptide_neoantigen,NCT05819658,GV1001 0.56mg,2026-11-29
+vaccine_peptide_neoantigen,NCT03184467,GV1001 1.12 mg,2026-11-29
+vaccine_peptide_neoantigen,NCT05981066,"Neoantigen vaccine, I.M injection",2026-11-29
+vaccine_peptide_neoantigen,NCT02049151,Tecemotide,2026-11-29
+vaccine_protein,NCT02216669,DTP348,2026-11-29
+vaccine_protein,NCT05805826,C. difficile vaccine (previously studied formulation).,2026-11-29
+vaccine_protein,NCT05099029,EV71 vaccine,2026-11-29
+vaccine_protein,NCT04075201,One dose of investigational vaccine,2026-11-29
+vaccine_protein,NCT07086677,PG4 vaccine in Buffer 1 with high dose PA-002,2026-11-29
+vaccine_protein,NCT04075201,Three doses of investigational vaccine,2026-11-29
+vaccine_protein,NCT06190509,Vaccine,2026-11-29
+vaccine_protein,NCT04054752,Vaccine sequence 1,2026-11-29
+vaccine_protein,NCT07505888,active comparator vaccine,2026-11-29
+vaccine_protein,NCT02126761,"Adjuvanted, trivalent subunit influenza vaccine",2026-11-29
+vaccine_protein,NCT04495933,MF59 adjuvanted SARS-CoV-2 Sclamp vaccine 45mcg,2026-11-29
+vaccine_protein,NCT04084769,Meningococcal Group B vaccine (Trumenba®),2026-11-29
+vaccine_protein,NCT03965195,Recombinant Influenza Vaccine,2026-11-29
+vaccine_viral_vector,NCT05012943,Astra Zeneca COVID-19 vaccine,2026-11-29
+vaccine_viral_vector,NCT01378156,JS7 plasmid DNA and MVA62B vaccine,2026-11-29
+vaccine_viral_vector,NCT04553016,Vaccine,2026-11-29
+vaccine_viral_vector,NCT04385875,Vaccine + extension of the ATI period,2026-11-29
+vaccine_viral_vector,NCT01799161,gp96-Ig Vaccine,2026-11-29
+vaccine_viral_vector,NCT03707353,ChAd63 ME-TRAP and MVA ME-TRAP vaccination,2026-11-29
+vaccine_viral_vector,NCT01407497,DNA HIVIS and MVA-CMDR,2026-11-29
+vaccine_viral_vector,NCT07587827,"Personalized cancer vaccine including : DNA neoantigen vaccine, MVA viral vector and Ipilimumab (anti-CTLA4)",2026-11-29
+vaccine_viral_vector,NCT07425821,rVSV∆G-MARV-GP,2026-11-29
+vaccine_whole_pathogen,NCT05616546,Influenza Vaccine,2026-11-29
+vaccine_whole_pathogen,NCT03346772,Influenza vaccination,2026-11-29
+vaccine_whole_pathogen,NCT02263027,Vaccine,2026-11-29
+vaccine_whole_pathogen,NCT05734040,Afluria Quad,2026-11-29
+vaccine_whole_pathogen,NCT01813604,Arm E: f-IPV and bOPV,2026-11-29
+vaccine_whole_pathogen,NCT01868464,BCG TICE strain,2026-11-29
+vaccine_whole_pathogen,NCT04373291,BCG-Denmark,2026-11-29
+vaccine_whole_pathogen,NCT06460545,HepA-L,2026-11-29
+vaccine_whole_pathogen,NCT01123954,Seasonal flu vaccine,2026-11-29
+vaccine_whole_pathogen,NCT01131910,TBE-vaccine,2026-11-29
+vaccine_whole_pathogen,NCT07307456,Treatment with toripalimab combined with BCG perfusion following transurethral resection of bladder tumor (TURBT),2026-11-29
+vaccine_whole_pathogen,NCT01811823,Trivalent Inactivated Influenza Vaccine,2026-11-29
+vaccine_whole_pathogen,NCT05901454,Yellow Fever Vaccine,2026-11-29
