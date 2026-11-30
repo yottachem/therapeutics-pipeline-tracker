@@ -64,12 +64,23 @@ FDA's drugs and biologics feeds parse but carry web-page updates, not news, so t
 | # | Call | Proposed | Alternative |
 |---|---|---|---|
 | 1 | The deal-size cutoff, open since discovery | **Drop it.** 45 days of these feeds carried no deal headline at all and no dollar figure, so a cutoff has nothing to cut. Deals publish when the review accepts them | Add EDGAR 8-K item 1.01 ingest to get deal terms, which is a layer of its own and more work than the rest of this one |
-| 2 | Where the review happens | The repo CLI in a Mac session (`transform.news_review`), since this repo is local only and never committed | status.local `/queue/therapeutics`, like the other two trackers. That needs the node queue wired and `queue-apply.py` taught to skip the commit and push steps for an uncommitted repo |
+| 2 | Where the review happens | **Answered 2026-11-30: the private review page on Josh's own network**, the one the other two trackers use, with `transform.news_review` as the fallback and the command every decision runs. Wiring notes are in the EA project folder, not here | The repo CLI only |
 | 3 | The 20 milestones that name no drug type, 12 of them FDA press releases (an FDA headline names a disease, not a modality) | Let the review tag them by hand from the linked release: `news_review tag <id> --types "<type>"` already does it, and the accept is still the source check | Leave them out entirely, which loses most FDA approval news |
 | 4 | Big-pharma coverage | Accept the gap: the FDA press feed still carries their US approvals, and the sponsors with feeds are the ones with the most trials | Scrape their newsroom HTML pages, which breaks whenever a page changes and is the kind of fragile source this site has avoided |
 | 5 | How much news a page shows | 10 most recent per drug type, with everything accepted kept in the data | Show all of them behind a collapsed list, like the approvals table |
 
+## How the review runs (call 2, settled)
+
+- Every decision is a `transform.news_review` command: nothing else writes `data/review/queue.csv`.
+- The queue is reviewed on a private page that lists each open headline with a suggested decision beside it, and
+  the accepted ones are applied by that command, tested, and committed. A weekly job refreshes the feeds, queues
+  the new headlines and commits them as open.
+- An accept is still the source check: nothing publishes without a person opening the link. A suggestion the
+  reviewer did not simply agree with, and an accept carrying a note, wait for a session rather than applying.
+- The suggestions come from a local model with a rubric built from this layer's rules. First run 2026-11-30: 32
+  open rows, 32 accept, 0 reject, 6 flagged for a second look, every flag a drug type that differed from the ingest
+  match. No agreement figure yet, because no row has been decided.
+
 ## Next
 
-- Josh's five calls, then run the review over the 32 open items.
-- A weekly job (`ingest.news` then `transform.news`), once call 2 settles where it runs.
+- Josh's remaining calls (1, 3, 4, 5), then the review over the 32 open items.

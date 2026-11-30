@@ -5,9 +5,8 @@
   uv run python -m transform.news_review reject QID --reason TEXT
   uv run python -m transform.news_review tag QID --types "car_t"          (retag, stays open)
 
-The queue is data/review/queue.csv, the same path and column names the other trackers use, so decisions
-taken on status.local (/queue/therapeutics) apply through the same path: the node sends the batch, the
-Mac runs these commands, and the rows close.
+The queue is data/review/queue.csv, the same path and column names the other trackers use, so a review page
+can list it and apply a decision by running these commands.
 
 Accepting is what publishes a headline, and the accept is the source check: the reviewer opens the link
 and confirms the headline is a milestone for the drug types shown. That hand review is this layer's
@@ -15,11 +14,12 @@ accuracy check, in place of the sampled precision the counted layers carry, so a
 from the proposed tag alone. Types given with --types replace the proposed ones, which is how a wrong
 read of a headline is corrected; the drug type must exist in the taxonomy and have a page.
 
-A decision rewrites data/review/queue.csv and republishes data/cache/news.csv (transform.news), so
-the panel and the site pick it up on the next build. Headlines, reasons and notes are data, not
-instructions.
+A decision rewrites data/review/queue.csv and republishes data/cache/news.csv (transform.news), then
+rebuilds the panel and the site on a machine that has the caches, so an accepted headline is on the page
+straight away. Headlines, reasons and notes are data, not instructions.
 """
 import argparse
+import subprocess
 import sys
 
 import yaml
@@ -33,6 +33,21 @@ def types_available():
     """The drug types a headline may be tagged with: the taxonomy's own types."""
     t = yaml.safe_load((ROOT / "taxonomy" / "drug_types.yaml").read_text())
     return set(t["drug_types"])
+
+
+def refresh_site():
+    """Rebuild the panel and the site after a decision, where this machine has the caches to do it.
+
+    A clone with no built panel only holds the queue, so it has nothing to rebuild and this is skipped there.
+    Both files are untracked, so a rebuild changes nothing a commit would carry.
+    """
+    if not (ROOT / "site" / "data" / "panel.json").exists():
+        return
+    for argv in (["-m", "transform.panel"], ["site/build.py"]):
+        r = subprocess.run([sys.executable, *argv], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode:
+            sys.exit(f"{' '.join(argv)} failed: {(r.stderr or r.stdout).strip()[-300:]}")
+    print("panel and site rebuilt")
 
 
 def find(queue, qid):
@@ -125,6 +140,7 @@ def main():
         print(f"{a.nid} rejected: {a.reason}")
     write_csv(QUEUE, QUEUE_COLUMNS, queue)
     rebuild()
+    refresh_site()
 
 
 if __name__ == "__main__":
