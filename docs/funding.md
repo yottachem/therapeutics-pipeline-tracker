@@ -1,4 +1,4 @@
-# NIH funding layer: build notes (2026-11-30)
+# NIH funding layer: build notes (2026-11-30, scored 2026-12-01)
 
 Josh, 2026-11-30: "yes, let's get funding and news layers in as well prior to launch." So the launch gate
 is now six layers, not four.
@@ -37,9 +37,14 @@ Counting rules, stated the way the other layers state theirs:
 
 ## Where it stands
 
-- Ingest running since 2026-11-30 over fiscal years 2010-2026: 201 phrases over 41 drug types, 3,417
-  term-years at one request per second, resumable through `data/cache/reporter_progress.json`. At 450 of
-  3,417 term-years it had 8,089 project-year records.
+- **Built and scored, 2026-12-01.** Ingest finished over fiscal years 2010-2026: 201 phrases over 41 drug
+  types, 3,417 term-years at one request per second, 62,686 project-year records in
+  `data/raw/reporter/2026-11-30.jsonl`.
+- 489 project-years labeled by hand (12 per drug type, drawn across fiscal years in proportion to what
+  the layer counts). All-types precision **0.88** (95% CI 0.84 to 0.90), nothing unverifiable.
+  **30 of 41 drug types pass the 0.9 bar**, 26 of them at 1.00; the other 11 are withheld and their pages
+  say why. Published on the site: 29 drug types (imaging tracers are a diagnostic type with no page),
+  7,776 project-years and $6.1B in 2021-25 obligations.
 - Transform, sampler and scorer written. Organization names are title-cased for reading (`transform.funding.pretty`);
   institute acronyms are left as NIH writes them.
 - Panel and pages wired: each drug type page carries an **NIH funding** section, Methods has a
@@ -48,7 +53,31 @@ Counting rules, stated the way the other layers state theirs:
   prints no dollars, no project-year count and no chart, only the sentence saying why.
 - The shown path was checked by running the build against a stand-in precision file (aav shown, car_t
   below the bar), then deleting that file; nothing fabricated is left in `precision/`.
-- Remaining: finish the ingest, draw and label the sample, score it, rebuild.
+
+## What the sample found
+
+The phrases split cleanly into two kinds, and the bar separates them without any hand-tuning.
+
+- **A phrase that names a therapy counts what it should.** CAR-T, NK cell therapy, TCR-T, TIL therapy,
+  oncolytic viruses, radioimmunotherapy, phage therapy, FMT, exosome therapy, every vaccine type, PDCs,
+  aptamer therapeutics, mRNA therapeutics, IVIG and the rest scored 1.00 on 12 labeled project-years each.
+- **A phrase that doubles as a laboratory technique does not**, and these are the 11 withheld types:
+  genome editing (0.25) and pluripotent-stem-cell-derived (0.25) are mostly knockout models and disease
+  models; AAV vectors (0.50), antisense oligonucleotides (0.58), antibody fragments (0.50) and
+  antibody-oligonucleotide conjugates (0.33) are mostly reagents (an AAV to transduce neurons, a morpholino
+  in zebrafish, an anti-GFP nanobody column, a CITE-seq staining conjugate); mesenchymal stem cells (0.58)
+  are as often a niche cell type as a cell product. Two more fail on a near-miss string rather than a
+  sense: botanical drugs (0.83) catches "botanical-drug interactions" in supplement studies, and degraders
+  (0.83) catch molecular glues that stabilize rather than degrade.
+- The label rule is the paper layer's: the phrase has to name the modality in its therapeutic sense, and
+  underlying science counts, but the same words used for a bench reagent do not.
+- `precision/sample_funding.py` now matches a phrase the way RePORTER's own search does, across a
+  parenthetical abbreviation or a slash, so the window shows the evidence rather than coming back blank:
+  "adeno-associated viral (AAV) vectors", "antibody/oligonucleotide conjugates", "CRISPR/Cas9". Before the
+  fix, 15 of 489 rows had no window for a record the layer did count.
+- One panel bug fixed on the way: the site summary counted every scored drug type, including imaging
+  tracers, which are a diagnostic type with no page. It now counts only published types, and
+  `tests/test_funding.py` holds that.
 
 ## Calls for Josh
 
@@ -61,7 +90,11 @@ Counting rules, stated the way the other layers state theirs:
 
 ## Next
 
-- Finish the ingest, draw and label the sample (`precision/funding_labels.csv`, 12 project-years per drug
-  type), score it, then rebuild: the pages switch themselves from "Not shown yet" to figures as each drug
-  type passes the bar.
-- Then the news job, which is the last layer before the launch gate.
+- The 4 calls above. Calls 1 and 2 decide what the page shows, so answering them may mean one rebuild;
+  3 and 4 are already what the build does.
+- Optional, not done: tighten two term lists rather than withhold them. Dropping the hyphen tolerance for
+  "botanical drug" and separating degrading from stabilizing molecular glues would likely bring both types
+  over the bar, but it changes the paper layer too, since both layers share
+  `taxonomy/literature_terms.yaml`. The 9 other withheld types are withheld on sense, not on strings, and
+  no term change fixes them.
+- All six launch-gate layers are now built and scored.

@@ -326,9 +326,14 @@ def build():
                     "platform_tests": len(plat_layer),
                     "platform_products": sum(len(m["products"]) for ms in plat_layer.values() for m in ms),
                     "platform_sources": len(plat_srcs),
-                    "funding_types": sum(1 for f in fund_layer.values() if f["status"] == "shown"),
-                    "funding_projects": sum(f.get("projects_recent", 0) for f in fund_layer.values()),
-                    "funding_amount": sum(f.get("amount_recent", 0) for f in fund_layer.values()),
+                    # Only the drug types the site publishes: the funding cache also carries diagnostic
+                    # types (imaging tracers) that have no page, and their figures are not on any page.
+                    "funding_types": sum(1 for k, f in fund_layer.items()
+                                         if k in types and f["status"] == "shown"),
+                    "funding_projects": sum(f.get("projects_recent", 0) for k, f in fund_layer.items()
+                                            if k in types),
+                    "funding_amount": sum(f.get("amount_recent", 0) for k, f in fund_layer.items()
+                                          if k in types),
                     "news_items": news_items, "news_types": len(news_by_type)},
         "families": out_fams, "types": out_types, "tests": tests_out,
         "sponsor_grouping": sponsor_grouping(),

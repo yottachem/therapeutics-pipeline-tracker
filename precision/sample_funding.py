@@ -39,7 +39,15 @@ PAUSE = 1.0
 
 
 def phrase_re(phrases):
-    alts = [r"[\s-]+".join(re.escape(w) for w in re.split(r"[\s-]+", p)) for p in phrases]
+    """The phrase as RePORTER's own search matches it, so the window shows the evidence it counted.
+
+    Words may be separated by spaces, hyphens, slashes or a closing parenthesis, because an abstract
+    usually spells the term out and abbreviates it in passing: "adeno-associated viral (AAV) vectors"
+    is the phrase "AAV vectors", "antibody/oligonucleotide conjugates" is "antibody-oligonucleotide
+    conjugates", and "CRISPR/Cas9" is "CRISPR-Cas9". Without this the window comes back empty for a
+    record the layer did count, which reads like a miss rather than a formatting difference.
+    """
+    alts = [r"[\s\-/)]+".join(re.escape(w) for w in re.split(r"[\s\-/]+", p)) for p in phrases]
     return re.compile(r"(?<![\w])(?:" + "|".join(alts) + r")", re.I)
 
 
