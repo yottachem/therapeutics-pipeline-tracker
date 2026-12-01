@@ -131,8 +131,9 @@ def funding_layer(years):
     """{drug type: block} from data/cache/funding.csv (transform.funding), empty when the layer is unbuilt.
 
     A block carries the status the display rule set, and figures only when that status is "shown": NIH
-    project-years and obligated dollars per fiscal year, both periods, the change between them, and the
-    institutes and organizations with the most project-years in 2021-25."""
+    project-years and obligated dollars per fiscal year, both periods, the change in dollars between
+    them (and in project-years, which sets how strong the change reads), and the institutes and
+    organizations with the most project-years in 2021-25."""
     f, m = CACHE / "funding.csv", CACHE / "funding_meta.csv"
     if not (f.exists() and m.exists()):
         return {}, None
@@ -147,9 +148,16 @@ def funding_layer(years):
             proj = {y: int(g.projects.get(y, 0)) for y in years}
             usd = {y: int(g.amount.get(y, 0)) for y in years}
             early, recent = sum(proj.get(y, 0) for y in EARLY), sum(proj.get(y, 0) for y in RECENT)
+            usd_early = sum(usd.get(y, 0) for y in EARLY)
+            usd_recent = sum(usd.get(y, 0) for y in RECENT)
             ch, st = change(early, recent)
+            # The page's headline figure is dollars (Josh, 2026-12-01), so the change it shows is the
+            # change in obligations. Its strength still comes from the project-year base: a dollar
+            # change resting on three projects is as thin as a count change resting on three projects,
+            # and one large award would otherwise read as a trend.
+            amount_change = None if ch is None or not usd_early else round(usd_recent / usd_early - 1, 3)
             block |= {"projects": proj, "amount": usd, "early": early, "recent": recent,
-                      "change": ch, "strength": st,
+                      "change": ch, "strength": st, "amount_change": amount_change,
                       "amount_recent": int(row.amount_recent), "projects_recent": int(row.projects_recent),
                       "institutes": split_top(row.institutes), "organizations": split_top(row.organizations)}
         out[dt] = block

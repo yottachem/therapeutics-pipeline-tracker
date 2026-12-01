@@ -81,7 +81,7 @@ def type_context(t, p):
                                   desc=f"NIH obligations per fiscal year, {t['label']}") if fund["status"] == "shown" else None
     return {"phase_chart": phase_chart, "ap_chart": ap_chart, "stages": stages,
             "fund": fund, "fund_chart": fund_chart,
-            "fund_change": change_text(fund.get("change"), fund.get("strength")) if fund["status"] == "shown" else "–",
+            "fund_change": change_text(fund.get("amount_change"), fund.get("strength")) if fund["status"] == "shown" else "–",
             "change": change_text(tr["change"], tr["strength"]), "n_tests": len({x["test"] for x in t["tests"]}),
             "n_papers_shown": sum(1 for x in t["tests"] if x["papers"]),
             "share_recent": t["biomarkers"]["share"].get("2021-25"), "share_early": t["biomarkers"]["share"].get("2016-20")}

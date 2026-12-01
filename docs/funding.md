@@ -79,19 +79,33 @@ The phrases split cleanly into two kinds, and the bar separates them without any
   tracers, which are a diagnostic type with no page. It now counts only published types, and
   `tests/test_funding.py` holds that.
 
-## Calls for Josh
+## Calls, answered 2026-12-01
 
-| # | Call | Proposed | Alternative |
+| # | Call | Josh's answer | What was built |
 |---|---|---|---|
-| 1 | What the headline figure is | Project-years and award dollars per drug type, 2021-25, with the change against 2016-20 like every other layer | Dollars only, which reads cleaner but hides how many groups are working on a modality |
-| 2 | Institutes and organizations | Top 5 administering institutes and top 5 organizations per drug type, by project-years in 2021-25 | Leave them off: they are the part most likely to be read as a ranking of labs |
-| 3 | Intramural projects | Counted, and the page says they are included | Extramural only, which is the usual way funding is quoted but drops real NIH work |
-| 4 | Year range | Fiscal 2010-2026, matching the trial and approval charts | 2016 onward, which is all the change figure needs and a third less data |
+| 1 | What the headline figure is | **Dollars only** (the alternative) | The section header and both figures are obligations: "$1.4B obligated, 2021-25" and the change in obligations 2021-25 vs 2016-20. The project-year count is off the page. |
+| 2 | Institutes and organizations | **Leave as proposed** | Unchanged: top 5 administering institutes and top 5 organizations per drug type, ranked by project-years. |
+| 3 | Intramural projects | **Yes, as proposed** | Unchanged: counted, and the page says they are included. |
+| 4 | Year range | **Yes, as proposed** | Unchanged: fiscal 2010-2026. |
+
+Call 1 in detail, since it changed the page:
+
+- The **change figure is now the change in dollars**, not in project-years, but its strength still reads
+  on the project-year base (`MIN_BASE` 20, `MIN_BASE_LOW` 15). A dollar change resting on three projects
+  is as thin as a count change resting on three projects, and without the gate one large award would read
+  as a trend. Four shown types print no change for that reason: CAR, other cell types, PDCs, aptamers and
+  mRNA therapeutics.
+- The two figures move apart more than expected, which is the cost of the call: therapeutic antibodies are
+  +15% in project-years and +168% in dollars, protein vaccines +7% and +150%, plasma-derived products
+  -24% and +23%. Dollars per project-year rose over the period, so a dollars-only headline reads as more
+  growth than the number of funded projects shows.
+- **Project-years are still the unit underneath.** The dollars are each project-year's obligation summed,
+  the institute and organization table is still ranked by project-years, and Methods says all of this in
+  a "What each page shows" bullet.
 
 ## Next
 
-- The 4 calls above. Calls 1 and 2 decide what the page shows, so answering them may mean one rebuild;
-  3 and 4 are already what the build does.
+- Nothing open on this layer: all 4 calls are answered and built, 408 tests pass.
 - Optional, not done: tighten two term lists rather than withhold them. Dropping the hyphen tolerance for
   "botanical drug" and separating degrading from stabilizing molecular glues would likely bring both types
   over the bar, but it changes the paper layer too, since both layers share
