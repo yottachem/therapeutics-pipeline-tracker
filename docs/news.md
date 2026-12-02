@@ -71,8 +71,9 @@ FDA's drugs and biologics feeds parse but carry web-page updates, not news, so t
 
 ## Call 3 applied: the 20 untagged milestones, 2026-12-02
 
-13 are now in the queue, open for the same accept as any other headline. 7 name no single modality and
-stay untagged, which keeps them off the site without a reject.
+13 are now in the queue, and all 13 were accepted by Josh on 2026-12-02, each with the evidence below
+in its note. The news layer stands at 45 accepted headlines on 13 drug type pages, up from 32 on 10.
+7 name no single modality and stay untagged, which keeps them off the site without a reject.
 
 The `tag` command did not actually do this before today: a milestone with no automatic tag was never in
 the queue, so `tag` exited "not in the queue". It now adds one, with `suggested_type` left empty, which is
