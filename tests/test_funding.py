@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PANEL = ROOT / "site" / "data" / "panel.json"
 DIST = ROOT / "site" / "dist"
 STATUSES = ("shown", "low_precision", "not_scored", "no_terms")
-FIGURES = ("projects", "amount", "early", "recent", "change", "strength", "amount_change",
+FIGURES = ("projects", "amount", "early", "recent", "change", "strength",
            "amount_recent", "projects_recent", "institutes", "organizations")
 
 
@@ -107,29 +107,6 @@ def test_yearly_figures_add_up(p):
         assert f["early"] == sum(v for y, v in f["projects"].items() if 2016 <= int(y) <= 2020), k
         assert f["projects_recent"] == f["recent"], k
         assert f["amount_recent"] == sum(v for y, v in f["amount"].items() if 2021 <= int(y) <= 2025), k
-
-
-def test_the_headline_is_dollars_only(p, pages):
-    """Josh's call 1, 2026-12-01: dollars, and a change in dollars. No project-year count in the headline.
-
-    The change is still gated on the project-year base, so a type too thin for a trial-style change
-    figure carries no funding change either, however large its dollars.
-    """
-    for k, t in p["types"].items():
-        f = t["funding"]
-        if f["status"] != "shown":
-            continue
-        early = sum(v for y, v in f["amount"].items() if 2016 <= int(y) <= 2020)
-        if f["change"] is None or not early:
-            assert f["amount_change"] is None, k
-        else:
-            assert f["amount_change"] == round(f["amount_recent"] / early - 1, 3), k
-        if t["page"]:
-            b = block(pages[f"{k}.html"])
-            head = b[:b.index('class="cw"')]
-            assert head.count('class="fig"') == 2, k
-            assert "project-year" not in head.lower(), k
-            assert "Obligations 2021-25 vs 2016-20" in head, k
 
 
 def test_the_summary_counts_only_shown_types(p):

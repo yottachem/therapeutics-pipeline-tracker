@@ -52,17 +52,18 @@
 </details>
 
 <details class="layer" open id="funding">
-  <summary><h2>NIH funding</h2><span class="what">{% if fund.status == "shown" %}{{ fund.amount_recent | fmt("usd") }} obligated, 2021-25{% else %}Not shown for this drug type{% endif %}</span></summary>
+  <summary><h2>NIH funding</h2><span class="what">{% if fund.status == "shown" %}{{ fund.amount_recent | fmt("usd") }} over {{ fund.projects_recent | fmt }} project-years, 2021-25{% else %}Not shown for this drug type{% endif %}</span></summary>
   {% if fund.status == "shown" %}
-  <p class="sub">What NIH obligated in each fiscal year to projects whose title or abstract names this drug type. A multi-year grant counts in every year it was funded, and the figure is that year's obligation, not the value of the whole award or what was spent. All institutes, intramural projects included. Source: NIH RePORTER, snapshot {{ meta.snapshots.reporter }}. Terms: {{ fund.terms }}.</p>
+  <p class="sub">NIH project-years whose project title or abstract names this drug type, by fiscal year, and the dollars NIH obligated to them in that year. A multi-year grant counts once in each year it was funded, so these are project-years, not grants, and the dollars are that year's obligation, not the value of the whole award. All institutes, intramural projects included. Source: NIH RePORTER, snapshot {{ meta.snapshots.reporter }}. Terms: {{ fund.terms }}.</p>
   <div class="figs">
     <div class="fig"><b>{{ fund.amount_recent | fmt("usd") }}</b><span>2021-25 obligations</span></div>
-    <div class="fig"><b>{{ fund_change }}</b><span>Obligations 2021-25 vs 2016-20</span></div>
+    <div class="fig"><b>{{ fund.projects_recent | fmt }}</b><span>2021-25 project-years</span></div>
+    <div class="fig"><b>{{ fund_change }}</b><span>Project-years 2021-25 vs 2016-20</span></div>
   </div>
   <div class="cw">{{ fund_chart | safe }}</div>
   {% if fund.institutes %}
   <h3>Institutes and organizations, 2021-25</h3>
-  <p class="sub">Ranked by project-years, each one a fiscal year in which a project was funded, not by dollars, and not a ranking of programs: a large institute funds more of everything. Names are NIH's own, title-cased for reading.</p>
+  <p class="sub">Most project-years, not most dollars, and not a ranking of programs: a large institute funds more of everything. Names are NIH's own, title-cased for reading.</p>
   <div class="tw"><table><thead><tr><th>Institute</th><th class="n">Project-years</th><th>Organization</th><th class="n">Project-years</th></tr></thead><tbody>
   {% for i in range(fund.institutes | length) %}
   <tr><td>{{ fund.institutes[i].name }}</td><td class="n">{{ fund.institutes[i].projects }}</td>
