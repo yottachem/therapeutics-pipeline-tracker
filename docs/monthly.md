@@ -70,7 +70,7 @@ Two repo variables, both off until Josh turns them on:
 
 | Variable | Effect |
 |----------|--------|
-| `SCHEDULE_ON=true` | The monthly run happens at all |
+| `SCHEDULE_ON=true` | The workflow runs at all, on a schedule or a push. Until it is set, a push rebuilds nothing, because there is no snapshot release yet and a `--no-fetch` build would have no data. A manual dispatch always runs, and the full fetch it does is what creates the first snapshot |
 | `PAGES_LIVE=true` | The built site deploys to Pages. Stays false until the `--release` build drops the preview banner and the `noindex` |
 
 One secret, `OPENALEX_API_KEY`. Every other source is open. The first `save` creates the public

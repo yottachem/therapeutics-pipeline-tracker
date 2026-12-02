@@ -6,7 +6,9 @@ name: update
 # code change is checked against real data without spending an hour of API calls.
 #
 # Two switches, both off until Josh turns them on:
-#   SCHEDULE_ON=true   the monthly run happens at all (repo variable)
+#   SCHEDULE_ON=true   this workflow runs at all, on a schedule or a push (repo variable). Until it is
+#                      set, a push rebuilds nothing: there is no snapshot release yet, so a --no-fetch
+#                      build would have no data and fail.
 #   PAGES_LIVE=true    the built site deploys to Pages (repo variable). The site carries a preview
 #                      banner and noindex until the --release build, so this stays off until launch.
 # Secret: OPENALEX_API_KEY. Nothing else is needed; every other source is open.
@@ -33,7 +35,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.event_name != 'schedule' || vars.SCHEDULE_ON == 'true'
+    if: github.event_name == 'workflow_dispatch' || vars.SCHEDULE_ON == 'true'
     runs-on: ubuntu-24.04
     # The ClinicalTrials.gov download and the RePORTER ingest (one request a second over about
     # 3,400 term-years) are the long poles.
