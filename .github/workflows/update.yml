@@ -1,0 +1,82 @@
+name: update
+# Monthly: restore the snapshot -> fetch every source -> save the snapshot -> rebuild every layer ->
+# test -> build the site -> keep it as an artifact, and deploy only once the launch gate has cleared.
+#
+# A push to main skips the fetch and the save: it rebuilds from the stored snapshot, which is how a
+# code change is checked against real data without spending an hour of API calls.
+#
+# Two switches, both off until Josh turns them on:
+#   SCHEDULE_ON=true   the monthly run happens at all (repo variable)
+#   PAGES_LIVE=true    the built site deploys to Pages (repo variable). The site carries a preview
+#                      banner and noindex until the --release build, so this stays off until launch.
+# Secret: OPENALEX_API_KEY. Nothing else is needed; every other source is open.
+on:
+  schedule:
+    - cron: "0 13 4 * *"   # 4th of each month, 08:00 ET (EST), a day after the sibling tracker
+  workflow_dispatch:
+    inputs:
+      skip:
+        description: "Steps to skip, space-separated (funding is the hour-long one)"
+        default: ""
+  push:
+    branches: [main]
+
+permissions:
+  contents: write   # the snapshots release
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name != 'schedule' || vars.SCHEDULE_ON == 'true'
+    runs-on: ubuntu-24.04
+    # The ClinicalTrials.gov download and the RePORTER ingest (one request a second over about
+    # 3,400 term-years) are the long poles.
+    timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Restore the snapshot
+        run: uv run python -m ingest.archive restore
+      - name: Refresh and rebuild
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          SKIP: ${{ inputs.skip }}
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            uv run python refresh.py --no-fetch
+          else
+            uv run python refresh.py ${SKIP:+--skip $SKIP}
+          fi
+      - name: Save the snapshot
+        if: github.event_name != 'push'
+        run: uv run python -m ingest.archive save
+      - name: Test
+        run: uv run pytest -q
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+      - name: Report what moved
+        if: always() && github.event_name != 'push' && hashFiles('data/cache/refresh-report.md') != ''
+        run: gh issue create -R "$GITHUB_REPOSITORY" --title "Monthly refresh $(date -u +%F)" --body-file data/cache/refresh-report.md
+      - name: Open an issue if the run fails
+        if: failure() && github.event_name == 'schedule'
+        run: gh issue create -R "$GITHUB_REPOSITORY" --title "Refresh failed $(date -u +%F)" --body "See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+  deploy:
+    needs: build
+    if: vars.PAGES_LIVE == 'true'
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

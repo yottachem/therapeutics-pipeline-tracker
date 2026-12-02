@@ -11,7 +11,7 @@ date and publisher only, never article text.
 | Piece | File |
 |---|---|
 | Feeds | `reference/news_sources.yaml` (FDA press feed, 20 company newsroom or IR feeds) |
-| Ingest | `ingest/news.py` -> `data/raw/news/<date>.jsonl`, `data/cache/news_items.csv` |
+| Ingest | `ingest/news.py` -> `data/raw/news/<date>.jsonl`, `data/review/news_items.csv` |
 | Read onto drug types | `transform/news.py` -> `data/cache/news_tags.csv`, `news_queue.csv`, `news.csv` |
 | Review | `transform/news_review.py` (list, accept, reject, tag) |
 | Page | drug type page, **Milestone news**; the rule is on Methods under `#news` |

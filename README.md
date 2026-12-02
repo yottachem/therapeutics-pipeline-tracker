@@ -57,6 +57,19 @@ uv run pytest
 Review the news queue (`data/review/queue.csv`) with
 `uv run python -m transform.news_review list`; accepting an item is what publishes it.
 
+Every month, one command does all of the above in dependency order:
+
+```sh
+uv run python -m ingest.archive restore   # last run's snapshots, from the snapshots release
+uv run python refresh.py                  # fetch every source, rebuild every layer, write the report
+uv run python -m ingest.archive save      # carry them to the next run
+uv run python refresh.py --no-fetch       # or: rebuild from what is on disk, 3 minutes
+```
+
+A fetch that fails keeps its last snapshot and the run continues; a build that fails stops it before the
+site is built. The run writes `data/cache/refresh-report.md`: what moved, and what a person still has to
+do. `.github/workflows/update.yml` runs it on the 4th of each month. See [docs/monthly.md](docs/monthly.md).
+
 ## Layout
 
 | Path | Purpose |
@@ -68,7 +81,7 @@ Review the news queue (`data/review/queue.csv`) with
 | `precision/` | Labeled accuracy samples and the scoring for every layer |
 | `site/` | Jinja templates, server-rendered SVG charts, static build |
 | `docs/` | Build notes per layer: what counts, where it stands, and the open questions |
-| `tests/` | 407 tests, including the rules that keep an unverified figure off every page |
+| `tests/` | 417 tests, including the rules that keep an unverified figure off every page |
 
 ## License
 

@@ -41,6 +41,7 @@ Run: `uv run python -m transform.panel && uv run python site/build.py` (add `--r
 - Build order to launch (Josh, 2026-11-30): NIH funding layer, then the news job, then a remote monthly workflow and the joshuaritchey.com card. Where it stands, 2026-12-02:
   - Funding: built, ingested and scored (`docs/funding.md`), 29 of 47 drug types publish, 11 withheld with the reason on the page. All 4 calls answered.
   - News: built, wired and reviewed (`docs/news.md`), 32 headlines accepted on 10 drug type pages. All 5 calls answered.
-  - All six gate layers are built and scored, and the gate's reading is settled (call 6). Left before launch: the monthly refresh workflow, the joshuaritchey.com card, then the `--release` build that drops the preview banner and the `noindex`.
+  - Monthly workflow: built 2026-12-02 (`docs/monthly.md`): `refresh.py` runs every source and layer in dependency order, `ingest/archive.py` carries the snapshot in a rolling `snapshots` release, `.github/workflows/update.yml` runs it on the 4th of each month. 417 tests pass. Waiting on Josh: set `SCHEDULE_ON=true` and the `OPENALEX_API_KEY` secret, and the first `save`, which creates the public `snapshots` release.
+  - All six gate layers are built and scored, and the gate's reading is settled (call 6). Left before launch: the joshuaritchey.com card, then the `--release` build that drops the preview banner and the `noindex`.
 - Sponsor grouping to extend: EMD Serono (Merck KGaA) and Shire (Takeda) are not merged because neither company page could be read on 2026-11-30 (403 and a truncated page). Janssen groups as Janssen, not Johnson & Johnson, for the same reason.
 - Call 5 (search) now unblocked: companies can go in the search index if Josh wants them.

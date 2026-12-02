@@ -1,4 +1,4 @@
-"""Milestone news: FDA and sponsor feeds -> data/cache/news_items.csv, and new items into the review queue.
+"""Milestone news: FDA and sponsor feeds -> data/review/news_items.csv, and new items into the review queue.
 
 Scope is milestones only (reference/news_sources.yaml): approvals and regulatory actions, trial readouts,
 clinical holds, deals and acquisitions, and new testing-product launches. Quarterly results, investor
@@ -12,7 +12,7 @@ This step does not decide anything. Reading a headline onto a drug type is trans
 one is a hand review (transform.news_review), as the discovery notes require.
 
 Writes data/raw/news/<YYYY-MM-DD>.jsonl (every fetched item, milestone or not, so a dropped headline can
-be checked later) and data/cache/news_items.csv (one row per milestone, deduplicated by link and
+be checked later) and data/review/news_items.csv (one row per milestone, deduplicated by link and
 headline).
 
 Run: uv run python -m ingest.news [--sources fda_press,lilly] [--days 30], then transform.news
@@ -34,7 +34,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "reference" / "news_sources.yaml"
 RAW = ROOT / "data" / "raw" / "news"
-ITEMS = ROOT / "data" / "cache" / "news_items.csv"
+ITEMS = ROOT / "data" / "review" / "news_items.csv"
 COLUMNS = ["nid", "date", "source", "tier", "publisher", "title", "url", "events", "found"]
 UA = {"User-Agent": "Mozilla/5.0 (compatible; therapeutics-pipeline-tracker)"}
 ATOM = "{http://www.w3.org/2005/Atom}"
