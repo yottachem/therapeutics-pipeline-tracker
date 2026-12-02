@@ -119,3 +119,23 @@ def test_the_methods_page_states_the_news_rule(pages):
     m = pages["methods.html"]
     assert 'id="news">Milestone news' in m
     assert "Reviewed by hand" in m and "No article text" in m
+
+
+def test_a_hand_tagged_milestone_is_open_with_no_suggestion(queue):
+    """Josh's call 3: an untagged milestone reaches the queue only by hand, and still needs an accept.
+
+    A hand tag leaves suggested_type empty, which is what tells the two apart: every other row carries
+    the type the headline itself proposed. Neither kind publishes before someone accepts it.
+    """
+    items = {r["nid"]: r for r in read_csv(ITEMS, COLUMNS)}
+    tags = {r["nid"]: r for r in read_csv(TAGS, TAG_COLUMNS)}
+    by_hand = [q for q in queue if not q["suggested_type"]]
+    assert by_hand, "the 20 FDA and company milestones with no automatic tag were tagged by hand"
+    types = set(json.loads(PANEL.read_text())["types"]) if PANEL.exists() else None
+    for q in by_hand:
+        assert q["qid"] in items, q["qid"]
+        assert q["types"], q["qid"]
+        assert not tags.get(q["qid"], {}).get("drug_types"), (q["qid"], "has an automatic tag too")
+        if types is not None:
+            for dt in q["types"].split():
+                assert dt in types, (q["qid"], dt)

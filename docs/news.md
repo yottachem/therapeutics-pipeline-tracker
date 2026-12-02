@@ -59,15 +59,57 @@ the next pass does not retry them blindly. Roche, Novartis, BMS, J&J, Sanofi, Gi
 Astellas and Novo publish no feed an automated fetch can read; Merck KGaA and Bayer refuse the fetch.
 FDA's drugs and biologics feeds parse but carry web-page updates, not news, so they are not used.
 
-## Calls for Josh
+## Calls, answered 2026-12-02 (all as proposed)
 
-| # | Call | Proposed | Alternative |
-|---|---|---|---|
-| 1 | The deal-size cutoff, open since discovery | **Drop it.** 45 days of these feeds carried no deal headline at all and no dollar figure, so a cutoff has nothing to cut. Deals publish when the review accepts them | Add EDGAR 8-K item 1.01 ingest to get deal terms, which is a layer of its own and more work than the rest of this one |
-| 2 | Where the review happens | **Answered 2026-11-30: the private review page on Josh's own network**, the one the other two trackers use, with `transform.news_review` as the fallback and the command every decision runs. Wiring notes are in the EA project folder, not here | The repo CLI only |
-| 3 | The 20 milestones that name no drug type, 12 of them FDA press releases (an FDA headline names a disease, not a modality) | Let the review tag them by hand from the linked release: `news_review tag <id> --types "<type>"` already does it, and the accept is still the source check | Leave them out entirely, which loses most FDA approval news |
-| 4 | Big-pharma coverage | Accept the gap: the FDA press feed still carries their US approvals, and the sponsors with feeds are the ones with the most trials | Scrape their newsroom HTML pages, which breaks whenever a page changes and is the kind of fragile source this site has avoided |
-| 5 | How much news a page shows | 10 most recent per drug type, with everything accepted kept in the data | Show all of them behind a collapsed list, like the approvals table |
+| # | Call | Answer |
+|---|---|---|
+| 1 | The deal-size cutoff, open since discovery | **Dropped.** 45 days of these feeds carried no deal headline and no dollar figure, so a cutoff has nothing to cut. Deals publish when the review accepts them, like any other milestone. EDGAR 8-K ingest is not a layer this site will build |
+| 2 | Where the review happens | **Answered 2026-11-30: the private review page on Josh's own network**, the one the other two trackers use, with `transform.news_review` as the fallback and the command every decision runs. Wiring notes are in the EA project folder, not here |
+| 3 | The 20 milestones that name no drug type, 12 of them FDA press releases | **Tag them by hand from the linked release**, with `news_review tag <id> --types "<type>"`. The tag only puts an item in the queue; the accept is still the source check. An item whose release names no single modality stays untagged and so stays off the site, which is where the 7 non-modality items below ended up |
+| 4 | Big-pharma coverage | **Gap accepted.** The FDA press feed still carries their US approvals, and the sponsors with feeds are the ones with the most trials. No newsroom HTML scraping |
+| 5 | How much news a page shows | **10 most recent per drug type**, with everything accepted kept in the data |
+
+## Call 3 applied: the 20 untagged milestones, 2026-12-02
+
+13 are now in the queue, open for the same accept as any other headline. 7 name no single modality and
+stay untagged, which keeps them off the site without a reject.
+
+The `tag` command did not actually do this before today: a milestone with no automatic tag was never in
+the queue, so `tag` exited "not in the queue". It now adds one, with `suggested_type` left empty, which is
+what tells a hand tag from a headline's own. `list --untagged` leaves out anything already queued, and
+`tests/test_news.py` holds both.
+
+How each type was read. The three company IR sites refuse automated fetches (403), so the evidence there
+is this repo's own classification of the drug from its trials, which is also what makes the headline land
+on a page whose counts include that drug.
+
+| Milestone | Type | Evidence |
+|---|---|---|
+| Welgemda (ribitol), LGMD 2I/R9 | Small molecules | Repo's drug index. FDA names no modality, only "an oral solution" |
+| Wilserdly (giredestrant), early breast cancer | Small molecules | Repo's drug index. FDA: "a class of medicines called oral estrogen receptor antagonists" |
+| Infilbray (venglustat), Gaucher type 3 | Small molecules | Repo's drug index. FDA: "works as a glucosylceramide synthase inhibitor" |
+| Lembaz (adrabetadex), Niemann-Pick C | Small molecules | Repo's drug index. FDA names no modality |
+| Sunharbo (asundexian), stroke prevention | Small molecules | Repo's drug index. FDA: "the first factor XIa (FXIa) inhibitor" |
+| Rybrevant Faspro (amivantamab), HNSCC | Bispecific and multispecific antibodies | Repo's drug index. FDA names no modality |
+| Voceryq, recurrent respiratory papillomatosis | DNA vaccines | FDA: "a recombinant plasmid DNA-based immunotherapy that delivers two plasmids". Repo types Inovio's INO-3107 (NCT04398433) the same way |
+| Hibsago (bepirovirsen), chronic hepatitis B | Antisense oligonucleotides | FDA: "the first FDA-approved antisense oligonucleotide to treat chronic hepatitis B". Repo's drug index agrees |
+| Jemperli (dostarlimab), rectal cancer | Monoclonal antibodies | Repo's drug index. FDA calls it only "the immunotherapy" |
+| Nexiguran ziclumeran (nex-z), ATTRv-PN | Gene editing | The MAGNITUDE-2 registry record for this drug is titled "A Phase 3 Study of NTLA-2001 in ATTRv-PN" (NCT06672237) and indexed to NTLA-2001, which this repo types as gene editing from the trial's own description |
+| Sefaxersen, IgA nephropathy | Antisense oligonucleotides | Repo types "Sefaxersen (RO7434656)" (NCT05797610) as an antisense oligonucleotide |
+| Baloncibart, POTS phase 2 | Monoclonal antibodies | The headline's own words: "a First-in-Class NPR1 Blocking Antibody". The drug is in no classified trial in this snapshot |
+| Dazodalibep, Sjogren's phase 3 | Hormones, cytokines and other proteins | Repo types this drug's other names, VIB4920 and MEDI4920, that way across 11 trial entries. **Open question:** it is a CD40L-antagonist fusion protein, so "Fusion proteins" may be the better type; that is a taxonomy question, since it moves the drug's trial counts too, not only this headline |
+
+The 7 left untagged, with the reason:
+
+| Milestone | Why no type |
+|---|---|
+| FDA Launches the Global Reliance Disclosure Program | Agency policy, not a product milestone |
+| FDA Launches New Program to Advance Neuroscience Medical Product Development | Agency policy |
+| Lilly and Hims & Hers expand access to FDA-approved Lilly medicines | Distribution across several medicines, no one modality |
+| Incyte at ASH 2026 | Portfolio roundup across many drugs |
+| Biogen at CTAD 2026 | Portfolio roundup |
+| Amgen at ACR Convergence 2026 | Portfolio roundup |
+| FDA Approves Once-Weekly Generic Hormone Therapy Patch | A generic, and hormones are a catch-all type with no separating phrase |
 
 ## How the review runs (call 2, settled)
 

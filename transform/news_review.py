@@ -3,7 +3,8 @@
   uv run python -m transform.news_review list [--source ID] [--type DRUG_TYPE] [--limit N] [--untagged]
   uv run python -m transform.news_review accept QID [--types "car_t sirna"] [--note TEXT]
   uv run python -m transform.news_review reject QID --reason TEXT
-  uv run python -m transform.news_review tag QID --types "car_t"          (retag, stays open)
+  uv run python -m transform.news_review tag NID --types "car_t"          (retag, or queue an untagged
+                                                                          milestone; either stays open)
 
 The queue is data/review/queue.csv, the same path and column names the other trackers use, so a review page
 can list it and apply a decision by running these commands.
@@ -13,6 +14,11 @@ and confirms the headline is a milestone for the drug types shown. That hand rev
 accuracy check, in place of the sampled precision the counted layers carry, so an item is never accepted
 from the proposed tag alone. Types given with --types replace the proposed ones, which is how a wrong
 read of a headline is corrected; the drug type must exist in the taxonomy and have a page.
+
+A milestone whose headline names no drug type never reaches the queue, so `tag` also puts one there:
+the FDA press releases are the case this is for, since an FDA headline names a disease, not a modality
+(Josh's call 3, 2026-12-02). The hand tag lives in the queue row, where a rebuild keeps it, and the item
+is then open for the same accept as any other. `list --untagged` leaves out anything already queued.
 
 A decision rewrites data/review/queue.csv and republishes data/cache/news.csv (transform.news), then
 rebuilds the panel and the site on a machine that has the caches, so an accepted headline is on the page
@@ -55,6 +61,22 @@ def find(queue, qid):
         if q["qid"] == qid:
             return q
     sys.exit(f"{qid} is not in the queue")
+
+
+def enqueue(queue, items, nid, types):
+    """Put an untagged milestone in the queue, open, with the types the reviewer read off its release.
+
+    suggested_type stays empty because nothing proposed this one: the whole tag is the reviewer's, which
+    is also what tells the two apart later.
+    """
+    if nid not in items:
+        sys.exit(f"{nid} is not a milestone in {ITEMS.name}")
+    r = items[nid]
+    q = {"qid": nid, "status": "open", "date": r["date"], "source": r["source"],
+         "publisher": r["publisher"], "title": r["title"], "url": r["url"], "kind": r["events"],
+         "suggested_type": "", "types": types, "decided": "", "note": ""}
+    queue.append(q)
+    return q
 
 
 def check_types(value):
@@ -103,8 +125,10 @@ def main():
 
     if a.cmd == "list":
         if a.untagged:
+            # Still waiting for a reader: no automatic tag, and not already tagged by hand into the queue.
+            queued = {q["qid"] for q in queue}
             rows = [{"qid": k, "suggested_type": "", "types": ""} for k, r in items.items()
-                    if not tags.get(k, {}).get("drug_types")]
+                    if not tags.get(k, {}).get("drug_types") and k not in queued]
         else:
             rows = [q for q in queue if q["status"] == "open"]
         if a.source:
@@ -120,11 +144,16 @@ def main():
         return
 
     from datetime import date
-    q = find(queue, a.nid)
-    if a.cmd == "tag":
+    queued = {q["qid"] for q in queue}
+    if a.cmd == "tag" and a.nid not in queued:
+        q = enqueue(queue, items, a.nid, check_types(a.types))
+        print(f"{a.nid} tagged {q['types']} by hand, now open in the queue")
+    elif a.cmd == "tag":
+        q = find(queue, a.nid)
         q["types"] = check_types(a.types)
         print(f"{a.nid} retagged {q['types']}, still open")
     elif a.cmd == "accept":
+        q = find(queue, a.nid)
         if q["status"] != "open":
             sys.exit(f"{a.nid} is already {q['status']}")
         if a.types:
@@ -134,6 +163,7 @@ def main():
         q.update(status="accepted", decided=date.today().isoformat(), note=a.note)
         print(f"{a.nid} accepted for {q['types'] or q['suggested_type']}")
     else:
+        q = find(queue, a.nid)
         if q["status"] != "open":
             sys.exit(f"{a.nid} is already {q['status']}")
         q.update(status="rejected", decided=date.today().isoformat(), note=a.reason)

@@ -25,22 +25,22 @@ Run: `uv run python -m transform.panel && uv run python site/build.py` (add `--r
 
 "Vaccines, platform not identified" has no page and counts only in the vaccines total. Other cell and Other peptides carry the lower-accuracy note.
 
-## Calls for Josh
+## Calls, all answered as proposed (1, 3, 4, 5 on 2026-12-02; 2 and 6 on 2026-11-30)
 
-| # | Call | Applied | Alternative |
+| # | Call | Applied | Alternative considered |
 |---|---|---|---|
 | 1 | Home chart | Change in trial starts by family; counts beside each bar | Absolute counts (small molecules, about 9,200, dwarfs gene therapy, about 260) |
 | 2 | Sponsors | **Answered 2026-11-30: keep the registered names, add an alias list that captures the true sponsorship.** Rows are the sponsor behind the trials, ranked by group total; a row prints its registered names and their counts wherever the label is not just one of them with the legal-entity words trimmed. `reference/sponsor_groups.yaml` holds 19 groups over 73 registered names, each with its basis (own name, stated in the record, or an outside ownership fact with a source and quote). Grouping and bases explained on Methods, section Sponsor names | Company pages per sponsor, which stays a post-launch item |
 | 3 | Phase groups | Phase 1 includes early phase 1 and 1/2; phase 2 includes 2/3; phase 4 and none stated grouped | Count combined phases under the higher phase |
 | 4 | Trial year | Registered start date; anticipated starts after the snapshot left out; withdrawn trials kept (as in every other layer) | Drop withdrawn trials everywhere |
 | 5 | Search | Families, drug types, tests, biomarkers | Add companies once call 2 is settled |
-| 6 | Launch gate scope | **Answered 2026-11-30: the NIH funding layer and the news job both ship before launch.** Gate = 6 layers for all drug types | Launch with the four built layers; add NIH and news after |
+| 6 | Launch gate scope | **Answered 2026-11-30: the NIH funding layer and the news job both ship before launch.** Gate = 6 layers for all drug types, read as Josh confirmed on 2026-12-02: each layer built, scored, and every page honest about what it withholds. Not read as every drug type carrying a figure in all six layers, which is not reachable: funding withholds on precision by design (29 of 47 types publish) and news is hand-reviewed (10 of 47 types carry a headline). On the confirmed reading the gate is met | Launch with the four built layers; add NIH and news after |
 
 ## Next
 
-- Build order to launch (Josh, 2026-11-30): NIH funding layer (RePORTER, as in lifesci-tools-tracker), then the news job, then a remote monthly workflow and the joshuaritchey.com card.
-  - Funding: built and wired (`docs/funding.md`), waiting on the RePORTER ingest, then the precision sample. Every drug type page carries the section and says "Not shown yet" until its sample is scored.
-  - News: built and wired (`docs/news.md`), 32 headlines open for review and nothing published. 5 calls for Josh, the deal-size cutoff among them.
-  - Remaining before the launch gate: those calls, the funding sample, and the review pass; then the monthly workflow and the site card.
+- Build order to launch (Josh, 2026-11-30): NIH funding layer, then the news job, then a remote monthly workflow and the joshuaritchey.com card. Where it stands, 2026-12-02:
+  - Funding: built, ingested and scored (`docs/funding.md`), 29 of 47 drug types publish, 11 withheld with the reason on the page. All 4 calls answered.
+  - News: built, wired and reviewed (`docs/news.md`), 32 headlines accepted on 10 drug type pages. All 5 calls answered.
+  - All six gate layers are built and scored, and the gate's reading is settled (call 6). Left before launch: the monthly refresh workflow, the joshuaritchey.com card, then the `--release` build that drops the preview banner and the `noindex`.
 - Sponsor grouping to extend: EMD Serono (Merck KGaA) and Shire (Takeda) are not merged because neither company page could be read on 2026-11-30 (403 and a truncated page). Janssen groups as Janssen, not Johnson & Johnson, for the same reason.
 - Call 5 (search) now unblocked: companies can go in the search index if Josh wants them.
