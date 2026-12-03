@@ -114,3 +114,29 @@ def test_every_cache_a_fetch_writes_is_carried_or_rebuilt():
         named |= set(re.findall(r'"data"\s*/\s*"cache"\s*/\s*"([\w.\-]+)"', txt))
         for n in sorted(named):
             assert n in carried or n in REBUILT_BY_A_BUILD_STEP, (f"ingest.{stem}", n)
+
+
+WORKFLOW = ROOT / ".github" / "workflows" / "update.yml"
+# On the runner without being installed: gh is preinstalled, and security is macOS-only and its caller
+# catches FileNotFoundError and falls through to the environment variable.
+PROVIDED = {"gh", "security"}
+
+
+def test_every_binary_the_code_shells_out_to_is_installed_by_the_workflow():
+    """A system dependency is invisible until CI does not have it.
+
+    The second deploy attempt built every layer and then lost 80 quote tests to a missing pdftotext,
+    because nothing in the repo said the runner needs poppler. Any binary the code calls has to be
+    installed by the workflow or listed above as already there.
+    """
+    wf = WORKFLOW.read_text()
+    called = set()
+    for folder in ("ingest", "transform", "tests", "precision"):
+        d = ROOT / folder
+        if not d.exists():
+            continue
+        for f in d.glob("*.py"):
+            called |= set(re.findall(r'subprocess\.\w+\(\s*\[\s*"([a-z0-9_-]+)"', f.read_text()))
+    assert "pdftotext" in called, "the quote tests and ingest.cdx read PDFs"
+    for b in sorted(called - PROVIDED):
+        assert b in wf, f"{b} is called but the workflow never installs it"

@@ -67,6 +67,11 @@ beside the queue that points at them, so a fresh clone with no release can still
 
 ## The workflow
 
+The runner needs poppler (`pdftotext`): `ingest.cdx` reads the FDA application PDFs with it and the
+quote tests re-extract the page each cited test points at. Nothing in the repo said so until 80 quote
+tests failed on the second deploy attempt, so a test now holds that every binary the code shells out to
+is installed by the workflow.
+
 `.github/workflows/update.yml`, cron `0 13 4 * *` (4th of the month, 08:00 ET, a day after the sibling
 tracker): restore the snapshot, refresh, save the snapshot, run the tests, upload the built site as a
 Pages artifact, then open an issue holding the report. A push to main runs `--no-fetch` instead, which is

@@ -46,6 +46,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
+      # The quote tests re-extract the page a test is cited to, so poppler has to be here or 80 of them
+      # fail on a missing pdftotext, which is what the second deploy attempt did.
+      - name: Install poppler for the quote tests
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
       - name: Restore the snapshot
         run: uv run python -m ingest.archive restore
       - name: Refresh and rebuild
