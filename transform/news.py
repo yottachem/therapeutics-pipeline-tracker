@@ -32,6 +32,7 @@ import collections
 import csv
 import json
 import re
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -56,9 +57,17 @@ EXCLUDED = ("excluded",)
 
 
 def words():
-    """Common English words, used to throw out registry names that are really phrases."""
+    """Common English words, used to throw out registry names that are really phrases.
+
+    A missing list used to return an empty set, which switched the filter off without saying so: the
+    index then admitted "factor x" and "in vivo car-t therapy" as drug names, which is what the first CI
+    build did on a runner that has no /usr/share/dict/words. An index built without this list is a
+    different index, so a missing list stops the build instead.
+    """
     if not WORDS.exists():
-        return set()
+        sys.exit(f"{WORDS} is missing: install a word list (wamerican on Debian) and run again. "
+                 "The drug-name index is built against it, so building without it would publish "
+                 "a different index.")
     return {w.strip().lower() for w in WORDS.read_text(errors="ignore").splitlines() if len(w.strip()) > 2}
 
 

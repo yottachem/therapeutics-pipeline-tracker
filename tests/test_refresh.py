@@ -120,6 +120,10 @@ WORKFLOW = ROOT / ".github" / "workflows" / "update.yml"
 # On the runner without being installed: gh is preinstalled, and security is macOS-only and its caller
 # catches FileNotFoundError and falls through to the environment variable.
 PROVIDED = {"gh", "security"}
+# A binary's name is not its package, so the workflow is checked for the package that supplies it.
+PACKAGE = {"pdftotext": "poppler-utils"}
+# Same for a path outside the repo: the package that puts it there.
+HOST_FILE_PACKAGE = {"/usr/share/dict/words": "wamerican"}
 
 
 def test_every_binary_the_code_shells_out_to_is_installed_by_the_workflow():
@@ -139,4 +143,26 @@ def test_every_binary_the_code_shells_out_to_is_installed_by_the_workflow():
             called |= set(re.findall(r'subprocess\.\w+\(\s*\[\s*"([a-z0-9_-]+)"', f.read_text()))
     assert "pdftotext" in called, "the quote tests and ingest.cdx read PDFs"
     for b in sorted(called - PROVIDED):
-        assert b in wf, f"{b} is called but the workflow never installs it"
+        pkg = PACKAGE.get(b, b)
+        assert pkg in wf, f"{b} is called but the workflow never installs {pkg}"
+
+
+def test_every_host_file_the_build_reads_is_installed_by_the_workflow():
+    """A path outside the repo is the same invisible dependency as a binary.
+
+    transform.news filters the drug-name index against /usr/share/dict/words. A bare Ubuntu runner has no
+    such file, and the loader used to return an empty set, so the first CI build published an index that
+    admitted "factor x" and "in vivo car-t therapy" as drug names. The loader now stops instead, and the
+    workflow installs the list.
+    """
+    wf = WORKFLOW.read_text()
+    paths = set()
+    for folder in ("ingest", "transform", "precision"):
+        d = ROOT / folder
+        for f in d.glob("*.py") if d.exists() else []:
+            paths |= set(re.findall(r'Path\(\s*"(/(?:usr|etc|opt|var)/[\w./-]+)"', f.read_text()))
+    assert "/usr/share/dict/words" in paths, "transform.news filters the drug-name index against it"
+    assert "wamerican" in wf, "the runner has no word list unless the workflow installs one"
+    for s in sorted(paths):
+        assert s in HOST_FILE_PACKAGE, f"{s} is read and no package is named for it"
+        assert HOST_FILE_PACKAGE[s] in wf, f"{s} needs {HOST_FILE_PACKAGE[s]} in the workflow"

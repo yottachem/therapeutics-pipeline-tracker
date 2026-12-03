@@ -112,6 +112,21 @@ The 7 left untagged, with the reason:
 | Amgen at ACR Convergence 2026 | Portfolio roundup |
 | FDA Approves Once-Weekly Generic Hormone Therapy Patch | A generic, and hormones are a catch-all type with no separating phrase |
 
+## The drug-name index depends on the host's word list (2026-12-02)
+
+The index drops any registry name containing a dictionary word, so "factor x" and "treatment for" never
+become drug names. The list is the host's `/usr/share/dict/words`, and the loader used to return an empty
+set when there was none, which switched the filter off without saying so. The first CI build did exactly
+that on a bare Ubuntu runner and admitted "factor x" and "in vivo car-t therapy" as drug names, which two
+tests caught.
+
+A missing list now stops the build, and the workflow installs `wamerican`. What that does not fix: macOS
+ships 235,976 entries and `wamerican` about a third of that, so the index built on this Mac and the one
+built in CI are not the same index. The published news layer is unaffected, because what reaches a page
+is the accepted rows of the tracked `data/review/queue.csv`, not the index; the index only decides what
+gets suggested next. **Open question for Josh:** pinning a word list in the repo would make the
+suggestions reproducible on any host, and it means vendoring a licensed list into a public repo.
+
 ## How the review runs (call 2, settled)
 
 - Every decision is a `transform.news_review` command: nothing else writes `data/review/queue.csv`.
