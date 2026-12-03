@@ -101,10 +101,23 @@ def test_internal_links_and_anchors_resolve(pages):
     assert not bad, bad[:10]
 
 
-def test_no_em_dashes_and_preview_marked(pages):
+def test_no_em_dashes_and_the_whole_build_agrees_on_preview_or_release(pages):
+    """A page is a preview, banner and noindex together, or it is released without either.
+
+    Until the launch gate cleared this asserted noindex on every page, which is the same check while
+    nothing is published. What matters now that the site can be released is that no build is half of
+    each: a page carrying the banner but indexable, or indexed while still saying it is not published,
+    is the failure that would put a preview into search results. The two switches are one flag
+    (`site/build.py --release`, carried by `refresh.py --release`), so this holds that they stay one.
+    """
+    state = {}
     for name, html in pages.items():
         assert "—" not in html, name
-        assert 'name="robots" content="noindex"' in html, name  # nothing public before the launch gate
+        noindex = 'name="robots" content="noindex"' in html
+        banner = '<div class="preview">' in html
+        assert noindex == banner, (name, "noindex and the preview banner disagree")
+        state[name] = noindex
+    assert len(set(state.values())) == 1, {k: v for k, v in state.items() if v != state["index.html"]}
 
 
 def test_chart_labels_fit_inside_the_chart(pages):

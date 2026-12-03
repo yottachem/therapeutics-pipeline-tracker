@@ -4,6 +4,7 @@ Run: uv run python refresh.py                 fetch everything, rebuild, report
      uv run python refresh.py --no-fetch      rebuild from the snapshots already on disk
      uv run python refresh.py --only ctgov classify
      uv run python refresh.py --skip funding  (the RePORTER fetch takes about an hour)
+     uv run python refresh.py --release       build the live site, not the preview
 
 Two kinds of step, because they fail differently.
 
@@ -131,9 +132,13 @@ def report(prev):
     return "\n".join(lines)
 
 
-def main(only, skip, fetch):
+def main(only, skip, fetch, release=False):
     steps = [s for s in STEPS if (not only or s[0] in only) and s[0] not in skip
              and (fetch or s[1] != FETCH)]
+    # Every page is a preview, banner and noindex, until the site is built for release. The flag rides on
+    # the same switch that deploys it, so a run that publishes and a run that does not cannot disagree.
+    if release:
+        steps = [(n, k, argv + ["--release"] if n == "site" else argv) for n, k, argv in steps]
     if not steps:
         sys.exit("nothing to run")
     prev = json.loads(PANEL.read_text()) if PANEL.exists() else None
@@ -164,5 +169,6 @@ if __name__ == "__main__":
     ap.add_argument("--only", nargs="*", default=[], choices=NAMES, metavar="STEP")
     ap.add_argument("--skip", nargs="*", default=[], choices=NAMES, metavar="STEP")
     ap.add_argument("--no-fetch", action="store_true", help="rebuild from the snapshots on disk")
+    ap.add_argument("--release", action="store_true", help="build the live site, not the preview")
     a = ap.parse_args()
-    main(set(a.only), set(a.skip), not a.no_fetch)
+    main(set(a.only), set(a.skip), not a.no_fetch, a.release)

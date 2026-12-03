@@ -9,8 +9,9 @@ name: update
 #   SCHEDULE_ON=true   this workflow runs at all, on a schedule or a push (repo variable). Until it is
 #                      set, a push rebuilds nothing: there is no snapshot release yet, so a --no-fetch
 #                      build would have no data and fail.
-#   PAGES_LIVE=true    the built site deploys to Pages (repo variable). The site carries a preview
-#                      banner and noindex until the --release build, so this stays off until launch.
+#   PAGES_LIVE=true    the built site is built for release (no preview banner, no noindex) and deploys
+#                      to Pages (repo variable). One switch for both, so a run that publishes and a run
+#                      that does not can never disagree about which pages they built.
 # Secret: OPENALEX_API_KEY. Nothing else is needed; every other source is open.
 on:
   schedule:
@@ -51,11 +52,12 @@ jobs:
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           SKIP: ${{ inputs.skip }}
+          RELEASE: ${{ vars.PAGES_LIVE == 'true' && '--release' || '' }}
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
-            uv run python refresh.py --no-fetch
+            uv run python refresh.py --no-fetch $RELEASE
           else
-            uv run python refresh.py ${SKIP:+--skip $SKIP}
+            uv run python refresh.py ${SKIP:+--skip $SKIP} $RELEASE
           fi
       - name: Save the snapshot
         if: github.event_name != 'push'
