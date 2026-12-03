@@ -16,8 +16,14 @@ tests read their text and refetching them would move a quote under a test that c
 
 **State** is what no fetch rebuilds: `chembl_codes.json`, resolved code by code over months with a
 90-day retry on misses; `mesh_index.json`, built from the yearly NLM release that is downloaded by
-hand; `reporter_progress.json`, which makes a part-finished RePORTER ingest resumable;
+hand; `reporter_progress.json` and `openalex_counts.json`, which make a part-finished ingest resumable;
 and the last run's `panel.json`, which `refresh.py` reads to say what changed this month.
+
+Some fetches write their parsed output into `data/cache` rather than `data/raw`, and a layer reads it
+there: the CDx listings and application records, and the eligibility text the biomarker layer scans.
+Those are a fetch's only copy, so a `--no-fetch` rebuild without them fails outright, which is what the
+first CI deploy did. `tests/test_refresh.py` now holds that every cache a fetch writes is either carried
+here or rebuilt by a build step that runs before anything reads it.
 
 Public-source data only: no keys, no contact address, nothing from the review queue's notes.
 
@@ -47,7 +53,11 @@ DATED_DIRS = {"ctgov", "fda", "news", "openalex", "reporter"}
 # The stored headlines are not here: they moved to data/review/news_items.csv, tracked in git beside
 # the queue that points at them, so any clone can rebuild the news layer from the repo alone.
 STATE = ["data/cache/chembl_codes.json", "data/cache/mesh_index.json",
-         "data/cache/reporter_progress.json", "site/data/panel.json"]
+         "data/cache/reporter_progress.json", "data/cache/openalex_counts.json",
+         # A fetch's only copy: ingest.cdx and ingest.ctgov_biomarkers parse into data/cache, and
+         # transform.cdx and transform.biomarker_trials read it from there.
+         "data/cache/cdx.parquet", "data/cache/cdx_apps.parquet", "data/cache/eligibility_text.json",
+         "site/data/panel.json"]
 DATE_RE = re.compile(r"\d{4}-\d{2}(-\d{2})?")
 MONTH_ASSET = re.compile(r"^raw-(\d{4}-\d{2})\.tar\.gz$")
 KEEP_MONTHS = 3

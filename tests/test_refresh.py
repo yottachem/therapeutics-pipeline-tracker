@@ -87,3 +87,30 @@ def test_the_stored_headlines_are_tracked_in_git_not_carried():
     assert ITEMS == ROOT / "data" / "review" / "news_items.csv", ITEMS
     assert ITEMS.exists()
     assert not any(s.endswith("news_items.csv") for s in archive.STATE)
+
+
+# Written into data/cache by a fetch, but rebuilt by transform.classify, which runs before anything
+# reads them: carrying them would only ship a stale copy.
+REBUILT_BY_A_BUILD_STEP = {"interventions.parquet": "transform.classify",
+                           "trials.parquet": "transform.classify"}
+
+
+def test_every_cache_a_fetch_writes_is_carried_or_rebuilt():
+    """A --no-fetch rebuild has only what the bundle gave it, so a fetch's only copy has to be in it.
+
+    Some fetches parse into data/cache instead of data/raw and a layer reads it there: ingest.cdx writes
+    cdx.parquet and cdx_apps.parquet for transform.cdx, ingest.ctgov_biomarkers writes
+    eligibility_text.json for transform.biomarker_trials. None of those were in STATE, so the first CI
+    deploy restored the snapshot, skipped the fetches and died on a missing cdx.parquet. Anything else in
+    that position has to be either carried or rebuilt by a build step that runs before its reader.
+    """
+    carried = {s.rsplit("/", 1)[-1] for s in archive.STATE}
+    mods = {argv[1].split(".", 1)[1] for _, kind, argv in refresh.STEPS
+            if kind == refresh.FETCH and argv[0] == "-m" and argv[1].startswith("ingest.")}
+    assert mods, "the pipeline has fetch steps"
+    for stem in sorted(mods):
+        txt = (ROOT / "ingest" / f"{stem}.py").read_text()
+        named = {n.rstrip(".") for n in re.findall(r"data/cache/([\w.\-]+)", txt)}
+        named |= set(re.findall(r'"data"\s*/\s*"cache"\s*/\s*"([\w.\-]+)"', txt))
+        for n in sorted(named):
+            assert n in carried or n in REBUILT_BY_A_BUILD_STEP, (f"ingest.{stem}", n)

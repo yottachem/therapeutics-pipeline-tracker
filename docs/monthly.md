@@ -48,12 +48,19 @@ uv run python -m ingest.archive list      # what the bundle holds
 ```
 
 `raw-latest.tar.gz` is replaced every run and `raw-YYYY-MM.tar.gz` keeps that month, the newest three.
-About 450 MB of files, 166 MB compressed, most of it the ClinicalTrials.gov studies. It carries the newest
-file per source, the tests-layer source documents, and the four state files no fetch rebuilds:
+About 550 MB of files, most of it the ClinicalTrials.gov studies and the eligibility text. It carries the
+newest file per source, the tests-layer source documents, and the state no fetch rebuilds:
 `chembl_codes.json` (resolved code by code over months), `mesh_index.json` (from the hand-fetched NLM
-release), `reporter_progress.json` (makes a part-finished RePORTER ingest resumable), and last run's
-`panel.json`, which the report compares against. Public-source data only: no keys, no contact address,
-nothing from the review queue's notes.
+release), `reporter_progress.json` and `openalex_counts.json` (which make a part-finished ingest
+resumable), and last run's `panel.json`, which the report compares against. Public-source data only: no
+keys, no contact address, nothing from the review queue's notes.
+
+It also carries three caches that are a fetch's only copy, because the fetch parses into `data/cache`
+rather than `data/raw` and a layer reads it there: `cdx.parquet` and `cdx_apps.parquet` for
+`transform.cdx`, and `eligibility_text.json` for `transform.biomarker_trials`. Leaving them out is what
+broke the first CI deploy, which restored the snapshot, skipped the fetches, and died on a missing
+`cdx.parquet`. A test now holds that every cache a fetch writes is either carried or rebuilt by a build
+step that runs before its reader.
 
 The accepted headlines are not in the bundle. They live in `data/review/news_items.csv`, tracked in git
 beside the queue that points at them, so a fresh clone with no release can still rebuild the news layer.
