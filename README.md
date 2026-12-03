@@ -81,7 +81,7 @@ do. `.github/workflows/update.yml` runs it on the 4th of each month. See [docs/m
 | `precision/` | Labeled accuracy samples and the scoring for every layer |
 | `site/` | Jinja templates, server-rendered SVG charts, static build |
 | `docs/` | Build notes per layer: what counts, where it stands, and the open questions |
-| `tests/` | 417 tests, including the rules that keep an unverified figure off every page |
+| `tests/` | 421 tests, including the rules that keep an unverified figure off every page |
 
 ## License
 

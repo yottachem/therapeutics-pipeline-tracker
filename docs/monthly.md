@@ -75,10 +75,13 @@ is installed by the workflow.
 `.github/workflows/update.yml`, cron `0 13 4 * *` (4th of the month, 08:00 ET, a day after the sibling
 tracker): restore the snapshot, refresh, save the snapshot, run the tests, upload the built site as a
 Pages artifact, then open an issue holding the report. A push to main runs `--no-fetch` instead, which is
-how a code change is checked against real data without an hour of API calls. A scheduled run that fails
-opens its own issue.
+how a code change is checked against real data without an hour of API calls. A push that touches only
+markdown skips the run: `paths-ignore` covers `**.md` and `LICENSE`, because no step reads them, and a
+rebuild and deploy cost about four minutes. `tests/test_refresh.py` holds that premise, so a document the
+build started reading could not quietly stop triggering a build. A scheduled run that fails opens its own
+issue.
 
-Two repo variables, both off until Josh turns them on:
+Two repo variables, both set true at the launch on 2026-12-02:
 
 | Variable | Effect |
 |----------|--------|

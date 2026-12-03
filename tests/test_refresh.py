@@ -7,6 +7,8 @@ excluded on purpose with the reason written down, and that CI can rebuild from w
 import re
 from pathlib import Path
 
+import yaml
+
 import refresh
 from ingest import archive
 
@@ -166,3 +168,44 @@ def test_every_host_file_the_build_reads_is_installed_by_the_workflow():
     for s in sorted(paths):
         assert s in HOST_FILE_PACKAGE, f"{s} is read and no package is named for it"
         assert HOST_FILE_PACKAGE[s] in wf, f"{s} needs {HOST_FILE_PACKAGE[s]} in the workflow"
+
+
+# Walked over when the repo is scanned below: not the build's own files.
+NOT_SOURCE = {".git", "data", "__pycache__", ".venv", ".pytest_cache", "dist", "node_modules"}
+
+
+def ignored_on_push():
+    """The path patterns a push to main skips. PyYAML reads the workflow's `on:` key as True."""
+    wf = yaml.safe_load(WORKFLOW.read_text())
+    return (wf.get("on") or wf[True])["push"].get("paths-ignore", [])
+
+
+def as_regex(pattern):
+    """A GitHub path filter as a regex: ** crosses directories, * stops at one."""
+    return re.compile(re.escape(pattern).replace(r"\*\*", ".*").replace(r"\*", "[^/]*") + "$")
+
+
+def test_nothing_the_build_reads_is_a_path_the_push_trigger_ignores():
+    """A push that only touches documentation skips the rebuild, so the build must read none of it.
+
+    Markdown is the one thing in the repo no step reads: the pages come from the panel and the templates,
+    and the quote tests read the fetched source text, not the documents that describe it. That is what
+    makes a docs push free. A document the build did read would be a change that never rebuilt the site,
+    which is the failure this holds shut: anything the trigger ignores is named as a path in no module.
+    """
+    patterns = [as_regex(p) for p in ignored_on_push()]
+    assert patterns, "the push trigger ignores documentation"
+    ignored, sources = set(), []
+    for f in ROOT.rglob("*"):
+        rel = f.relative_to(ROOT)
+        if not f.is_file() or set(rel.parts) & NOT_SOURCE:
+            continue
+        if f.suffix == ".py":
+            sources.append(f.read_text(errors="ignore"))
+        if any(p.match(str(rel)) for p in patterns):
+            ignored.add(str(rel))
+    assert ignored, "the patterns match files that are in the repo"
+    assert sources, "the repo has modules to check"
+    for rel in sorted(ignored):
+        for quoted in (f'"{rel}"', f"'{rel}'", f'"{Path(rel).name}"', f"'{Path(rel).name}'"):
+            assert not any(quoted in s for s in sources), f"{rel} is read by a module and skipped on push"

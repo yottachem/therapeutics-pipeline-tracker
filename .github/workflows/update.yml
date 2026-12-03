@@ -3,7 +3,8 @@ name: update
 # test -> build the site -> keep it as an artifact, and deploy only once the launch gate has cleared.
 #
 # A push to main skips the fetch and the save: it rebuilds from the stored snapshot, which is how a
-# code change is checked against real data without spending an hour of API calls.
+# code change is checked against real data without spending an hour of API calls. A push that touches
+# only markdown skips the run altogether; see paths-ignore below.
 #
 # Two switches, both off until Josh turns them on:
 #   SCHEDULE_ON=true   this workflow runs at all, on a schedule or a push (repo variable). Until it is
@@ -23,6 +24,13 @@ on:
         default: ""
   push:
     branches: [main]
+    # A rebuild and a deploy cost about four minutes, and markdown is the one thing in the repo no step
+    # reads: the pages are built from the panel and the templates, and the quote tests read the fetched
+    # source text, not the documents that describe it. So a documentation push costs nothing.
+    # tests/test_refresh.py holds that premise, since a document the build did read would be skipped here.
+    paths-ignore:
+      - "**.md"
+      - LICENSE
 
 permissions:
   contents: write   # the snapshots release
