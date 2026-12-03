@@ -124,8 +124,9 @@ WORKFLOW = ROOT / ".github" / "workflows" / "update.yml"
 PROVIDED = {"gh", "security"}
 # A binary's name is not its package, so the workflow is checked for the package that supplies it.
 PACKAGE = {"pdftotext": "poppler-utils"}
-# Same for a path outside the repo: the package that puts it there.
-HOST_FILE_PACKAGE = {"/usr/share/dict/words": "wamerican"}
+# A path outside the repo that a build step reads, and the package that puts it there. Empty on purpose:
+# the word list that was the only entry is pinned in reference/wordlist/ instead.
+HOST_FILE_PACKAGE = {}
 
 
 def test_every_binary_the_code_shells_out_to_is_installed_by_the_workflow():
@@ -149,13 +150,18 @@ def test_every_binary_the_code_shells_out_to_is_installed_by_the_workflow():
         assert pkg in wf, f"{b} is called but the workflow never installs {pkg}"
 
 
-def test_every_host_file_the_build_reads_is_installed_by_the_workflow():
-    """A path outside the repo is the same invisible dependency as a binary.
+def test_the_build_reads_no_word_list_or_other_file_from_the_host():
+    """A path outside the repo is worse than an invisible dependency: it is a different build per host.
 
-    transform.news filters the drug-name index against /usr/share/dict/words. A bare Ubuntu runner has no
-    such file, and the loader used to return an empty set, so the first CI build published an index that
-    admitted "factor x" and "in vivo car-t therapy" as drug names. The loader now stops instead, and the
-    workflow installs the list.
+    transform.news filters the drug-name index against a common-English word list. Read from the host at
+    /usr/share/dict/words that was Webster's 1934 on the Mac and absent on a bare Ubuntu runner, where the
+    loader returned an empty set and the first CI build admitted "factor x" and "in vivo car-t therapy" as
+    drug names. Installing a package ended the silence but not the divergence: the two lists build indexes
+    that differ by about 11%. The list is pinned in reference/wordlist/ now, with its license beside it.
+
+    So the rule is no longer that a host file must be installed by the workflow, it is that there is no
+    host file: anything a build step reads has to be in the repo, or named here with the package that
+    provides it.
     """
     wf = WORKFLOW.read_text()
     paths = set()
@@ -163,11 +169,14 @@ def test_every_host_file_the_build_reads_is_installed_by_the_workflow():
         d = ROOT / folder
         for f in d.glob("*.py") if d.exists() else []:
             paths |= set(re.findall(r'Path\(\s*"(/(?:usr|etc|opt|var)/[\w./-]+)"', f.read_text()))
-    assert "/usr/share/dict/words" in paths, "transform.news filters the drug-name index against it"
-    assert "wamerican" in wf, "the runner has no word list unless the workflow installs one"
     for s in sorted(paths):
-        assert s in HOST_FILE_PACKAGE, f"{s} is read and no package is named for it"
+        assert s in HOST_FILE_PACKAGE, f"{s} is read from the host: pin it in the repo instead"
         assert HOST_FILE_PACKAGE[s] in wf, f"{s} needs {HOST_FILE_PACKAGE[s]} in the workflow"
+    from transform import news
+    assert news.WORDS == ROOT / "reference" / "wordlist" / "american-english", news.WORDS
+    assert news.WORDS.exists(), "the pinned word list is part of the repo"
+    assert (ROOT / "reference" / "wordlist" / "COPYRIGHT").exists(), "its license travels with it"
+    assert "wamerican" not in wf, "the workflow no longer installs a word list"
 
 
 # Walked over when the repo is scanned below: not the build's own files.

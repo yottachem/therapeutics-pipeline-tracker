@@ -46,7 +46,7 @@ TAGS = CACHE / "news_tags.csv"
 QUEUE = ROOT / "data" / "review" / "queue.csv"
 OUT = CACHE / "news.csv"
 NAMES = CACHE / "news_names.json"
-WORDS = Path("/usr/share/dict/words")
+WORDS = ROOT / "reference" / "wordlist" / "american-english"
 TAG_COLUMNS = ["nid", "drug_types", "basis", "matched"]
 QUEUE_COLUMNS = ["qid", "status", "date", "source", "publisher", "title", "url", "kind",
                  "suggested_type", "types", "decided", "note"]
@@ -59,13 +59,18 @@ EXCLUDED = ("excluded",)
 def words():
     """Common English words, used to throw out registry names that are really phrases.
 
-    A missing list used to return an empty set, which switched the filter off without saying so: the
-    index then admitted "factor x" and "in vivo car-t therapy" as drug names, which is what the first CI
-    build did on a runner that has no /usr/share/dict/words. An index built without this list is a
-    different index, so a missing list stops the build instead.
+    The list is pinned in the repo (reference/wordlist/, with its license and provenance) because this
+    was read from the host and the hosts disagree. Read from `/usr/share/dict/words` it was Webster's
+    1934 on the Mac and nothing at all on a bare Ubuntu runner, where the loader returned an empty set
+    and switched the filter off without saying so: the first CI build admitted "factor x" and "in vivo
+    car-t therapy" as drug names. Installing a package fixed the silence but not the disagreement, since
+    the two lists build indexes that differ by about 11% (measured 2026-12-03, see the folder's README).
+
+    An index built from a different list is a different index, so a missing list still stops the build,
+    and the build now reads no word list outside the repo at all.
     """
     if not WORDS.exists():
-        sys.exit(f"{WORDS} is missing: install a word list (wamerican on Debian) and run again. "
+        sys.exit(f"{WORDS} is missing from the repo: restore it (see reference/wordlist/README.md). "
                  "The drug-name index is built against it, so building without it would publish "
                  "a different index.")
     return {w.strip().lower() for w in WORDS.read_text(errors="ignore").splitlines() if len(w.strip()) > 2}

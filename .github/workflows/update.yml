@@ -54,12 +54,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      # Two host dependencies the repo needs and a bare runner does not have. poppler: ingest.cdx reads
-      # the FDA application PDFs and the quote tests re-extract the page each cited test points at.
-      # wamerican: /usr/share/dict/words, which the drug-name index is filtered against. Without it the
-      # index is a different index, so transform.news now stops rather than build one.
-      - name: Install poppler and a word list
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils wamerican
+      # The one host dependency the repo needs and a bare runner does not have: ingest.cdx reads the FDA
+      # application PDFs with pdftotext, and the quote tests re-extract the page each cited test points
+      # at. The word list the drug-name index is filtered against used to be installed here too; it is
+      # pinned in the repo now (reference/wordlist/), because an index built from a host's own list is a
+      # different index on every host.
+      - name: Install poppler
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
       - name: Restore the snapshot
         run: uv run python -m ingest.archive restore
       - name: Refresh and rebuild

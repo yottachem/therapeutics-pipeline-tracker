@@ -112,20 +112,41 @@ The 7 left untagged, with the reason:
 | Amgen at ACR Convergence 2026 | Portfolio roundup |
 | FDA Approves Once-Weekly Generic Hormone Therapy Patch | A generic, and hormones are a catch-all type with no separating phrase |
 
-## The drug-name index depends on the host's word list (2026-12-02)
+## The word list is pinned in the repo (2026-12-02, settled 2026-12-03)
 
 The index drops any registry name containing a dictionary word, so "factor x" and "treatment for" never
-become drug names. The list is the host's `/usr/share/dict/words`, and the loader used to return an empty
-set when there was none, which switched the filter off without saying so. The first CI build did exactly
-that on a bare Ubuntu runner and admitted "factor x" and "in vivo car-t therapy" as drug names, which two
-tests caught.
+become drug names. The list used to be the host's `/usr/share/dict/words`, and the loader returned an
+empty set when there was none, which switched the filter off without saying so. The first CI build did
+exactly that on a bare Ubuntu runner and admitted "factor x" and "in vivo car-t therapy" as drug names,
+which two tests caught.
 
-A missing list now stops the build, and the workflow installs `wamerican`. What that does not fix: macOS
-ships 235,976 entries and `wamerican` about a third of that, so the index built on this Mac and the one
-built in CI are not the same index. The published news layer is unaffected, because what reaches a page
-is the accepted rows of the tracked `data/review/queue.csv`, not the index; the index only decides what
-gets suggested next. **Open question for Josh:** pinning a word list in the repo would make the
-suggestions reproducible on any host, and it means vendoring a licensed list into a public repo.
+Installing `wamerican` on the runner ended the silence but not the divergence, and on 2026-12-03 the
+divergence was measured rather than inferred, by building the index twice on this Mac:
+
+| | Words over 2 characters | Names in the index |
+|---|---|---|
+| macOS `/usr/share/dict/words` (Webster's Second, 1934) | 234,291 | 29,435 |
+| `wamerican` 2020.12.07-2 (SCOWL) | 102,173 | 30,460 |
+
+27,034 names are shared, 2,401 come only from web2 and 3,426 only from `wamerican`, so about 11% of
+each index was host-specific. Neither list admits the two junk names the tests pin, and none of the
+3,426 appears in any stored headline, which is why the published layer never moved: what reaches a page
+is the accepted rows of the tracked `data/review/queue.csv`, not the index.
+
+The measurement also settled which list is better, which the size comparison had hidden. web2 carries
+1934 chemistry vocabulary (acetyl, cysteine, maleate, methyl, hydrochloride, salicylate, alfa) and so
+discards real drug names such as "acetyl cysteine" and "peginterferon alfa-2b"; it carries almost no
+plurals and so keeps formulation noise such as "capecitabine tablets" and "zanaflex capsules" that
+`wamerican` removes. `wamerican` keeps junk of its own ("no heparin", "pd1 inhibitor"), but in the less
+damaging direction: an extra name can only propose a tag a person still has to accept, while a dropped
+name loses a real drug silently.
+
+Josh's call, 2026-12-03: pin it. `reference/wordlist/american-english` is that file, with its license in
+`COPYRIGHT` beside it (SCOWL, Moby Words II in the public domain, WordNet/Princeton, all notice
+retention) and its provenance in the folder's README. The rebuild changed nothing: `queue.csv`,
+`news.csv` and `news_tags.csv` are byte for byte identical, with the index at 30,460 names. The workflow
+no longer installs a word list, and `tests/test_refresh.py` holds the stronger rule that replaced the
+old one: not that a host file must be installed by CI, but that the build reads no host file at all.
 
 ## How the review runs (call 2, settled)
 

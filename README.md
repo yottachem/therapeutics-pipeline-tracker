@@ -75,7 +75,7 @@ do. `.github/workflows/update.yml` runs it on the 4th of each month. See [docs/m
 | Path | Purpose |
 |------|---------|
 | `taxonomy/` | Drug-type rules, the test catalog, test-to-drug-type needs, products per test, search phrases |
-| `reference/` | Source registry for tests and products, sponsor groups with their ownership sources, news feeds |
+| `reference/` | Source registry for tests and products, sponsor groups with their ownership sources, news feeds, and the pinned word list the drug-name index is filtered against (`wordlist/`, with its license) |
 | `ingest/` | One module per source; raw snapshots land in `data/raw/` |
 | `transform/` | Classification and the layers; caches in `data/cache/`, panel in `site/data/panel.json` |
 | `precision/` | Labeled accuracy samples and the scoring for every layer |
@@ -85,4 +85,8 @@ do. `.github/workflows/update.yml` runs it on the 4th of each month. See [docs/m
 
 ## License
 
-MIT. Public data; see each layer's notes in `docs/` for what the sources do and do not support.
+MIT, with one exception: `reference/wordlist/american-english` is third-party (the Debian `wamerican`
+package, from SCOWL) and carries its own permissive notices in `reference/wordlist/COPYRIGHT`, which is
+why that file travels with it.
+
+Public data; see each layer's notes in `docs/` for what the sources do and do not support.
