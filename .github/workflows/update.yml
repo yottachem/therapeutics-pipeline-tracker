@@ -43,8 +43,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  # GitHub's scheduler runs late, or not at all, when Actions is busy: in December 2026 the sibling
+  # trackers' schedule events arrived 2 to 22 hours late and one day never came, and this repo's first
+  # monthly event missed its morning, so the month was dispatched by hand. A schedule event that arrives
+  # after that would refresh the month again and report nothing moved against the run before it. So a
+  # scheduled run that finds this month's bundle already in the snapshots release (ingest.archive.save
+  # writes raw-YYYY-MM.tar.gz) does nothing. A dispatch or a push always runs.
+  gate:
     if: github.event_name == 'workflow_dispatch' || vars.SCHEDULE_ON == 'true'
+    runs-on: ubuntu-24.04
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - id: check
+        run: |
+          month="raw-$(date -u +%Y-%m).tar.gz"
+          if [ "${{ github.event_name }}" = "schedule" ] &&
+             gh release view snapshots -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | grep -qx "$month"; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::$month is already in the snapshots release, so this month was refreshed: scheduled run skipped"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-24.04
     # The ClinicalTrials.gov download and the RePORTER ingest (one request a second over about
     # 3,400 term-years) are the long poles.

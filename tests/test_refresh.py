@@ -218,3 +218,20 @@ def test_nothing_the_build_reads_is_a_path_the_push_trigger_ignores():
     for rel in sorted(ignored):
         for quoted in (f'"{rel}"', f"'{rel}'", f'"{Path(rel).name}"', f"'{Path(rel).name}'"):
             assert not any(quoted in s for s in sources), f"{rel} is read by a module and skipped on push"
+
+
+def test_a_scheduled_run_skips_a_month_already_refreshed():
+    """A late schedule event must not refresh a month that was dispatched by hand (December 2026).
+
+    The gate looks for the month bundle by name, so the name it builds must be the one ingest.archive
+    saves, and the build must wait on the gate. A dispatch or a push is never skipped.
+    """
+    wf = yaml.safe_load(WORKFLOW.read_text())
+    jobs = wf["jobs"]
+    assert jobs["build"]["needs"] == "gate"
+    assert jobs["build"]["if"] == "needs.gate.outputs.run == 'true'"
+    gate = jobs["gate"]["steps"][0]["run"]
+    assert 'month="raw-$(date -u +%Y-%m).tar.gz"' in gate
+    assert '"${{ github.event_name }}" = "schedule"' in gate
+    src = (ROOT / "ingest" / "archive.py").read_text()
+    assert 'f"raw-{date.today():%Y-%m}.tar.gz"' in src
