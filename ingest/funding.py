@@ -11,7 +11,9 @@ deduplicated per drug type by appl_id, with every matching term kept.
 
 Writes data/raw/reporter/<YYYY-MM-DD>.jsonl, one record per line. A run is resumable: finished
 (term, fiscal year) pairs are recorded in data/cache/reporter_progress.json and skipped, so a run that
-stops partway continues where it left off and nothing is fetched twice.
+stops partway continues where it left off and nothing is fetched twice. The record names the snapshot it
+belongs to and counts only for that file: a later day's run starts a fresh snapshot and fetches everything
+(on 2026-12-04 the restored 11-30 record skipped every pair and left an empty snapshot).
 
 Run: uv run python -m ingest.funding [--years 2010-2026]
 """
@@ -71,7 +73,7 @@ def record(drug_type, p, term):
 def run(years):
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"{date.today().isoformat()}.jsonl"
-    done = set(json.loads(PROGRESS.read_text())) if PROGRESS.exists() else set()
+    done = progress(path)
     rows = {}
     if path.exists():  # resume: fold the lines already written back in
         for line in path.read_text().splitlines():
@@ -93,12 +95,24 @@ def run(years):
         done.add(f"{term}|{fy}")
         if i % 25 == 0 or i == len(pending):
             write(path, rows)
-            PROGRESS.write_text(json.dumps(sorted(done)))
+            save_progress(path, done)
             print(f"  {i}/{len(pending)}  {dt} {fy} \"{term}\" {total} hits, {len(rows)} records", flush=True)
     write(path, rows)
-    PROGRESS.write_text(json.dumps(sorted(done)))
+    save_progress(path, done)
     print(f"{len(rows)} records over {len({r['drug_type'] for r in rows.values()})} drug types -> {path}")
     return path
+
+
+def progress(path):
+    """Finished (term, fiscal year) pairs for this snapshot; empty when the record is another file's."""
+    if not (PROGRESS.exists() and path.exists()):
+        return set()
+    p = json.loads(PROGRESS.read_text())
+    return set(p["done"]) if isinstance(p, dict) and p.get("file") == path.name else set()
+
+
+def save_progress(path, done):
+    PROGRESS.write_text(json.dumps({"file": path.name, "done": sorted(done)}))
 
 
 def write(path, rows):
