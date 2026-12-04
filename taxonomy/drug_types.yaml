@@ -83,6 +83,7 @@ overrides:
   - {pattern: 'albumin[- ]?(bound )?paclitaxel|paclitaxel albumin', type: small_molecule}
   - {pattern: 'C1[- ]esterase inhibitor \(recombinant\)|conestat alfa|Ruconest', type: hormone_cytokine}   # recombinant, not plasma-derived
   - {pattern: 'vocimagene amiretrorepvec|vocimagene|amiretrorepvec|Toca ?511', type: other_viral_vector}   # replicating retroviral vector, not lytic
+  - {pattern: 'dazodalibep|\bVIB-?4920\b|\bMEDI-?4920\b', type: fusion_protein}   # CD40L antagonist, Tn3 scaffold fused to albumin; ChEMBL's coarse "Protein" typed it hormone_cytokine (Josh, 2026-12-04)
   - {pattern: '^(?!.*(cells?|\bCAR|infusion of)).*(lymphodeplet|conditioning (chemo|regimen))', type: small_molecule}
 
 precedence:
