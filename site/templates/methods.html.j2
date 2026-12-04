@@ -4,7 +4,7 @@
 {% block body %}
 <h1>Methods</h1>
 <p class="lede">What each figure counts, and how often a checked sample agreed with it. Figures below a {{ (meta.low * 100) | int }}% accuracy bar are not shown, or are shown with a note.</p>
-<div class="toc"><a href="#trials">Trials</a><a href="#sponsors">Sponsor names</a><a href="#approvals">Approvals</a><a href="#tests">Tests</a><a href="#biomarkers">Biomarkers and companion diagnostics</a><a href="#funding">NIH funding</a><a href="#news">Milestone news</a><a href="#accuracy">Accuracy</a></div>
+<div class="toc"><a href="#trials">Trials</a><a href="#sponsors">Sponsor names</a><a href="#geography">Geography</a><a href="#approvals">Approvals</a><a href="#targets">Molecular targets</a><a href="#tests">Tests</a><a href="#biomarkers">Biomarkers and companion diagnostics</a><a href="#funding">NIH funding</a><a href="#news">Milestone news</a><a href="#accuracy">Accuracy</a></div>
 
 <h2 id="trials">Trials</h2>
 <div class="prose">
@@ -36,11 +36,34 @@
 {% endfor %}
 </tbody></table></div>
 
+<h2 id="geography">Geography</h2>
+<div class="prose">
+<ul>
+  <li><b>What counts:</b> the same industry trials as every other trial figure, counted once in each country where they list at least one site, and once in each US state for trials with a US site. A trial in 12 countries counts in all 12, so country counts add up to more than the trial total.</li>
+  <li><b>Shares</b> are of the trials in the period that list any site. Trials that list none (most withdrawn trials, and some registered before their sites were chosen) are left out of the shares; the page gives both totals.</li>
+  <li><b>Site lists</b> are what registrants entered on ClinicalTrials.gov. They grow as a trial opens sites and are not always complete, so the page counts trials per country, never sites. No classification is involved, so there is no accuracy sample: country and state are fields of the record.</li>
+  <li><b>Maps:</b> world outlines from Natural Earth (1:110m, public domain) in the Equal Earth projection, which keeps areas true. Colors are five bins set per selection from the spread of country counts. Countries too small to draw at this scale are in the table. US states are equal squares so small states stay readable.</li>
+  <li><b>Regions:</b> Europe is the EU-27, the UK, Switzerland, Norway, Iceland and Liechtenstein; "Elsewhere" is any site outside the United States, China and Europe.</li>
+</ul>
+</div>
+
 <h2 id="approvals">Approvals</h2>
 <div class="prose"><ul>
   <li><b>What counts:</b> novel FDA approvals since 2010: new molecular entity NDAs from Drugs@FDA and original biologics licenses from the Purple Book (CDER and CBER). Biosimilars and new formulations of approved ingredients are not counted.</li>
   <li><b>Check:</b> CDER yearly counts match FDA's published novel drug approvals in 5 of 7 checked years (others +2 and -1). Every approval since 2010 was typed and checked by hand.</li>
 </ul></div>
+
+<h2 id="targets">Molecular targets</h2>
+<div class="prose">
+<ul>
+  <li><b>What it is:</b> for each novel approval, the target in ChEMBL's curated drug mechanisms (the protein, gene or complex the drug acts on), printed as gene symbols, with ChEMBL's mechanism text on hover and a link to the drug's ChEMBL record. A combination product shows the targets of each ingredient.</li>
+  <li><b>How the drug is found:</b> the FDA ingredient name must match one ChEMBL molecule exactly, by preferred name or synonym, as listed or without its biologic suffix, salt or isotope hyphen. A name that matches two molecules gets no target; there is no fuzzy matching.</li>
+  <li><b>Blank (–)</b> means no exact match, or ChEMBL records no mechanism with a target. Vaccines, allergens and most cell products have no single molecular target and are blank by design.</li>
+  <li><b>Names that are not genes:</b> where ChEMBL's target is an organism, a substrate or a protein family (an enzyme drug's "L-arginine", an antifungal's "Candida", "GABA-A receptor"), its own name is printed instead of gene symbols.</li>
+  <li><b>Checked (2026-12-04):</b> 40 approvals with a target, drawn at random across drug types, each read against the drug's label mechanism: 39 named the target the label describes; the 40th, cannabidiol, shows ChEMBL's curated CB1 call where the label says the mechanism is unknown. One combination was partly covered (dienogest has no ChEMBL target, so only estradiol's shows). Found for 631 of 841 approvals since 2010 (75%): 83% of small molecules, 75% of antibodies and proteins, 1 of 41 vaccines.</li>
+  <li><b>Source:</b> <a href="https://www.ebi.ac.uk/chembl/">ChEMBL</a> (EMBL-EBI, CC BY-SA 3.0), looked up monthly; a found target is re-read yearly, a miss retried after 90 days.</li>
+</ul>
+</div>
 
 <h2 id="tests">Tests</h2>
 <div class="prose"><ul>

@@ -107,6 +107,27 @@ td.cited { max-width: 26em; font-size: 13px; } td.wide { min-width: 22em; }
 .q { font-size: 13px; color: var(--muted); border-left: 2px solid var(--line); padding: 2px 0 2px 10px; margin: 4px 0; max-width: 80ch; }
 td .src { margin-left: 4px; } .muted { color: var(--muted); }
 th.n abbr, td abbr { text-decoration: none; cursor: help; }
+td.tg { font: 12.5px var(--font-data); white-space: nowrap; } td.tg a { text-decoration: none; border-bottom: 1px dotted var(--s1); }
+/* Maps: a five-step indigo ramp (validated: monotone lightness, visible step gaps, lightest step 2:1 against the
+   surface in each mode), so the lowest bin never reads as "none". Text on a tile flips by the fill's lightness. */
+:root { --m0:var(--tint); --m1:#a3b2df; --m2:#7a8dcb; --m3:#566eba; --m4:#2f4ba0; --m5:#1c2e6b;
+  --mt1:#1c1f26; --mt2:#1c1f26; --mt3:#fff; --mt4:#fff; --mt5:#fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --m1:#3d4e8a; --m2:#5468b0; --m3:#7189d6; --m4:#9fb4f5; --m5:#cdd8fb;
+  --mt1:#fff; --mt2:#fff; --mt3:#13151a; --mt4:#13151a; --mt5:#13151a; } }
+:root[data-theme="dark"] { --m1:#3d4e8a; --m2:#5468b0; --m3:#7189d6; --m4:#9fb4f5; --m5:#cdd8fb;
+  --mt1:#fff; --mt2:#fff; --mt3:#13151a; --mt4:#13151a; --mt5:#13151a; }
+.map path { stroke: var(--surface); stroke-width: .6; fill-rule: evenodd; } .map path:hover { stroke: var(--fg); stroke-width: 1.4; }
+.map .m0, .map .m0 rect, .key i.m0 { fill: var(--m0); background: var(--m0); }
+.map .m1, .map .m1 rect, .key i.m1 { fill: var(--m1); background: var(--m1); } .map .m2, .map .m2 rect, .key i.m2 { fill: var(--m2); background: var(--m2); }
+.map .m3, .map .m3 rect, .key i.m3 { fill: var(--m3); background: var(--m3); } .map .m4, .map .m4 rect, .key i.m4 { fill: var(--m4); background: var(--m4); }
+.map .m5, .map .m5 rect, .key i.m5 { fill: var(--m5); background: var(--m5); }
+.tiles text { font: 500 12px var(--font-data); fill: var(--muted); pointer-events: none; }
+.tiles .m1 text { fill: var(--mt1); } .tiles .m2 text { fill: var(--mt2); } .tiles .m3 text { fill: var(--mt3); } .tiles .m4 text { fill: var(--mt4); } .tiles .m5 text { fill: var(--mt5); }
+.tiles g:hover rect { stroke: var(--fg); stroke-width: 1.5; }
+.tiles-w { max-width: 560px; } .key b { font: 500 12px var(--font-data); color: var(--fg); }
+.geo-pick { margin: 12px 0 4px; display: flex; gap: 10px; align-items: center; font-size: 14px; }
+.geo-pick select { font: 15px var(--font-body); padding: 6px 10px; border: 1px solid var(--fg); background: var(--surface); color: var(--fg); border-radius: 0; min-width: 0; max-width: 100%; flex: 0 1 auto; }
+.more-b { font: 500 12px var(--font-data); text-transform: uppercase; letter-spacing: .05em; color: var(--s1); background: none; border: 1px solid var(--s1); padding: 4px 8px; cursor: pointer; margin-right: 8px; }
 </style>
 </head>
 <body>
@@ -116,6 +137,7 @@ th.n abbr, td abbr { text-decoration: none; cursor: help; }
   <a class="l" href="index.html"{% if page == "index" %} aria-current="page"{% endif %}>Drug types</a>
   <a class="l" href="tests.html"{% if page == "tests" %} aria-current="page"{% endif %}>Tests</a>
   <a class="l" href="cdx.html"{% if page == "cdx" %} aria-current="page"{% endif %}>Companion diagnostics</a>
+  <a class="l" href="geography.html"{% if page == "geography" %} aria-current="page"{% endif %}>Geography</a>
   <a class="l" href="methods.html"{% if page == "methods" %} aria-current="page"{% endif %}>Methods</a>
   <a class="l" href="status.html"{% if page == "status" %} aria-current="page"{% endif %}>Status</a>
 </div></nav>
@@ -123,7 +145,7 @@ th.n abbr, td abbr { text-decoration: none; cursor: help; }
 {% block body %}{% endblock %}
 </main>
 <footer class="foot"><div class="foot-in">
-  <span>Snapshots: ClinicalTrials.gov {{ meta.snapshots.ctgov }} (eligibility text {{ meta.snapshots.eligibility }}), Drugs@FDA {{ meta.snapshots.drugsatfda }}, Purple Book {{ meta.snapshots.purplebook }}, FDA companion diagnostics list {{ meta.snapshots.cdx }}, OpenAlex {{ meta.snapshots.openalex }}. Built {{ meta.built }}.</span>
+  <span>Snapshots: ClinicalTrials.gov {{ meta.snapshots.ctgov }} (eligibility text {{ meta.snapshots.eligibility }}, site lists {{ meta.snapshots.sites }}), Drugs@FDA {{ meta.snapshots.drugsatfda }}, Purple Book {{ meta.snapshots.purplebook }}, FDA companion diagnostics list {{ meta.snapshots.cdx }}, OpenAlex {{ meta.snapshots.openalex }}. Built {{ meta.built }}.</span>
   <span>A personal project by Joshua Ritchey; views are his own. Data only: no commentary.</span>
 </div></footer>
 <script>

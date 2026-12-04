@@ -15,6 +15,7 @@ Counting rules (shown on the methods page):
   on 15-19, not shown below 15 (the demand-signal rule).
 - Approvals: novel FDA approvals (new molecular entities and original BLAs, CDER and CBER) since 2010.
 - Drug types with display: family_total_only count toward their family and get no page.
+- Geography: the same industry trials, once per country where they list a site (transform.geography).
 
 Run: uv run python -m transform.panel
 """
@@ -27,7 +28,7 @@ import pandas as pd
 import yaml
 
 from precision.score import LOW
-from transform import sponsors
+from transform import geography, sponsors
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data" / "cache"
@@ -94,6 +95,41 @@ def cite(srcs, sid, quote, page):
             "tier": s["tier"], "url": s["url"], "quote": quote, "page": None if pd.isna(page) else int(page)}
 
 
+CHEMBL_CARD = "https://www.ebi.ac.uk/chembl/compound_report_card/{}/"
+MAX_TARGET_LABELS = 3
+
+
+def target_index():
+    """{ingredient: target cell} from data/cache/chembl_targets.json (ingest.chembl_targets); empty when not fetched."""
+    f = CACHE / "chembl_targets.json"
+    if not f.exists():
+        return {}
+    c = json.loads(f.read_text())
+    tg, out = c["targets"], {}
+    for ing, rec in c["ingredients"].items():
+        if rec["status"] != "resolved":
+            continue
+        labels, moas, ids = [], [], []
+        for p in rec["parts"]:
+            ids.append(p["chembl_id"])
+            for m in p["mechanisms"]:
+                if m.get("moa") and m["moa"] not in moas:
+                    moas.append(m["moa"])
+                t = tg.get(m["target"]) if m.get("target") else None
+                if not t:
+                    continue
+                # A protein named by its gene symbols (one to three: a heterodimer reads "ITGA4/ITGB7"); a family or
+                # complex with more components keeps ChEMBL's target name
+                lab = "/".join(t["genes"]) if 0 < len(t["genes"]) <= 3 else t["name"]
+                if lab and lab not in labels:
+                    labels.append(lab)
+        if not labels:
+            continue
+        short = ", ".join(labels[:MAX_TARGET_LABELS]) + (f" +{len(labels) - MAX_TARGET_LABELS}" if len(labels) > MAX_TARGET_LABELS else "")
+        out[ing] = {"short": short, "moa": "; ".join(moas), "chembl": ids, "url": CHEMBL_CARD.format(ids[0])}
+    return out
+
+
 def change(early, recent):
     """(change, strength): strength full on a base of MIN_BASE or more, lower on MIN_BASE_LOW..MIN_BASE-1."""
     if early < MIN_BASE_LOW:
@@ -107,7 +143,8 @@ def snapshot_dates():
         m = re.search(r"\d{4}-\d{2}(?:-\d{2})?", fs[-1].stem) if fs else None
         return m.group(0) if m else None
     ct = stem("ctgov", "studies-*.jsonl")
-    return {"ctgov": ct, "eligibility": stem("ctgov", "eligibility-*.json"),
+    return {"ctgov": ct, "eligibility": stem("ctgov", "eligibility-*.json"), "sites": stem("ctgov", "sites-*.json"),
+            "chembl_targets": (lambda f: date.fromtimestamp(f.stat().st_mtime).isoformat() if f.exists() else None)(CACHE / "chembl_targets.json"),
             "openalex": sorted((ROOT / "data" / "raw" / "openalex").glob("*.json"))[-1].stem,
             "drugsatfda": stem("fda", "drugsatfda-*.zip"), "purplebook": stem("fda", "purplebook-*.csv"),
             "cdx": stem("cdx", "fda-cdx-list-*.html"),
@@ -248,6 +285,7 @@ def build():
     fund_layer, fund_last_fy = funding_layer(years)
     news_by_type, news_items = news_layer()
     plat = pd.read_csv(CACHE / "cdx_platforms.csv", dtype=str).set_index("base_app")
+    targets = target_index()
 
     out_types = {}
     for k, v in types.items():
@@ -266,7 +304,9 @@ def build():
         a = ap[ap.drug_type.eq(k)].sort_values("first_approval", ascending=False)
         approvals = {"count": int(len(a)), "by_year": {y: int((a.year == y).sum()) for y in years},
                      "list": [{"brand": r.brand, "ingredient": r.ingredient, "sponsor": r.sponsor, "center": r.center,
-                               "year": int(r.year), "appl": f"{r.appl_type} {r.appl_no}"} for r in a.itertuples()]}
+                               "year": int(r.year), "appl": f"{r.appl_type} {r.appl_no}",
+                               "target": targets.get(r.ingredient)} for r in a.itertuples()]}
+        approvals["targets_found"] = sum(1 for x in approvals["list"] if x["target"])
         tests = []
         for r in tm[tm.drug_type.eq(k)].itertuples():
             s = sources[r.source]
@@ -338,6 +378,7 @@ def build():
         "families": out_fams, "types": out_types, "tests": tests_out,
         "sponsor_grouping": sponsor_grouping(),
         "cdx": cdx_summary(cdx, plat, types, years), "biomarker_keys": biomarker_keys(bt, bm_tax),
+        "geography": geography.build(ind, types, fams),
         "precision": precision_tables(prec, types)}
 
 

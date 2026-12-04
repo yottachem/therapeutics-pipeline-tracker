@@ -1,0 +1,84 @@
+{% extends "base.html.j2" %}
+{% block title %}Geography{% endblock %}
+{% block description %}Where industry clinical trials list their sites, by country and US state, for every drug type.{% endblock %}
+{% block body %}
+{% set a = all %}
+<h1>Geography</h1>
+<p class="lede">Where industry trials list their sites, by country and US state, for all drug types or one at a time.</p>
+<p class="geo-pick" hidden><label for="gsel">Show</label>
+<select id="gsel">
+{% for grp, opts in sel_groups.items() %}{% if grp %}<optgroup label="{{ grp }}">{% endif %}{% for sid, label in opts %}<option value="{{ sid }}" id="{{ sid }}">{{ label }}</option>{% endfor %}{% if grp %}</optgroup>{% endif %}
+{% endfor %}
+</select></p>
+<div class="figs">
+  <div class="fig"><b data-f="listed">{{ a.listed | fmt }}</b><span>industry trials started 2021-25 that list a site (<span data-f="trials">{{ a.trials | fmt }}</span> in all)</span></div>
+  <div class="fig"><b data-f="countries">{{ rows | length }}</b><span>countries with at least one of them</span></div>
+  <div class="fig"><b data-f="us">{{ (a.regions.US / a.listed) | fmt("pct") if a.listed else "–" }}</b><span>list a US site</span></div>
+  <div class="fig"><b data-f="cn">{{ (a.regions.CN / a.listed) | fmt("pct") if a.listed else "–" }}</b><span>list a site in China</span></div>
+  <div class="fig"><b data-f="multi">{{ (a.multi / a.listed) | fmt("pct") if a.listed else "–" }}</b><span>list sites in two or more countries</span></div>
+</div>
+
+<h2 id="countries">Trials by country, 2021-25</h2>
+<p class="sub"><span data-f="label">{{ a.label }}</span>: therapeutic trials with an industry lead sponsor, started 2021-25, counted once in each country where they list a site, so a trial in 12 countries counts in all 12. Hover a country for its counts. Countries too small to draw at this scale (Singapore, Hong Kong, Malta) are in the table. Source: ClinicalTrials.gov site lists, {{ geo.snapshot }} (<a href="methods.html#geography">how</a>).</p>
+<div class="key" data-legend="c"><span><i class="m0"></i> None listed</span>{% for l in legend %}<span><i class="m{{ loop.index }}"></i> <b>{{ l }}</b></span>{% endfor %}<span>trials</span></div>
+<div class="cw">{{ world_svg | safe }}</div>
+<div class="tw"><table class="geo-t"><thead><tr><th>Country</th><th class="n">2016-20</th><th class="n">2021-25</th><th class="n">Change</th><th class="n">Share of trials listing a site, 2021-25</th></tr></thead><tbody id="gtab">
+{% for r in rows %}<tr{% if loop.index > 20 %} class="more" hidden{% endif %}><td>{{ r.name }}</td><td class="n">{{ r.early | fmt }}</td><td class="n">{{ r.recent | fmt }}</td><td class="n">{{ r.change }}</td><td class="n">{{ r.share | fmt("pct") }}</td></tr>
+{% endfor %}</tbody></table></div>
+<p class="sub"><button type="button" class="more-b" id="gmore">Show all {{ rows | length }} countries</button> Change is shown on a 2016-20 base of {{ meta.min_base }} or more (* = {{ meta.min_base_low }} to {{ meta.min_base - 1 }}, lower strength; – = fewer).</p>
+
+<h2 id="us">United States, by state</h2>
+<p class="sub">The same trials with a US site, counted once in each state where they list one. One square per state and DC, so small states read as clearly as large ones.</p>
+<div class="key" data-legend="s"><span><i class="m0"></i> None listed</span>{% for l in us_legend %}<span><i class="m{{ loop.index }}"></i> <b>{{ l }}</b></span>{% endfor %}<span>trials</span></div>
+<div class="tiles-w">{{ us_svg | safe }}</div>
+
+<h2 id="regions">By drug family and region</h2>
+<p class="sub">Share of industry trials listing a site that list at least one in each region, 2021-25, with 2016-20 beside it. A trial with sites in several regions counts in each, so a row adds up to more than 100%. Europe is the EU-27, the UK, Switzerland, Norway, Iceland and Liechtenstein.</p>
+<div class="tw"><table><thead><tr><th>Drug family</th><th class="n">Trials listing a site, 2021-25</th>{% for k, l in geo.regions.items() %}<th class="n">{{ l }}</th>{% endfor %}<th class="n">Two or more countries</th></tr></thead><tbody>
+{% for r in reg_rows %}<tr><td>{% if r.id == "all" %}<b>{{ r.label }}</b>{% else %}<a href="#{{ r.id }}" data-sel="{{ r.id }}">{{ r.label }}</a>{% endif %}</td><td class="n">{{ r.listed | fmt }}</td>{% for k in geo.regions %}<td class="n">{{ r.r[k] | fmt("pct") }} <span class="muted">{{ r.re[k] | fmt("pct") }}</span></td>{% endfor %}<td class="n">{{ r.multi | fmt("pct") }}</td></tr>
+{% endfor %}</tbody></table></div>
+<p class="sub">Each cell: 2021-25, then 2016-20 in gray.</p>
+
+<script>
+/* Selector: recolors both maps and redraws the figures and the country table for one drug type or family.
+   The page as served shows all drug types, so it reads the same without JavaScript. */
+(() => {
+  const D = {{ geo_data | safe }}, sel = document.getElementById("gsel");
+  sel.parentElement.hidden = false;
+  const fmt = v => v.toLocaleString("en-US"), pct = v => v == null ? "–" : (v < 0.1 && v ? (v * 100).toFixed(1) : Math.round(v * 100)) + "%";
+  const bin = (v, e) => v ? "m" + (1 + e.filter(x => v >= x).length) : "m0";
+  const chg = (e, r) => e < D.low ? "–" : (r / e - 1 >= 0 ? "+" : "-") + Math.round(Math.abs(r / e - 1) * 100) + "%" + (e < D.base ? "*" : "");
+  const esc = t => t.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
+  const title = (n, e, r, L, w) => `${n}: ${fmt(r)} ${w} 2021-25${L && r ? ` (${pct(r / L)} of ${w} listing a site)` : ""}; 2016-20: ${fmt(e)}`;
+  const legend = (k, labels) => { const box = document.querySelector(`[data-legend="${k}"]`);
+    box.innerHTML = `<span><i class="m0"></i> None listed</span>` + labels.map((l, i) => `<span><i class="m${i + 1}"></i> <b>${l}</b></span>`).join("") + "<span>trials</span>"; };
+  const set = (f, v) => document.querySelectorAll(`[data-f="${f}"]`).forEach(n => n.textContent = v);
+  function show(id) {
+    const x = D.sel[id] || D.sel.all, L = x.L;
+    sel.value = D.sel[id] ? id : "all";
+    const iso = {};
+    for (const [k, [e, r]] of Object.entries(x.c)) { const m = D.names[k]; if (m && m[0] && (!iso[m[0]] || r > iso[m[0]][1])) iso[m[0]] = [e, r, m[1]]; }
+    document.querySelectorAll(".map:not(.tiles) path").forEach(p => {
+      const v = iso[p.dataset.k]; p.setAttribute("class", v ? bin(v[1], x.cb) : "m0");
+      p.querySelector("title").textContent = v ? title(v[2], v[0], v[1], L, "trials") : p.querySelector("title").textContent.split(":")[0];
+    });
+    const usL = (x.c["United States"] || [0, 0])[1];
+    document.querySelectorAll(".tiles g").forEach(g => {
+      const v = x.s[g.dataset.k] || [0, 0]; g.setAttribute("class", bin(v[1], x.sb));
+      g.querySelector("title").textContent = v[1] ? title(g.dataset.k, v[0], v[1], usL, "US trials") : g.dataset.k;
+    });
+    legend("c", x.cl); legend("s", x.sl);
+    const rows = Object.entries(x.c).sort((a, b) => b[1][1] - a[1][1]);
+    document.getElementById("gtab").innerHTML = rows.map(([k, [e, r]], i) =>
+      `<tr${i >= 20 ? ' class="more" hidden' : ""}><td>${esc((D.names[k] || [null, k])[1])}</td><td class="n">${fmt(e)}</td><td class="n">${fmt(r)}</td><td class="n">${chg(e, r)}</td><td class="n">${L ? pct(r / L) : "–"}</td></tr>`).join("");
+    const more = document.getElementById("gmore"); more.textContent = `Show all ${rows.length} countries`; more.hidden = rows.length <= 20;
+    set("label", x.l); set("listed", fmt(L)); set("trials", fmt(x.t)); set("countries", fmt(rows.length));
+    set("us", L ? pct(x.r.US / L) : "–"); set("cn", L ? pct(x.r.CN / L) : "–"); set("multi", L ? pct(x.m / L) : "–");
+  }
+  sel.addEventListener("change", () => { history.replaceState(null, "", sel.value === "all" ? location.pathname : "#" + sel.value); show(sel.value); });
+  document.querySelectorAll("[data-sel]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); history.replaceState(null, "", "#" + a.dataset.sel); show(a.dataset.sel); window.scrollTo({top: 0}); }));
+  document.getElementById("gmore").addEventListener("click", e => { document.querySelectorAll("#gtab tr.more").forEach(r => r.hidden = false); e.target.hidden = true; });
+  const h = location.hash.slice(1); if (D.sel[h]) show(h);
+})();
+</script>
+{% endblock %}

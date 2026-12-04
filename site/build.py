@@ -1,6 +1,6 @@
 """Build the site into site/dist from site/data/panel.json (transform.panel).
-Pages: home (families chart + drug type table), one page per drug type, tests, companion diagnostics, methods,
-status. Same stack as lifesci-tools-tracker: Jinja templates, server-rendered SVG charts, no framework.
+Pages: home (families chart + drug type table), one page per drug type, tests, companion diagnostics, geography,
+methods, status. Same stack as lifesci-tools-tracker: Jinja templates, server-rendered SVG charts, no framework.
 
 Usage: uv run python site/build.py [--release]
 Every page is an internal preview (banner, noindex) until the launch gate clears; --release drops the banner.
@@ -15,6 +15,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import charts  # noqa: E402  (site/charts.py)
+import geo  # noqa: E402  (site/geo.py)
 
 DIST = HERE / "dist"
 LIFESCI = "https://yottachem.github.io/lifesci-tools-tracker/"
@@ -106,6 +107,95 @@ def cdx_context(p):
     return {"chart": chart, "share_rows": fam_share}
 
 
+def nice(v):
+    """Round a bin edge to 1, 2 or 5 times a power of ten (at least 1)."""
+    if v <= 1:
+        return 1
+    m = 10 ** (len(str(int(v))) - 1)
+    return min((x * m for x in (1, 2, 5, 10) if x * m >= v * 0.75), key=lambda x: abs(x - v))
+
+
+def bins(values):
+    """Lower edges of bins 2..5 for the nonzero counts: quantile edges rounded to nice numbers, deduplicated.
+    A value v falls in bin 1 + (number of edges <= v)."""
+    vs = sorted(v for v in values if v > 0)
+    if len(vs) < 2:
+        return []
+    edges = []
+    for q in (0.4, 0.65, 0.85, 0.95):
+        e = nice(vs[min(len(vs) - 1, int(q * len(vs)))])
+        if e > (edges[-1] if edges else 1):
+            edges.append(e)
+    return edges
+
+
+def bin_of(v, edges):
+    return "m0" if not v else f"m{1 + sum(v >= e for e in edges)}"
+
+
+def bin_labels(edges):
+    lo = [1] + edges
+    return [f"{a:,}+" if i == len(lo) - 1 else (f"{a:,}" if b - 1 == a else f"{a:,}-{b - 1:,}")
+            for i, (a, b) in enumerate(zip(lo, edges + [None]))]
+
+
+def geo_title(name, early, recent, listed, what="trials"):
+    share = f" ({recent / listed:.0%} of {what} listing a site)" if listed and recent else ""
+    return f"{name}: {recent:,} {what} 2021-25{share}; 2016-20: {early:,}"
+
+
+def geography_context(p):
+    g, base = p["geography"], p["meta"]["min_base"]
+    names = g["countries"]
+    data, fills = {}, {}
+    for sid, x in g["selections"].items():
+        cb = bins([v[1] for v in x["c"].values()])
+        sb = bins([v[1] for v in x["s"].values()])
+        data[sid] = {"l": x["label"], "g": x["group"], "t": x["trials"], "L": x["listed"], "m": x["multi"],
+                     "r": x["regions"], "c": x["c"], "s": x["s"], "cb": cb, "sb": sb,
+                     "cl": bin_labels(cb), "sl": bin_labels(sb)}
+    a = g["selections"]["all"]
+    cb, sb = data["all"]["cb"], data["all"]["sb"]
+    world = {}
+    for k, (e, r) in a["c"].items():
+        iso = (names.get(k) or {}).get("iso")
+        if iso and r >= world.get(iso, (None, None, -1))[2]:
+            world[iso] = (bin_of(r, cb), geo_title(names[k]["name"], e, r, a["listed"]), r)
+    world_svg = geo.world({k: v[:2] for k, v in world.items()}, desc="Industry trials started 2021-25, by country where they list a site")
+    us_listed = a["c"].get("United States", [0, 0])[1]
+    us_svg = geo.us_tiles({ab: (bin_of(r, sb), geo_title(ab, e, r, us_listed, "US trials")) for ab, (e, r) in a["s"].items()},
+                          desc="Industry trials started 2021-25 with a US site, by state")
+    rows = []
+    for k, (e, r) in sorted(a["c"].items(), key=lambda kv: -kv[1][1]):
+        ch, st = (None, None) if e < p["meta"]["min_base_low"] else (round(r / e - 1, 3), "full" if e >= base else "lower")
+        rows.append({"k": k, "name": (names.get(k) or {}).get("name", k), "early": e, "recent": r,
+                     "share": r / a["listed"] if a["listed"] else None, "change": change_text(ch, st)})
+    reg_rows = []
+    for sid in ["all"] + [f["id"] for f in p["families"]]:
+        x = g["selections"][sid]
+        reg_rows.append({"id": sid, "label": x["label"], "listed": x["listed"], "early": x["listed_early"],
+                         "r": {k: (v / x["listed"] if x["listed"] else None) for k, v in x["regions"].items()},
+                         "re": {k: (v / x["listed_early"] if x["listed_early"] else None) for k, v in x["regions_early"].items()},
+                         "multi": x["multi"] / x["listed"] if x["listed"] else None})
+    groups = {}
+    for sid, x in g["selections"].items():
+        groups.setdefault(x["group"], []).append((sid, x["label"]))
+    return {"world_svg": world_svg, "us_svg": us_svg, "rows": rows, "reg_rows": reg_rows, "geo": g,
+            "sel_groups": groups, "all": a, "legend": data["all"]["cl"], "us_legend": data["all"]["sl"],
+            "geo_data": json.dumps({"sel": data, "names": {k: [v["iso"], v["name"]] for k, v in names.items()},
+                                    "base": base, "low": p["meta"]["min_base_low"]}, separators=(",", ":"))}
+
+
+def where_line(t, p):
+    """The type page's one line on geography: the top countries, 2021-25, as shares of trials listing a site."""
+    x = p["geography"]["selections"].get(t["id"])
+    if not x or not x["listed"]:
+        return None
+    names = p["geography"]["countries"]
+    top = sorted(x["c"].items(), key=lambda kv: -kv[1][1])[:4]
+    return {"listed": x["listed"], "top": [((names.get(k) or {}).get("name", k), v[1] / x["listed"]) for k, v in top]}
+
+
 def search_index(p):
     idx = [{"l": f["label"], "k": "Drug family", "h": f"index.html#fam-{f['id']}"} for f in p["families"]]
     idx += [{"l": t["label"], "k": t["family_label"], "h": f"{t['id']}.html"} for t in p["types"].values() if t["page"]]
@@ -135,9 +225,10 @@ def main(release=False):
     render("index.html.j2", "index.html", page="index", **home_context(p))
     for t in p["types"].values():
         if t["page"]:
-            render("type.html.j2", f"{t['id']}.html", page=t["id"], t=t, **type_context(t, p))
+            render("type.html.j2", f"{t['id']}.html", page=t["id"], t=t, where=where_line(t, p), **type_context(t, p))
     render("tests.html.j2", "tests.html", page="tests")
     render("cdx.html.j2", "cdx.html", page="cdx", cdx=p["cdx"], **cdx_context(p))
+    render("geography.html.j2", "geography.html", page="geography", **geography_context(p))
     render("methods.html.j2", "methods.html", page="methods", prec=p["precision"], bkeys=p["biomarker_keys"])
     render("status.html.j2", "status.html", page="status")
     for f in (HERE / "static").iterdir():

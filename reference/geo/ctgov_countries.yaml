@@ -1,0 +1,206 @@
+# ClinicalTrials.gov country name -> ISO 3166 code and display name (see README.md).
+# Drafted 2026-12-04 by matching Natural Earth names, then aliases checked by hand. iso null = no current
+# country (a dissolved state): listed in the table under its own name, on no map and in no region but Elsewhere.
+countries:
+  "United States": {iso: "US", name: "United States"}
+  "China": {iso: "CN", name: "China"}
+  "France": {iso: "FR", name: "France"}
+  "Canada": {iso: "CA", name: "Canada"}
+  "Germany": {iso: "DE", name: "Germany"}
+  "United Kingdom": {iso: "GB", name: "United Kingdom"}
+  "Spain": {iso: "ES", name: "Spain"}
+  "South Korea": {iso: "KR", name: "South Korea"}
+  "Italy": {iso: "IT", name: "Italy"}
+  "Australia": {iso: "AU", name: "Australia"}
+  "Poland": {iso: "PL", name: "Poland"}
+  "Belgium": {iso: "BE", name: "Belgium"}
+  "Japan": {iso: "JP", name: "Japan"}
+  "Netherlands": {iso: "NL", name: "Netherlands"}
+  "Egypt": {iso: "EG", name: "Egypt"}
+  "Taiwan": {iso: "TW", name: "Taiwan"}
+  "Brazil": {iso: "BR", name: "Brazil"}
+  "Israel": {iso: "IL", name: "Israel"}
+  "Denmark": {iso: "DK", name: "Denmark"}
+  "Czechia": {iso: "CZ", name: "Czechia"}
+  "Russia": {iso: "RU", name: "Russia"}
+  "Hungary": {iso: "HU", name: "Hungary"}
+  "Turkey (Türkiye)": {iso: "TR", name: "Türkiye"}
+  "Mexico": {iso: "MX", name: "Mexico"}
+  "Austria": {iso: "AT", name: "Austria"}
+  "Sweden": {iso: "SE", name: "Sweden"}
+  "Argentina": {iso: "AR", name: "Argentina"}
+  "Switzerland": {iso: "CH", name: "Switzerland"}
+  "India": {iso: "IN", name: "India"}
+  "Greece": {iso: "GR", name: "Greece"}
+  "Bulgaria": {iso: "BG", name: "Bulgaria"}
+  "Romania": {iso: "RO", name: "Romania"}
+  "Thailand": {iso: "TH", name: "Thailand"}
+  "South Africa": {iso: "ZA", name: "South Africa"}
+  "Ukraine": {iso: "UA", name: "Ukraine"}
+  "Puerto Rico": {iso: "PR", name: "Puerto Rico"}
+  "New Zealand": {iso: "NZ", name: "New Zealand"}
+  "Portugal": {iso: "PT", name: "Portugal"}
+  "Singapore": {iso: "SG", name: "Singapore"}
+  "Finland": {iso: "FI", name: "Finland"}
+  "Norway": {iso: "NO", name: "Norway"}
+  "Hong Kong": {iso: "HK", name: "Hong Kong"}
+  "Slovakia": {iso: "SK", name: "Slovakia"}
+  "Chile": {iso: "CL", name: "Chile"}
+  "Pakistan": {iso: "PK", name: "Pakistan"}
+  "Malaysia": {iso: "MY", name: "Malaysia"}
+  "Serbia": {iso: "RS", name: "Serbia"}
+  "Colombia": {iso: "CO", name: "Colombia"}
+  "Ireland": {iso: "IE", name: "Ireland"}
+  "Croatia": {iso: "HR", name: "Croatia"}
+  "Lithuania": {iso: "LT", name: "Lithuania"}
+  "Georgia": {iso: "GE", name: "Georgia"}
+  "Philippines": {iso: "PH", name: "Philippines"}
+  "Estonia": {iso: "EE", name: "Estonia"}
+  "Peru": {iso: "PE", name: "Peru"}
+  "Latvia": {iso: "LV", name: "Latvia"}
+  "Indonesia": {iso: "ID", name: "Indonesia"}
+  "Vietnam": {iso: "VN", name: "Vietnam"}
+  "Iran": {iso: "IR", name: "Iran"}
+  "Saudi Arabia": {iso: "SA", name: "Saudi Arabia"}
+  "Slovenia": {iso: "SI", name: "Slovenia"}
+  "Lebanon": {iso: "LB", name: "Lebanon"}
+  "Bangladesh": {iso: "BD", name: "Bangladesh"}
+  "Moldova": {iso: "MD", name: "Moldova"}
+  "Uganda": {iso: "UG", name: "Uganda"}
+  "Kenya": {iso: "KE", name: "Kenya"}
+  "Tunisia": {iso: "TN", name: "Tunisia"}
+  "Belarus": {iso: "BY", name: "Belarus"}
+  "Jordan": {iso: "JO", name: "Jordan"}
+  "Guatemala": {iso: "GT", name: "Guatemala"}
+  "Panama": {iso: "PA", name: "Panama"}
+  "Bosnia and Herzegovina": {iso: "BA", name: "Bosnia and Herzegovina"}
+  "Iraq": {iso: "IQ", name: "Iraq"}
+  "Nigeria": {iso: "NG", name: "Nigeria"}
+  "Tanzania": {iso: "TZ", name: "Tanzania"}
+  "United Arab Emirates": {iso: "AE", name: "United Arab Emirates"}
+  "Dominican Republic": {iso: "DO", name: "Dominican Republic"}
+  "Malawi": {iso: "MW", name: "Malawi"}
+  "Nepal": {iso: "NP", name: "Nepal"}
+  "North Macedonia": {iso: "MK", name: "North Macedonia"}
+  "Burkina Faso": {iso: "BF", name: "Burkina Faso"}
+  "Kazakhstan": {iso: "KZ", name: "Kazakhstan"}
+  "Zimbabwe": {iso: "ZW", name: "Zimbabwe"}
+  "Mali": {iso: "ML", name: "Mali"}
+  "Qatar": {iso: "QA", name: "Qatar"}
+  "Syria": {iso: "SY", name: "Syria"}
+  "Iceland": {iso: "IS", name: "Iceland"}
+  "Costa Rica": {iso: "CR", name: "Costa Rica"}
+  "Zambia": {iso: "ZM", name: "Zambia"}
+  "Honduras": {iso: "HN", name: "Honduras"}
+  "Democratic Republic of the Congo": {iso: "CD", name: "Democratic Republic of the Congo"}
+  "Ghana": {iso: "GH", name: "Ghana"}
+  "Oman": {iso: "OM", name: "Oman"}
+  "Armenia": {iso: "AM", name: "Armenia"}
+  "Ethiopia": {iso: "ET", name: "Ethiopia"}
+  "Kuwait": {iso: "KW", name: "Kuwait"}
+  "Mozambique": {iso: "MZ", name: "Mozambique"}
+  "Côte d’Ivoire": {iso: "CI", name: "Côte d'Ivoire"}
+  "Algeria": {iso: "DZ", name: "Algeria"}
+  "Botswana": {iso: "BW", name: "Botswana"}
+  "Senegal": {iso: "SN", name: "Senegal"}
+  "Cyprus": {iso: "CY", name: "Cyprus"}
+  "Cameroon": {iso: "CM", name: "Cameroon"}
+  "Sri Lanka": {iso: "LK", name: "Sri Lanka"}
+  "Gabon": {iso: "GA", name: "Gabon"}
+  "The Gambia": {iso: "GM", name: "The Gambia"}
+  "Rwanda": {iso: "RW", name: "Rwanda"}
+  "Morocco": {iso: "MA", name: "Morocco"}
+  "Ecuador": {iso: "EC", name: "Ecuador"}
+  "Luxembourg": {iso: "LU", name: "Luxembourg"}
+  "Venezuela": {iso: "VE", name: "Venezuela"}
+  "El Salvador": {iso: "SV", name: "El Salvador"}
+  "Cambodia": {iso: "KH", name: "Cambodia"}
+  "Uzbekistan": {iso: "UZ", name: "Uzbekistan"}
+  "Kyrgyzstan": {iso: "KG", name: "Kyrgyzstan"}
+  "Mongolia": {iso: "MN", name: "Mongolia"}
+  "Haiti": {iso: "HT", name: "Haiti"}
+  "Mauritius": {iso: "MU", name: "Mauritius"}
+  "Jamaica": {iso: "JM", name: "Jamaica"}
+  "Papua New Guinea": {iso: "PG", name: "Papua New Guinea"}
+  "Martinique": {iso: "MQ", name: "Martinique"}
+  "Guinea-Bissau": {iso: "GW", name: "Guinea-Bissau"}
+  "Guinea": {iso: "GN", name: "Guinea"}
+  "Laos": {iso: "LA", name: "Laos"}
+  "Paraguay": {iso: "PY", name: "Paraguay"}
+  "Uruguay": {iso: "UY", name: "Uruguay"}
+  "Bolivia": {iso: "BO", name: "Bolivia"}
+  "Monaco": {iso: "MC", name: "Monaco"}
+  "Sierra Leone": {iso: "SL", name: "Sierra Leone"}
+  "Sudan": {iso: "SD", name: "Sudan"}
+  "Benin": {iso: "BJ", name: "Benin"}
+  "Niger": {iso: "NE", name: "Niger"}
+  "Albania": {iso: "AL", name: "Albania"}
+  "Reunion": {iso: "RE", name: "Réunion"}
+  "Guam": {iso: "GU", name: "Guam"}
+  "Bahrain": {iso: "BH", name: "Bahrain"}
+  "Yemen": {iso: "YE", name: "Yemen"}
+  "Belize": {iso: "BZ", name: "Belize"}
+  "Montenegro": {iso: "ME", name: "Montenegro"}
+  "Burma": {iso: "MM", name: "Myanmar"}
+  "Palestinian Territories": {iso: "PS", name: "Palestine"}
+  "Trinidad and Tobago": {iso: "TT", name: "Trinidad and Tobago"}
+  "Madagascar": {iso: "MG", name: "Madagascar"}
+  "Republic of the Congo": {iso: "CG", name: "Republic of the Congo"}
+  "Liberia": {iso: "LR", name: "Liberia"}
+  "Eswatini": {iso: "SZ", name: "Eswatini"}
+  "Antigua and Barbuda": {iso: "AG", name: "Antigua and Barbuda"}
+  "The Bahamas": {iso: "BS", name: "The Bahamas"}
+  "Guadeloupe": {iso: "GP", name: "Guadeloupe"}
+  "Nicaragua": {iso: "NI", name: "Nicaragua"}
+  "Azerbaijan": {iso: "AZ", name: "Azerbaijan"}
+  "Afghanistan": {iso: "AF", name: "Afghanistan"}
+  "Cuba": {iso: "CU", name: "Cuba"}
+  "Angola": {iso: "AO", name: "Angola"}
+  "French Guiana": {iso: "GF", name: "French Guiana"}
+  "Kosovo": {iso: "XK", name: "Kosovo"}
+  "Macau": {iso: "MO", name: "Macau"}
+  "Serbia and Montenegro": {iso: null, name: "Serbia and Montenegro"}
+  "Lesotho": {iso: "LS", name: "Lesotho"}
+  "Central African Republic": {iso: "CF", name: "Central African Republic"}
+  "Fiji": {iso: "FJ", name: "Fiji"}
+  "Comoros": {iso: "KM", name: "Comoros"}
+  "Equatorial Guinea": {iso: "GQ", name: "Equatorial Guinea"}
+  "Libya": {iso: "LY", name: "Libya"}
+  "Solomon Islands": {iso: "SB", name: "Solomon Islands"}
+  "South Sudan": {iso: "SS", name: "South Sudan"}
+  "Togo": {iso: "TG", name: "Togo"}
+  "New Caledonia": {iso: "NC", name: "New Caledonia"}
+  "Barbados": {iso: "BB", name: "Barbados"}
+  "Djibouti": {iso: "DJ", name: "Djibouti"}
+  "American Samoa": {iso: "AS", name: "American Samoa"}
+  "Brunei": {iso: "BN", name: "Brunei"}
+  "Chad": {iso: "TD", name: "Chad"}
+  "Faroe Islands": {iso: "FO", name: "Faroe Islands"}
+  "United States Minor Outlying Islands": {iso: "UM", name: "US Minor Outlying Islands"}
+  "Namibia": {iso: "NA", name: "Namibia"}
+  "Mayotte": {iso: "YT", name: "Mayotte"}
+  "Saint Kitts and Nevis": {iso: "KN", name: "Saint Kitts and Nevis"}
+  "Bhutan": {iso: "BT", name: "Bhutan"}
+  "Virgin Islands": {iso: "VI", name: "US Virgin Islands"}
+  "Saint Lucia": {iso: "LC", name: "Saint Lucia"}
+  "San Marino": {iso: "SM", name: "San Marino"}
+  "Timor-Leste": {iso: "TL", name: "Timor-Leste"}
+  "Micronesia": {iso: "FM", name: "Micronesia"}
+  "Greenland": {iso: "GL", name: "Greenland"}
+  "North Korea": {iso: "KP", name: "North Korea"}
+  "Northern Mariana Islands": {iso: "MP", name: "Northern Mariana Islands"}
+  "Andorra": {iso: "AD", name: "Andorra"}
+  "Burundi": {iso: "BI", name: "Burundi"}
+  "Vanuatu": {iso: "VU", name: "Vanuatu"}
+  "Malta": {iso: "MT", name: "Malta"}
+  "Jersey": {iso: "JE", name: "Jersey"}
+  "Suriname": {iso: "SR", name: "Suriname"}
+  "Montserrat": {iso: "MS", name: "Montserrat"}
+  "French Polynesia": {iso: "PF", name: "French Polynesia"}
+  "Cayman Islands": {iso: "KY", name: "Cayman Islands"}
+  "Somalia": {iso: "SO", name: "Somalia"}
+  "Netherlands Antilles": {iso: null, name: "Netherlands Antilles"}
+  "Grenada": {iso: "GD", name: "Grenada"}
+  "Christmas Island": {iso: "CX", name: "Christmas Island"}
+# Coded countries with no shape at 1:110m: in the table, not on the map.
+too_small: [AD, AG, AS, BB, BH, CX, FM, FO, GD, GF, GP, GU, HK, JE, KM, KN, KY, LC, MC, MO, MP, MQ, MS, MT, MU, PF, RE, SG, SM, UM, VI, YT]

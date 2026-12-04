@@ -16,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 # Excluded from the monthly run on purpose; refresh.py's docstring says why for each.
 EXCLUDED_INGEST = {"mesh", "news", "test_sources", "platform_sources", "patents", "archive"}
 # No step of their own: helpers the layers import, not stages.
-EXCLUDED_TRANSFORM = {"sponsors", "news_review", "source_pages"}
+# sponsors and geography are helpers transform.panel calls, not steps of their own
+EXCLUDED_TRANSFORM = {"sponsors", "geography", "news_review", "source_pages"}
 
 
 def test_every_step_points_at_something_that_exists():
@@ -94,7 +95,10 @@ def test_the_stored_headlines_are_tracked_in_git_not_carried():
 # Written into data/cache by a fetch, but rebuilt by transform.classify, which runs before anything
 # reads them: carrying them would only ship a stale copy.
 REBUILT_BY_A_BUILD_STEP = {"interventions.parquet": "transform.classify",
-                           "trials.parquet": "transform.classify"}
+                           "trials.parquet": "transform.classify",
+                           # ingest.chembl_targets rebuilds it from the FDA files first to know which ingredients
+                           # to look up; the approvals step rebuilds it again before anything reads it
+                           "approvals.parquet": "transform.approvals"}
 
 
 def test_every_cache_a_fetch_writes_is_carried_or_rebuilt():

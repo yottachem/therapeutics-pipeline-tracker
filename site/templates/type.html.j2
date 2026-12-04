@@ -29,21 +29,25 @@
     {% if s.split %}<br><span class="muted">{% for m in s.members %}{{ m.name }} ({{ m.trials }}){{ "; " if not loop.last }}{% endfor %}</span>{% endif %}</td><td class="n">{{ s.trials }}</td></tr>{% endfor %}
   </tbody></table></div>
   {% endif %}
+  {% if where %}
+  <h3>Where these trials run, 2021-25</h3>
+  <p class="sub">Of {{ where.listed | fmt }} industry trials started 2021-25 that list a site: {% for n, s in where.top %}{{ n }} {{ s | fmt("pct") }}{{ ", " if not loop.last }}{% endfor %}. A trial counts in every country where it lists a site. <a href="geography.html#{{ t.id }}">Map by country and US state</a>.</p>
+  {% endif %}
 </details>
 
 <details class="layer" open id="approvals">
   <summary><h2>FDA approvals</h2><span class="what">{{ t.approvals.count }} novel approval{{ "s" if t.approvals.count != 1 }} since 2010</span></summary>
-  <p class="sub">Novel approvals: new molecular entity NDAs (Drugs@FDA) and original biologics licenses (Purple Book), CDER and CBER, typed by this tracker's classifier and checked by hand. Biosimilars and new formulations are not counted.</p>
+  <p class="sub">Novel approvals: new molecular entity NDAs (Drugs@FDA) and original biologics licenses (Purple Book), CDER and CBER, typed by this tracker's classifier and checked by hand. Biosimilars and new formulations are not counted. Target: the molecular target in ChEMBL's curated mechanism for the drug (gene symbol; hover for the mechanism, click for the ChEMBL record), found for {{ t.approvals.targets_found }} of {{ t.approvals.count }} (<a href="methods.html#targets">how</a>).</p>
   {% if ap_chart %}
   <div class="cw">{{ ap_chart | safe }}</div>
   {% set shown = t.approvals.list[:10] %}
-  <div class="tw"><table><thead><tr><th>Product</th><th>Ingredient</th><th>Sponsor</th><th class="n">Year</th><th>Application</th></tr></thead><tbody>
-  {% for a in shown %}<tr><td>{{ a.brand }}</td><td>{{ a.ingredient }}</td><td>{{ a.sponsor }}</td><td class="n">{{ a.year }}</td><td class="n">{{ a.appl }}</td></tr>{% endfor %}
+  <div class="tw"><table><thead><tr><th>Product</th><th>Ingredient</th><th>Target</th><th>Sponsor</th><th class="n">Year</th><th>Application</th></tr></thead><tbody>
+  {% for a in shown %}<tr><td>{{ a.brand }}</td><td>{{ a.ingredient }}</td><td class="tg">{% if a.target %}<a href="{{ a.target.url }}" title="{{ a.target.moa }} (ChEMBL)">{{ a.target.short }}</a>{% else %}<span class="muted">–</span>{% endif %}</td><td>{{ a.sponsor }}</td><td class="n">{{ a.year }}</td><td class="n">{{ a.appl }}</td></tr>{% endfor %}
   </tbody></table></div>
   {% if t.approvals.list | length > 10 %}
   <details><summary>All {{ t.approvals.count }} approvals</summary>
-  <div class="tw"><table><thead><tr><th>Product</th><th>Ingredient</th><th>Sponsor</th><th class="n">Year</th><th>Application</th></tr></thead><tbody>
-  {% for a in t.approvals.list[10:] %}<tr><td>{{ a.brand }}</td><td>{{ a.ingredient }}</td><td>{{ a.sponsor }}</td><td class="n">{{ a.year }}</td><td class="n">{{ a.appl }}</td></tr>{% endfor %}
+  <div class="tw"><table><thead><tr><th>Product</th><th>Ingredient</th><th>Target</th><th>Sponsor</th><th class="n">Year</th><th>Application</th></tr></thead><tbody>
+  {% for a in t.approvals.list[10:] %}<tr><td>{{ a.brand }}</td><td>{{ a.ingredient }}</td><td class="tg">{% if a.target %}<a href="{{ a.target.url }}" title="{{ a.target.moa }} (ChEMBL)">{{ a.target.short }}</a>{% else %}<span class="muted">–</span>{% endif %}</td><td>{{ a.sponsor }}</td><td class="n">{{ a.year }}</td><td class="n">{{ a.appl }}</td></tr>{% endfor %}
   </tbody></table></div></details>
   {% endif %}
   {% else %}

@@ -52,7 +52,7 @@ SKIP_DIRS = {"mesh", "patents"}
 DATED_DIRS = {"ctgov", "fda", "news", "openalex", "reporter"}
 # The stored headlines are not here: they moved to data/review/news_items.csv, tracked in git beside
 # the queue that points at them, so any clone can rebuild the news layer from the repo alone.
-STATE = ["data/cache/chembl_codes.json", "data/cache/mesh_index.json",
+STATE = ["data/cache/chembl_codes.json", "data/cache/chembl_targets.json", "data/cache/mesh_index.json",
          "data/cache/reporter_progress.json", "data/cache/openalex_counts.json",
          # A fetch's only copy: ingest.cdx and ingest.ctgov_biomarkers parse into data/cache, and
          # transform.cdx and transform.biomarker_trials read it from there.
