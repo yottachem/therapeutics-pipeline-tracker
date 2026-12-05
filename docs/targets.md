@@ -37,7 +37,6 @@ yearly. ChEMBL answers some requests with 500s (names with commas always, others
 that fails five tries is left out and asked again next run; the step fails only when most lookups fail.
 A full first run takes about 40 minutes at six workers.
 
-## Not built
+## Related
 
-Company market cap / private funding hover: probed 2026-12-04 (exact SEC match for 22% of sponsor groups before
-alias mapping), awaiting Josh's go.
+Company market value / private funding figures: built 2026-12-04, see `docs/companies.md`.

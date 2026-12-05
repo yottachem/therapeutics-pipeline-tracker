@@ -28,7 +28,7 @@ import pandas as pd
 import yaml
 
 from precision.score import LOW
-from transform import geography, sponsors
+from transform import companies, geography, sponsors
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data" / "cache"
@@ -149,6 +149,7 @@ def snapshot_dates():
             "drugsatfda": stem("fda", "drugsatfda-*.zip"), "purplebook": stem("fda", "purplebook-*.csv"),
             "cdx": stem("cdx", "fda-cdx-list-*.html"),
             "reporter": (lambda fs: fs[-1].stem if fs else None)(sorted((ROOT / "data" / "raw" / "reporter").glob("*.jsonl"))),
+            "companies": stem("companies", "companies-*.json"),
             "news": (lambda fs: fs[-1].stem if fs else None)(sorted((ROOT / "data" / "raw" / "news").glob("*.jsonl")))}
 
 
@@ -286,6 +287,7 @@ def build():
     news_by_type, news_items = news_layer()
     plat = pd.read_csv(CACHE / "cdx_platforms.csv", dtype=str).set_index("base_app")
     targets = target_index()
+    co = companies.build(companies.registry())
 
     out_types = {}
     for k, v in types.items():
@@ -295,6 +297,8 @@ def build():
         rec = d[d.year.isin(RECENT)]
         sp = rec.groupby("sponsor").nct.nunique().sort_values(ascending=False)
         block["sponsors"] = sponsor_rows(sp, sponsor_idx)
+        for r in block["sponsors"]:
+            r["company"] = co.get(r["label"])
         block["sponsor_count"] = int(sp.size)
         block["sponsor_groups"] = len({sponsors.group(n, sponsor_idx)[0] for n in sp.index})
         block["all_sponsors_recent"] = int(tr[tr.drug_type.map(lambda x: k in x) & tr.year.isin(RECENT)].nct.nunique())

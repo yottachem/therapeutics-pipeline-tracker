@@ -49,7 +49,7 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "yottachem/therapeutics-pipeline-trac
 # (evaluated and not used on any page).
 SKIP_DIRS = {"mesh", "patents"}
 # Folders where each run writes a dated file and only the newest is needed.
-DATED_DIRS = {"ctgov", "fda", "news", "openalex", "reporter"}
+DATED_DIRS = {"companies", "ctgov", "fda", "news", "openalex", "reporter"}
 # The stored headlines are not here: they moved to data/review/news_items.csv, tracked in git beside
 # the queue that points at them, so any clone can rebuild the news layer from the repo alone.
 STATE = ["data/cache/chembl_codes.json", "data/cache/chembl_targets.json", "data/cache/mesh_index.json",

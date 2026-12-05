@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED_INGEST = {"mesh", "news", "test_sources", "platform_sources", "patents", "archive"}
 # No step of their own: helpers the layers import, not stages.
 # sponsors and geography are helpers transform.panel calls, not steps of their own
-EXCLUDED_TRANSFORM = {"sponsors", "geography", "news_review", "source_pages"}
+EXCLUDED_TRANSFORM = {"companies", "sponsors", "geography", "news_review", "source_pages"}
 
 
 def test_every_step_points_at_something_that_exists():

@@ -57,6 +57,7 @@ STEPS = [
     ("sites",          FETCH, ["-m", "ingest.ctgov_sites"]),
     ("literature",     FETCH, ["-m", "ingest.literature"]),
     ("funding",        FETCH, ["-m", "ingest.funding"]),
+    ("companies",      FETCH, ["-m", "ingest.companies"]),
     ("approvals",      BUILD, ["-m", "transform.approvals"]),
     ("cdx_layer",      BUILD, ["-m", "transform.cdx"]),
     ("biomarkers",     BUILD, ["-m", "transform.biomarker_trials"]),

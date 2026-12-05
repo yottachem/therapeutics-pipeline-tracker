@@ -92,6 +92,7 @@ jobs:
       - name: Refresh and rebuild
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}  # SEC asks for a contact in the User-Agent (ingest.companies)
           SKIP: ${{ inputs.skip }}
           RELEASE: ${{ vars.PAGES_LIVE == 'true' && '--release' || '' }}
         run: |

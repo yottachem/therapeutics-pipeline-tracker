@@ -36,6 +36,16 @@
 {% endfor %}
 </tbody></table></div>
 
+<h2 id="companies">Company figures</h2>
+<div class="prose"><ul>
+  <li><b>What it is:</b> a small gray figure after a lead sponsor's name, with its sources on hover. It describes the company, not the drug type: a large company's value comes from all of its business.</li>
+  <li><b>Listed companies:</b> market value, each share class's count times its last close on its home exchange, converted to US dollars at the same day's rate. Share counts come from the cover page of the company's latest SEC 10-K, 10-Q or 20-F, or, for a company that does not file with the SEC, from its own annual report or exchange filing, quoted with the page cited. No figure when the price is more than a month old (a suspended or delisted stock) or the share count is more than 15 months old.</li>
+  <li><b>Part of another company:</b> the parent's market value, labeled with the parent's name (RayzeBio shows Bristol-Myers Squibb's). Shown only where a cited source states the ownership: an acquirer's completion notice or a subsidiary list in its annual report. Without one, nothing is shown.</li>
+  <li><b>US private companies:</b> the amount sold in the company's latest SEC Form D offering, with the year filed. Form D is the notice a US company files when it raises money privately; it gives amounts, not round names (Series A, B), and some companies never file one. Offerings are not added together, because a company often files again for a round already counted. A company counts only when the filer's name and city match the sponsor.</li>
+  <li><b>Everything else:</b> "private" for companies with no public filing that states an amount (most non-US private companies), "state-owned" for state enterprises, and nothing where the company could not be identified with a source.</li>
+  <li><b>Sources:</b> <a href="https://www.sec.gov/edgar/sec-api-documentation">SEC EDGAR</a> (share counts, Form D), Yahoo Finance daily closes and exchange rates (an unofficial feed, not an official exchange record), and company reports as cited on hover. Read monthly.</li>
+</ul></div>
+
 <h2 id="geography">Geography</h2>
 <div class="prose">
 <ul>

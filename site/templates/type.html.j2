@@ -23,9 +23,9 @@
   <div class="cw">{{ phase_chart | safe }}</div>
   {% if tr.sponsors %}
   <h3>Most active lead sponsors, 2021-25</h3>
-  <p class="sub">Industry trials started 2021-25 by the sponsor behind them, with the names as registered on ClinicalTrials.gov underneath. Subsidiaries count toward the parent where the registered name says so or a cited source does (<a href="methods.html#sponsors">how names are grouped</a>). {{ tr.sponsor_count | fmt }} registered sponsors, {{ tr.sponsor_groups | fmt }} after grouping.</p>
+  <p class="sub">Industry trials started 2021-25 by the sponsor behind them, with the names as registered on ClinicalTrials.gov underneath. Subsidiaries count toward the parent where the registered name says so or a cited source does (<a href="methods.html#sponsors">how names are grouped</a>). {{ tr.sponsor_count | fmt }} registered sponsors, {{ tr.sponsor_groups | fmt }} after grouping. Gray figure after a name: market value for a listed company (or its listed parent, named), the latest SEC Form D amount for a US private one; hover for sources (<a href="methods.html#companies">how</a>).</p>
   <div class="tw"><table><thead><tr><th>Lead sponsor</th><th class="n">Trials</th></tr></thead><tbody>
-  {% for s in tr.sponsors %}<tr><td>{{ s.label }}
+  {% for s in tr.sponsors %}<tr><td>{{ s.label }}{% if s.company %} <span class="muted co" title="{{ s.company.title }}">{{ s.company.short }}</span>{% endif %}
     {% if s.split %}<br><span class="muted">{% for m in s.members %}{{ m.name }} ({{ m.trials }}){{ "; " if not loop.last }}{% endfor %}</span>{% endif %}</td><td class="n">{{ s.trials }}</td></tr>{% endfor %}
   </tbody></table></div>
   {% endif %}

@@ -106,6 +106,7 @@ td.cited { max-width: 26em; font-size: 13px; } td.wide { min-width: 22em; }
 .flag.sr { padding: 2px 5px; vertical-align: 1px; }
 .q { font-size: 13px; color: var(--muted); border-left: 2px solid var(--line); padding: 2px 0 2px 10px; margin: 4px 0; max-width: 80ch; }
 td .src { margin-left: 4px; } .muted { color: var(--muted); }
+.co { font-size: .85em; white-space: nowrap; margin-left: 4px; text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; }
 th.n abbr, td abbr { text-decoration: none; cursor: help; }
 td.tg { font: 12.5px var(--font-data); white-space: nowrap; } td.tg a { text-decoration: none; border-bottom: 1px dotted var(--s1); }
 /* Maps: a five-step indigo ramp (validated: monotone lightness, visible step gaps, lightest step 2:1 against the
@@ -145,7 +146,7 @@ td.tg { font: 12.5px var(--font-data); white-space: nowrap; } td.tg a { text-dec
 {% block body %}{% endblock %}
 </main>
 <footer class="foot"><div class="foot-in">
-  <span>Snapshots: ClinicalTrials.gov {{ meta.snapshots.ctgov }} (eligibility text {{ meta.snapshots.eligibility }}, site lists {{ meta.snapshots.sites }}), Drugs@FDA {{ meta.snapshots.drugsatfda }}, Purple Book {{ meta.snapshots.purplebook }}, FDA companion diagnostics list {{ meta.snapshots.cdx }}, OpenAlex {{ meta.snapshots.openalex }}. Built {{ meta.built }}.</span>
+  <span>Snapshots: ClinicalTrials.gov {{ meta.snapshots.ctgov }} (eligibility text {{ meta.snapshots.eligibility }}, site lists {{ meta.snapshots.sites }}), Drugs@FDA {{ meta.snapshots.drugsatfda }}, Purple Book {{ meta.snapshots.purplebook }}, FDA companion diagnostics list {{ meta.snapshots.cdx }}, OpenAlex {{ meta.snapshots.openalex }}{% if meta.snapshots.companies %}, company figures {{ meta.snapshots.companies }}{% endif %}. Built {{ meta.built }}.</span>
   <span>A personal project by Joshua Ritchey; views are his own. Data only: no commentary.</span>
 </div></footer>
 <script>

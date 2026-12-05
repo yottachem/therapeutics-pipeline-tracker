@@ -1,0 +1,313 @@
+# Companies behind the lead-sponsor groups the site shows, and how each gets its figure.
+#
+# status:
+#   listed   - yahoo: home listing(s), ';' between share classes priced separately; sec: SEC ticker
+#              (shares from SEC filings) or shares: cited from an annual report (value, as_of, source, quote)
+#   part_of  - shows parent's figure, labeled as the parent; needs source and a verbatim quote
+#   private_us - US private company: SEC Form D amounts once cik is confirmed (name and city)
+#   private / state / defunct / none - no figure (non-US private, state-owned, wound down, not a company)
+#   check    - not yet established; shows nothing
+# shown: false marks a parent that is not itself a sponsor group on any page.
+# Josh, 2026-12-04: cite annual reports for non-SEC listed companies; parent's figure labeled as parent;
+# muted suffix after the sponsor name, detail on hover.
+
+companies:
+  'AstraZeneca': {status: listed, yahoo: 'AZN.L', sec: AZN}
+  'Merck Sharp & Dohme': {status: part_of, parent: 'Merck & Co.', source: 'https://www.merck.com/terms-of-use/', quote: 'This website is maintained by Merck Sharp & Dohme LLC, a subsidiary of Merck & Co., Inc., Rahway, New Jersey, USA'}
+  'Pfizer': {status: listed, yahoo: 'PFE', sec: PFE}
+  'Novartis Pharmaceuticals': {status: listed, yahoo: 'NOVN.SW', sec: NVS}
+  'Eli Lilly': {status: listed, yahoo: 'LLY', sec: LLY}
+  'AbbVie': {status: listed, yahoo: 'ABBV', sec: ABBV}
+  'Bristol-Myers Squibb': {status: listed, yahoo: 'BMY', sec: BMY}
+  'Roche':
+    {status: listed, yahoo: 'RO.SW;ROP.SW',
+     shares: [{listing: 'RO.SW', value: 106691000, as_of: 2026-03-11, basis: outstanding, source: 'https://www.roche.com/investors/faq_investors.htm', quote: 'As of 11 March 2026, Roche''s share capital amounted to CHF 106,691 and was divided into 106,691,000'}, {listing: 'ROP.SW', value: 702562700, as_of: 2026-03-11, basis: outstanding, source: 'https://www.roche.com/investors/faq_investors.htm', quote: 'Roche''s participation capital issued amounted to CHF 702,562.70 and was divided into 702,562,700'}]}
+  'Sanofi': {status: listed, yahoo: 'SAN.PA', sec: SNY}
+  'Hengrui': {status: listed, yahoo: '600276.SS;1276.HK', shares: [{listing: '600276.SS', value: 6377262388, as_of: 2026-11-30, basis: outstanding, source: 'https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120101806.pdf', quote: 'Balance at close of the month 6,377,262,388 1,739,886 6,379,002,274'}, {listing: '1276.HK', value: 258197600, as_of: 2026-11-30, basis: outstanding, source: 'https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120101806.pdf', quote: 'Balance at close of the month 258,197,600 0 258,197,600'}]}
+  'Janssen': {status: part_of, parent: 'Johnson & Johnson', source: 'https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/ex21-subsidiariesxform10xk.htm', quote: 'Janssen Research & Development, LLC | New Jersey'}
+  'Amgen': {status: listed, yahoo: 'AMGN', sec: AMGN}
+  'Novo Nordisk': {status: listed, yahoo: 'NOVO-B.CO', sec: NVO}
+  'ModernaTX': {status: part_of, parent: 'Moderna', source: 'https://www.sec.gov/Archives/edgar/data/1682852/000168285226000033/exhibit211subsidiaries1231.htm', quote: 'ModernaTX, Inc. | Delaware'}
+  'GlaxoSmithKline': {status: listed, yahoo: 'GSK.L', sec: GSK}
+  'Sinovac': {status: check, note: 'Nasdaq SVA; trading resumption not established'}
+  'Akeso':
+    {status: listed, yahoo: '9926.HK',
+     shares: [{listing: '9926.HK', value: 921143176, as_of: 2026-01-31, basis: outstanding, source: 'https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020501400.pdf', quote: 'Balance at close of the month 921,143,176 0 921,143,176'}]}
+  'Sichuan Baili Pharmaceutical': {status: part_of, parent: 'Sichuan Biokin Pharmaceutical', source: 'https://pdf.dfcfw.com/pdf/H2_AN202604271821633812_1.pdf', quote: '四川百利药业有限责任公司 | 全资子公司 | 上市公司持股 100%'}
+  'RemeGen': {status: listed, yahoo: '688331.SS;9995.HK', shares: [{listing: '688331.SS', value: 355484341, as_of: 2026-11-30, basis: outstanding, source: 'https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120400863.pdf', quote: 'Balance at close of the month 355,484,341 583,903 356,068,244'}, {listing: '9995.HK', value: 208581239, as_of: 2026-11-30, basis: outstanding, source: 'https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120400863.pdf', quote: 'Balance at close of the month 208,581,239 0 208,581,239'}]}
+  'Chongqing Precision Biotech': {status: private}
+  'BioNTech': {status: listed, yahoo: 'BNTX', sec: BNTX}
+  'argenx': {status: listed, yahoo: 'ARGX.BR', sec: ARGX}
+  'Gilead': {status: listed, yahoo: 'GILD', sec: GILD}
+  'Sinocelltech': {status: listed, yahoo: '688520.SS', shares: [{listing: '688520.SS', value: 470335714, as_of: 2026-04-08, basis: issued, source: 'https://pdf.dfcfw.com/pdf/H2_AN202604091821098654_1.pdf', quote: '占公司总股本470,335,714股（发行完成后）的5.32%'}]}
+  'Regeneron Pharmaceuticals': {status: listed, yahoo: 'REGN', sec: REGN}
+  'Anhui Zhifei Longcom Biologic Pharmacy': {status: part_of, parent: 'Chongqing Zhifei Biological Products', source: 'https://szse.io/releases/300122-chongqing-zhifei-biological-products-co-ltd/1225256371-announcement-on-the-approval-of-clinical-trial-for', quote: 'its wholly-owned subsidiary Anhui Zhifei Longcom Biopharmaceutical Co., Ltd.'}
+  'Boehringer Ingelheim': {status: private}
+  'Takeda': {status: listed, yahoo: '4502.T', sec: TAK}
+  'Daiichi Sankyo':
+    {status: listed, yahoo: '4568.T',
+     shares: [{listing: '4568.T', value: 1862893329, as_of: 2026-09-30, basis: issued, source: 'https://www.daiichisankyo.com/investors/shareholders/', quote: 'Number of shares issued 1,862,893,329'}]}
+  'Ionis Pharmaceuticals': {status: listed, yahoo: 'IONS', sec: IONS}
+  'Innovent': {status: listed, yahoo: '1801.HK', shares: [{listing: '1801.HK', value: 1747871819, as_of: 2026-10-31, basis: outstanding, source: 'https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1105/2026110502128.pdf', quote: 'Balance at close of the month 1,747,871,819 0 1,747,871,819'}]}
+  'Genmab': {status: listed, yahoo: 'GMAB.CO', sec: GMAB}
+  'ImmunityBio': {status: listed, yahoo: 'IBRX', sec: IBRX}
+  'Chia Tai Tianqing': {status: part_of, parent: 'Sino Biopharmaceutical', owned: '60%', source: 'https://www.en.sbpgroup.com/userfiles/files/E26024364-Sino%20Bio-AR25.pdf', quote: '60% Chia Tai Tianqing Pharmaceutical Group Co., Ltd. (PRC) R&D, Manufacture & Sale'}
+  'Beijing Immunochina Medical Science & Technology': {status: private}
+  'Bioray Laboratories': {status: private}
+  'Shanghai Juncell Therapeutics': {status: private, note: 'HKEX application pending, not listed as of 2026-12'}
+  'Hebei Senlang Biotechnology': {status: private}
+  'China National Biotec Group Company': {status: state}
+  'Changchun GeneScience Pharmaceutical': {status: part_of, parent: 'Changchun High-Tech Industry', source: 'https://static.cninfo.com.cn/finalpage/2026-08-21/1225484232.PDF', quote: '子公司金赛药业已构建涵盖治疗性生物制剂及化学药品的全面CMC及产业化能力'}
+  'PersonGen BioTherapeutics (Suzhou)': {status: private}
+  'Ferring Pharmaceuticals': {status: private}
+  'Shanghai Henlius Biotech': {status: listed, yahoo: '2696.HK', shares: [{listing: '2696.HK', value: 347877272, as_of: 2026-11-30, basis: outstanding, source: 'https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120400929.pdf', quote: 'Closing balance 347,877,272 0 347,877,272', note: 'listed H shares only; 197,420,456 unlisted shares not priced'}]}
+  'Beijing Zhifei Lvzhu Biopharmaceutical': {status: part_of, parent: 'Chongqing Zhifei Biological Products', source: 'https://filingreader.com/news-wire/shenzhen/2025-11-26/zhifei-biological-subsidiary-secures-us-patent-for-rsv-vaccine-technology', quote: 'its wholly-owned subsidiary, Beijing Zhifei Lvzhu Bio-pharmaceutical Co., Ltd.,'}
+  'Zealand Pharma': {status: listed, yahoo: 'ZEAL.CO', shares: [{listing: 'ZEAL.CO', value: 71610005, as_of: 2026-09-30, basis: issued, source: 'https://www.inderes.dk/en/releases/total-number-of-shares-and-voting-rights-in-zealand-pharma-as-of-september-30-2026', quote: 'September 30, 2026 | 71,610,005 | 71,610,005 | 71,610,005'}]}
+  'PT. Prodia Stem Cell Indonesia': {status: private, note: 'Prodia Widyahusada (IDX: PRDA) holds about 30% (press reports)'}
+  'Changchun BCHT Biotechnology Co': {status: listed, yahoo: '688276.SS', shares: [{listing: '688276.SS', value: 413657598, as_of: 2026-06-30, basis: issued, source: 'https://pdf.dfcfw.com/pdf/H2_AN202608201828215161_1.pdf', quote: '实收资本（或股本） 413,657,598.00 413,657,598.00'}]}
+  'Alnylam Pharmaceuticals': {status: listed, yahoo: 'ALNY', sec: ALNY}
+  'Rhythm Pharmaceuticals': {status: listed, yahoo: 'RYTM', sec: RYTM}
+  'Sarepta Therapeutics': {status: listed, yahoo: 'SRPT', sec: SRPT}
+  'AIM Vaccine': {status: listed, yahoo: '6660.HK', shares: [{listing: '6660.HK', value: 507673711, as_of: 2026-11-30, basis: outstanding, source: 'https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120200684.pdf', quote: 'Balance at close of the month 507,673,711 0 507,673,711', note: 'listed H shares only; 718,888,888 unlisted domestic shares not priced'}]}
+  'Biogen': {status: listed, yahoo: 'BIIB', sec: BIIB}
+  'UCB':
+    {status: listed, yahoo: 'UCB.BR',
+     shares: [{listing: 'UCB.BR', value: 194505658, as_of: 2026-12-04, basis: issued, source: 'https://ucb.com/investors/shareholders', quote: '194 505 658 ordinary shares with no nominal value'}]}
+  'Shanghai Yunying Medical Technology': {status: private}
+  'CanSino Biologics':
+    {status: listed, yahoo: '6185.HK;688185.SS',
+     shares: [{listing: '6185.HK', value: 132670900, as_of: 2026-06-30, basis: outstanding, source: 'https://cansinotech.com/uploadfile/2026/07/03/17-06-58/2026070300854.pdf', quote: 'Balance at close of the month 132,670,900 0 132,670,900'}, {listing: '688185.SS', value: 114372901, as_of: 2026-06-30, basis: outstanding, source: 'https://cansinotech.com/uploadfile/2026/07/03/17-06-58/2026070300854.pdf', quote: 'Balance at close of the month 114,372,901 0 114,372,901'}]}
+  'Avidity Biosciences': {status: part_of, parent: 'Novartis Pharmaceuticals', source: 'https://www.novartis.com/news/media-releases/novartis-successfully-completes-acquisition-avidity-biosciences-strengthening-late-stage-neuroscience-pipeline-and-advancing-xrna-strategy', quote: 'Novartis AG (NYSE: NVS) today announced that it has successfully completed its acquisition of Avidity Biosciences, Inc.', since: 2026-02-27}
+  'Arrowhead Pharmaceuticals': {status: listed, yahoo: 'ARWR', sec: ARWR}
+  'Inozyme Pharma': {status: part_of, parent: 'BioMarin Pharmaceutical', source: 'https://www.biomarin.com/?p=9247', quote: 'completed the previously announced agreement to acquire Inozyme Pharma, Inc. (Nasdaq: INZY)', since: 2025-07-01}
+  'CRISPR Therapeutics': {status: listed, yahoo: 'CRSP', sec: CRSP}
+  'GeneCradle': {status: private}
+  'ADARx Pharmaceuticals': {status: listed, yahoo: 'ADRX', sec: ADRX}
+  'Vir Biotechnology': {status: listed, yahoo: 'VIR', sec: VIR}
+  'CSL Behring': {status: part_of, parent: 'CSL', source: 'https://investors.csl.com/annualreport/2026/125/', quote: 'CSL Behring LLC USA 100 % 100 %'}
+  'Ipsen': {status: listed, yahoo: 'IPN.PA', shares: [{listing: 'IPN.PA', value: 83814526, as_of: 2026-10-31, basis: issued, source: 'https://ml-eu.globenewswire.com/Resource/Download/4bbca0f6-4fc7-4125-ada5-c905c927d152', quote: '31 October 2026 83,814,526 Gross total* of voting rights: 132,059,377'}]}
+  'Hangzhou Sciwind Biosciences': {status: private, note: 'HKEX application pending, not listed as of 2026-12'}
+  'VectivBio': {status: part_of, parent: 'Ironwood Pharmaceuticals', source: 'https://www.biospace.com/ironwood-announces-the-completion-of-squeeze-out-merger-with-vectivbio', quote: 'today announced the successful completion of the squeeze-out merger under Swiss law', since: '2023-06'}
+  'Apellis Pharmaceuticals': {status: check, note: 'acquired by Biogen May 2026 per secondary reports; primary release not read'}
+  'Direct Biologics': {status: private_us, cik: 1953704, cik_match: 'Direct Biologics, LLC, Austin, TX'}
+  'AlloVir': {status: listed, yahoo: 'KLRS', sec: KLRS, renamed: 'Kalaris Therapeutics', source: 'https://www.biospace.com/press-releases/kalaris-announces-closing-of-merger-with-allovir', quote: 'its shares are expected to begin trading on The Nasdaq Global Market on March 19, 2025 under the ticker symbol "KLRS."'}
+  'Sorrento Therapeutics': {status: defunct}
+  'Binhui Biopharmaceutical': {status: private}
+  'CNBG-Virogin Biotech (Shanghai)': {status: private}
+  'Wave Life Sciences USA': {status: listed, yahoo: 'WVE', sec: WVE}
+  'ALX Oncology': {status: listed, yahoo: 'ALXO', sec: ALXO}
+  'LIB Therapeutics': {status: private_us}
+  'Altimmune': {status: listed, yahoo: 'ALT', sec: ALT}
+  'BioMarin Pharmaceutical': {status: listed, yahoo: 'BMRN', sec: BMRN}
+  'Iovance Biotherapeutics': {status: listed, yahoo: 'IOVA', sec: IOVA}
+  'Jiangsu Topcel-KH Pharmaceutical': {status: private}
+  'CorrectSequence Therapeutics': {status: private}
+  'Vertex Pharmaceuticals': {status: listed, yahoo: 'VRTX', sec: VRTX}
+  'Biocad': {status: private}
+  'TILT Biotherapeutics': {status: private}
+  'Stemirna Therapeutics': {status: private}
+  'RayzeBio': {status: part_of, parent: 'Bristol-Myers Squibb', source: 'https://www.biospace.com/bristol-myers-squibb-completes-acquisition-of-rayzebio-adding-differentiated-actinium-based-radiopharmaceutical-platform', quote: 'RayzeBio is now a wholly owned subsidiary of Bristol Myers Squibb', since: '2024-02-26'}
+  'Telix Pharmaceuticals (Innovations) Pty': {status: part_of, parent: 'Telix Pharmaceuticals', source: 'https://www.sec.gov/Archives/edgar/data/2007191/000162828026009943/ex81.htm', quote: 'Telix Pharmaceuticals (Innovations) Pty Ltd | Australia | 100'}
+  'Laboratoires Thea': {status: private}
+  'Bayer': {status: listed, yahoo: 'BAYN.DE'}
+  'NKGen Biotech': {status: check, note: 'delisted from Nasdaq 2025-03-04, OTC NKGN, quote stale'}
+  'ENCell': {status: private}
+  'Prokidney': {status: listed, yahoo: 'PROK', sec: PROK}
+  'Intellia Therapeutics': {status: listed, yahoo: 'NTLA', sec: NTLA}
+  'Guangzhou Jiayin Biotech': {status: private}
+  'MeiraGTx': {status: listed, yahoo: 'MGTX', sec: MGTX}
+  'UniQure Biopharma': {status: part_of, parent: 'uniQure', source: 'https://www.sec.gov/Archives/edgar/data/1590560/000110465926021898/qure-20251231xex21d1.htm', quote: 'uniQure biopharma B.V. | The Netherlands'}
+  'Medigen Vaccine Biologics': {status: listed, yahoo: '6547.TWO'}
+  'GemVax & Kael': {status: listed, yahoo: '082270.KQ'}
+  'Y-mAbs Therapeutics': {status: private, note: 'acquired by SERB Pharmaceuticals (private), 2025-09-16', source: 'https://serb.com/news/serb-pharmaceuticals-completes-acquisition-of-y-mabs-therapeutics/', quote: 'today announced the successful completion of its acquisition of Y-mAbs Therapeutics, Inc.'}
+  'NS Pharma': {status: part_of, parent: 'Nippon Shinyaku', source: 'https://prnewswire.com/news-releases/ns-pharma-opens-new-us-drug-discovery-center-in-cambridge-ma-301715445.html', quote: 'NS Pharma, Inc. (NS Pharma; President, Tsugio Tanaka) is a wholly owned subsidiary of Nippon Shinyaku Co., Ltd.'}
+  'Beijing Protgen Biotechnology Development': {status: private}
+  'AEON Biopharma': {status: listed, yahoo: 'AEON', sec: AEON}
+  'Allergan': {status: part_of, parent: 'AbbVie', source: 'https://news.abbvie.com/2020-05-08-AbbVie-Completes-Transformative-Acquisition-of-Allergan', quote: 'announced today that it has completed its acquisition of Allergan plc', since: '2020-05-08'}
+  'CKD Bio': {status: listed, yahoo: '063160.KS'}
+  'Adaptive Phage Therapeutics': {status: private_us, cik: 1701259, cik_match: 'Adaptive Phage Therapeutics, Inc., Gaithersburg, MD'}
+  'ALK-Abelló': {status: listed, yahoo: 'ALK-B.CO'}
+  'Tasly Pharmaceutical Group': {status: listed, yahoo: '600535.SS', shares: [{listing: '600535.SS', value: 1493950005, as_of: 2025-12-31, basis: issued, source: 'http://dataclouds.cninfo.com.cn/shgonggao/hsomarket/2026/20260319/b3b1363a11c84020b6fe5fd820de5bee.PDF', quote: '截至2025年12月31日，公司总股本1,493,950,005.00股，本次参与权益分派的总股本为1,493,950,005股'}]}
+  'Nkarta': {status: listed, yahoo: 'NKTX', sec: NKTX}
+  'Fate Therapeutics': {status: listed, yahoo: 'FATE', sec: FATE}
+  'Corregene Biotechnology': {status: private}
+  'TCRx Therapeutics': {status: private}
+  'Immatics US': {status: part_of, parent: 'Immatics', source: 'https://www.sec.gov/Archives/edgar/data/1809196/000119312521099162/d149615dex81.htm', quote: 'Immatics US, Inc. | United States'}
+  'Grit Biotechnology': {status: private}
+  'Aivita Biomedical': {status: private_us, cik: 1676258, cik_match: 'AiVita Biomedical, Inc., Irvine, CA'}
+  'Shanghai Cell Therapy Group': {status: private}
+  'Asia Cell Therapeutics (Shanghai)': {status: private}
+  'Cellcolabs Clinical LTD': {status: private}
+  'Celltex Therapeutics': {status: private_us, cik: 1553597, cik_match: 'Celltex Therapeutics Corp, Houston, TX'}
+  'Hope Biosciences Research Foundation': {status: none}
+  'BlueRock Therapeutics': {status: part_of, parent: 'Bayer', source: 'https://www.bluerocktx.com/about/', quote: 'BlueRock is a wholly-owned, independently operated subsidiary of Bayer AG'}
+  'S.Biomedics': {status: listed, yahoo: '304360.KQ'}
+  'XellSmart Bio-Pharmaceutical (Suzhou)': {status: private}
+  'Imbioray (Hangzhou) Biomedicine': {status: private}
+  'Suzhou Maximum Bio-tech': {status: private}
+  '4D Molecular Therapeutics': {status: listed, yahoo: 'FDMT', sec: FDMT}
+  'Hangzhou Converd': {status: private}
+  'Genprex': {status: listed, yahoo: 'GNPX', sec: GNPX}
+  'Barinthus Biotherapeutics': {status: check, note: 'merged into Clywedog Therapeutics (CLYD) 2026-11; trading not confirmed'}
+  'Bavarian Nordic': {status: listed, yahoo: 'BAVA.CO', shares: [{listing: 'BAVA.CO', value: 79352118, as_of: 2026-11-27, basis: issued, source: 'http://www.bavarian-nordic.com/investor/news/news.aspx?news=7655', quote: 'which is made up of 79,352,118 shares of a nominal value of DKK 10 each', less_treasury: 4983037, treasury_quote: 'Bavarian Nordic holds a total of 4,983,037 treasury shares (news 7658, 2026-11-30)'}]}
+  'R-Pharm': {status: private}
+  'Inovio Pharmaceuticals': {status: listed, yahoo: 'INO', sec: INO}
+  'Chengdu New Radiomedicine Technology Co. LTD': {status: private}
+  'Fusion Pharmaceuticals': {status: part_of, parent: 'AstraZeneca', source: 'https://www.astrazeneca.com/media-centre/press-releases/2024/acquisition-of-fusion-completed.html', quote: 'As a result of the acquisition, Fusion has become a wholly owned subsidiary of AstraZeneca', since: '2024-06-04'}
+  'Perspective Therapeutics': {status: listed, yahoo: 'CATX', sec: CATX}
+  'BicycleTx': {status: part_of, parent: 'Bicycle Therapeutics', source: 'https://www.sec.gov/Archives/edgar/data/1761612/000110465926028971/bcyc-20251231x10k.htm', quote: 'The U.K. subsidiaries are BicycleTx Limited and BicycleRD Limited, and the U.S. subsidiary is Bicycle Therapeutics Inc.'}
+  'Aptarion Biotech': {status: private}
+  'ReCode Therapeutics': {status: private_us, cik: 1693764, cik_match: 'RECODE THERAPEUTICS, INC., Menlo Park, CA'}
+  'TriSalus Life Sciences': {status: listed, yahoo: 'TLSI', sec: TLSI}
+  'Biopharma Plasma': {status: private}
+  'Grifols Therapeutics': {status: part_of, parent: 'Grifols', source: 'https://sec.gov/Archives/edgar/data/1438569/000110465921048385/R77.htm', quote: '"Grifols Therapeutics LLC." | acquisition date "2011" | indirect shares "100.000%"', since: '2011'}
+  'ITB-Med': {status: private}
+  'Octapharma': {status: private}
+  'Oneness Biotech': {status: listed, yahoo: '4743.TWO'}
+  'HRYZ Biotech Co': {status: private}
+  'Suzhou BlueHorse Therapeutics': {status: private}
+  'Base Therapeutics (Shanghai)': {status: private}
+  'Guangzhou Ruixin Biotechnological Co., LTD': {status: private}
+  'Marzieh Ebrahimi': {status: none}
+  'Pharmicell': {status: listed, yahoo: '005690.KS'}
+  'Allife Medical Science and Technology': {status: private}
+  'Editas Medicine': {status: listed, yahoo: 'EDIT', sec: EDIT}
+  'ExCellThera inc': {status: private}
+  'Honya Medical': {status: private}
+  'Jiangsu Renocell Biotech Company': {status: private}
+  'Shanghai BDgene': {status: private}
+  'Orchard Therapeutics': {status: part_of, parent: 'Kyowa Kirin', source: 'https://kkna.kyowakirin.com/media-center/kyowa-kirin-successfully-completes-acquisition-of-orchard-therapeutics-a-global-gene-therapy-leader-for-rare-diseases', quote: 'Orchard Therapeutics has become a wholly-owned subsidiary of Kyowa Kirin', since: '2024-01-24'}
+  'CG Oncology': {status: listed, yahoo: 'CGON', sec: CGON}
+  'Genelux': {status: listed, yahoo: 'GNLX', sec: GNLX}
+  'Transgene': {status: listed, yahoo: 'TNG.PA', shares: [{listing: 'TNG.PA', value: 278559944, as_of: 2026-11-30, basis: issued, source: 'https://www.transgene.com/wp-content/uploads/2026-DROITS-DE-VOTE.pdf', quote: 'NOVEMBRE 03/12/2026 278 559 944'}]}
+  'XyloCor Therapeutics': {status: private_us, cik: 1690467, cik_match: 'XYLOCOR THERAPEUTICS, INC., Malvern, PA'}
+  'Minicircle': {status: private}
+  'NEC Bio B.V': {status: check, note: 'NEC Corporation subsidiary per search excerpt; NEC (6701.T) needs a cited share count'}
+  'Seqker Biosciences': {status: private}
+  'Astellas':
+    {status: listed, yahoo: '4503.T',
+     shares: [{listing: '4503.T', value: 1809663075, as_of: 2026-09-30, basis: issued, source: 'https://www.astellas.com/en/investors/stock-and-analyst-information', quote: 'Common stock issued: 1,809,663,075'}]}
+  'Geron': {status: listed, yahoo: 'GERN', sec: GERN}
+  'InDex Pharmaceuticals': {status: check, note: 'renamed Flerie AB 2024-06-13; current listing unverified'}
+  'EyeBiotech': {status: part_of, parent: 'Merck & Co.', source: 'https://www.merck.com/news/merck-completes-acquisition-of-eyebio/', quote: 'today announced the completion of the acquisition of Eyebiotech Limited (EyeBio)', since: 2024-07-12}
+  'Lumen Bioscience': {status: private_us, cik: 1703612, cik_match: 'Lumen Bioscience, Inc., Seattle, WA'}
+  'Sunshine Guojian Pharmaceutical (Shanghai)': {status: part_of, parent: '3SBio'}
+  'Qilu': {status: private}
+  'Biocodex': {status: private}
+  'Guangdong Longchuangji Pharmaceutical': {status: private}
+  'Mikrobiomik Healthcare Company S.L': {status: private}
+  'Shenzhen Xbiome Biotech': {status: private}
+  'Vedanta Biosciences': {status: private_us, cik: 1677878, cik_match: 'VEDANTA BIOSCIENCES, INC., Cambridge, MA'}
+  'BiomX': {status: defunct, note: 'renamed Tessera Defense and Homeland Security, 2026-09-11; no longer a drug developer'}
+  'Precisio Biotix Therapeutics': {status: private}
+  'Aegle Therapeutics': {status: private_us, cik: 1797825, cik_match: 'Aegle Therapeutics Corp, Woburn, MA'}
+  'Rion': {status: private_us}
+  'Guizhou Bailing Group Pharmaceutical': {status: listed, yahoo: '002424.SZ', shares: [{listing: '002424.SZ', value: 1385501500, as_of: 2026-09-08, basis: issued, source: 'https://static.cninfo.com.cn/finalpage/2026-09-10/1225555414.PDF', quote: '本次注销完成后，公司总股本由1,397,598,400股减少至1,385,501,500股'}]}
+  'HALEON': {status: listed, yahoo: 'HLN.L', sec: HLN}
+  'Hanlim Pharm': {status: private}
+  'Jiangsu Famous Medical Technology': {status: private}
+  'NFL Biosciences': {status: listed, yahoo: 'ALNFL.PA', shares: [{listing: 'ALNFL.PA', value: 12672242, as_of: 2026-03-31, basis: issued, source: 'https://live.euronext.com/en/products/equities/company-news/2026-04-15-nfl-biosciences-strengthens-its-cash-position-eu26', quote: 'Calculated based on 12,672,242 NFL Biosciences shares as of March 31, 2026'}]}
+  'Pharmbio Korea': {status: private}
+  'GC Cell': {status: listed, yahoo: '144510.KQ'}
+  'Guangdong ProCapZoom Biosciences': {status: private}
+  'Hrain Biotechnology': {status: private}
+  'Shanghai Simnova Biotechnology': {status: private}
+  'Affini-T Therapeutics': {status: private_us, cik: 2036455, cik_match: 'Affini-T Therapeutics, Inc., Watertown, MA'}
+  'Alaunos Therapeutics': {status: listed, yahoo: 'TCRT', sec: TCRT}
+  'Athenex': {status: defunct}
+  'Guangzhou FineImmune Biotechnology Co., LTD': {status: private}
+  'AgonOx': {status: private_us}
+  'Hervor Therapeutics': {status: private}
+  'Guangzhou Bio-gene Technology': {status: private}
+  'In8bio': {status: listed, yahoo: 'INAB', sec: INAB}
+  'Lion TCR Pte': {status: private}
+  'LucasBio': {status: private}
+  'Marker Therapeutics': {status: listed, yahoo: 'MRKR', sec: MRKR}
+  'Novabio Therapeutics': {status: private}
+  'Artiva Biotherapeutics': {status: listed, yahoo: 'ARTV', sec: ARTV}
+  'Beijing Kejing Biotechnology': {status: private}
+  'Alzamend Neuro': {status: listed, yahoo: 'ALZN', sec: ALZN}
+  'Beijing Tricision Biotherapeutics': {status: private}
+  'Dendreon': {status: private}
+  'Diakonos Oncology': {status: private_us}
+  'Liaoning Medical Diagnosis and Treatment Technology Research and Development': {status: check}
+  'Aspen Neuroscience': {status: listed, yahoo: 'ASPE', sec: ASPE}
+  'Eyestem Research Pvt': {status: private}
+  'HELP Therapeutics': {status: private}
+  'Immunis': {status: private_us, cik: 2028798, cik_match: 'Immunis, Inc., Laguna Beach, CA'}
+  'Caribou Biosciences': {status: listed, yahoo: 'CRBU', sec: CRBU}
+  'AVROBIO': {status: listed, yahoo: 'TECX', sec: TECX, renamed: 'Tectonic Therapeutic', source: 'https://www.biospace.com/tectonic-completes-reverse-merger-with-avrobio-starts-trading-on-nasdaq', quote: 'The combined company began trading Friday under the Nasdaq symbol TECX.'}
+  'Altheia Science': {status: private_us}
+  'Lantu Biopharma': {status: private}
+  'Videja': {status: private}
+  'Angionetics': {status: private_us}
+  'Candel Therapeutics': {status: listed, yahoo: 'CADL', sec: CADL}
+  'Krystal Biotech': {status: listed, yahoo: 'KRYS', sec: KRYS}
+  'Pacira Pharmaceuticals': {status: part_of, parent: 'Viatris', source: 'https://finviz.com/news/424033/viatris-completes-acquisition-of-pacira-biosciences', quote: 'today announced that it has completed its acquisition of Pacira BioSciences, Inc.', since: 2026-11-17}
+  'Beijing Northland Biotech': {status: check, note: 'Beijing Stock Exchange 920047 per excerpts; not read'}
+  'Gene Surgery': {status: private, note: 'Gene Surgery LLC, Moscow'}
+  'Imunon': {status: listed, yahoo: 'IMNN', sec: IMNN}
+  'Xalud Therapeutics': {status: private_us, cik: 1646982, cik_match: 'Xalud Therapeutics, Inc., Charlottesville, VA'}
+  'Immuno Cure 3': {status: private}
+  'PharmaJet': {status: private_us, cik: 1475017, cik_match: 'PHARMAJET, INC., Golden, CO'}
+  'Scancell': {status: listed, yahoo: 'SCLP.L'}
+  'Worcester HIV Vaccine': {status: private_us}
+  'Frame Pharmaceuticals': {status: private}
+  'Instituto de Medicina Regenerativa': {status: none}
+  'Mainline Biosciences': {status: private_us}
+  'Theratechnologies': {status: private, note: 'acquired by Future Pak (private), 2025; source is a headline only'}
+  'Tianjin ConjuStar Biologics': {status: private}
+  'Aummune': {status: private}
+  'Aviceda Therapeutics': {status: private_us, cik: 1824762, cik_match: 'Aviceda Therapeutics, Inc., Cambridge, MA'}
+  'Basking Biosciences': {status: private_us, cik: 1824142, cik_match: 'Basking Biosciences, Inc., Research Triangle Park, NC'}
+  'Macarena Hernández Jiménez': {status: none}
+  'ONL Therapeutics': {status: private_us, cik: 1611793, cik_match: 'ONL Therapeutics, Inc., Ann Arbor, MI'}
+  'Myeloid Therapeutics': {status: private_us}
+  'Omega Therapeutics': {status: defunct}
+  'Suzhou Abogen Biosciences': {status: private}
+  'AIM ImmunoTech': {status: listed, yahoo: 'AIM', sec: AIM}
+  'Akcea Therapeutics': {status: part_of, parent: 'Ionis Pharmaceuticals', source: 'https://prnewswire.com/news-releases/ionis-pharmaceuticals-completes-acquisition-of-akcea-therapeutics-301150205.html', quote: 'As a result of the completion of the transaction, Akcea has become a wholly owned subsidiary of Ionis.', since: '2020-10-12'}
+  'EOM Pharmaceuticals': {status: private_us}
+  'GCP-Service International West': {status: none}
+  'C4 Therapeutics': {status: listed, yahoo: 'CCCC', sec: CCCC}
+  'Degron Therapeutics Co': {status: private}
+  '4D pharma': {status: defunct}
+  'Anabio R&D': {status: private}
+  'AtoGen': {status: private}
+  'Intralytix': {status: private_us, cik: 1708650, cik_match: 'Intralytix, Inc., Baltimore, MD'}
+  'Nterica Bio inc': {status: private_us}
+  'Phagenix': {status: private}
+  'SNIPR Biome Aps': {status: private}
+  'AVEM HealthCare': {status: private}
+  'BEAUTECH': {status: private}
+  'Brexogen': {status: private}
+  'Codiak BioSciences': {status: defunct}
+  'AO GENERIUM': {status: private}
+  'Inmunotek S.L': {status: private}
+  'Probelte Pharma S.L.U': {status: private}
+  'RAPHAS': {status: listed, yahoo: '214260.KQ'}
+  'Merck & Co.': {status: listed, yahoo: 'MRK', sec: MRK, shown: false}
+  'Johnson & Johnson': {status: listed, yahoo: 'JNJ', sec: JNJ, shown: false}
+  'Moderna': {status: listed, yahoo: 'MRNA', sec: MRNA, shown: false}
+  'Chongqing Zhifei Biological Products': {status: listed, yahoo: '300122.SZ', shown: false, shares: [{listing: '300122.SZ', value: 2393789747, as_of: 2026-09-30, basis: issued, source: 'http://static.cninfo.com.cn/finalpage/2026-10-27/1225623664.PDF', quote: '股本 2,393,789,747.00 2,393,789,747.00'}]}
+  'Sino Biopharmaceutical': {status: listed, yahoo: '1177.HK', shown: false, shares: [{listing: '1177.HK', value: 18682952230, as_of: 2026-11-30, basis: outstanding, source: 'https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120201480.pdf', quote: 'Closing balance 18,682,952,230 0 18,682,952,230'}]}
+  'Changchun High-Tech Industry': {status: listed, yahoo: '000661.SZ', shown: false, shares: [{listing: '000661.SZ', value: 407937529, as_of: 2026-06-30, basis: issued, source: 'http://static.cninfo.com.cn/finalpage/2026-08-21/1225484232.PDF', quote: '三、股份总数 407,937,529 100.00%', less_treasury: 6223117, treasury_quote: '公司共持有两个回购专户，合计持有无限售条件股份6,223,117股，持股比例为1.52%'}]}
+  'CSL':
+    {status: listed, yahoo: 'CSL.AX', shown: false,
+     shares: [{listing: 'CSL.AX', value: 478911979, as_of: 2026-07-31, basis: outstanding, source: 'https://investors.csl.com/annualreport/2026/164/', quote: 'Ordinary Shares: 478,911,979 as at 30 June 2026; 478,911,979 as at 31 July 2026.'}]}
+  'Ironwood Pharmaceuticals': {status: listed, yahoo: 'IRWD', sec: IRWD, shown: false}
+  'Telix Pharmaceuticals': {status: listed, yahoo: 'TLX.AX', sec: TLX, shown: false}
+  'uniQure': {status: listed, yahoo: 'QURE', sec: QURE, shown: false}
+  'Nippon Shinyaku': {status: listed, yahoo: '4516.T', shown: false, shares: [{listing: '4516.T', value: 70251484, as_of: 2026-09-30, basis: issued, source: 'https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZH7K.pdf', quote: '発行済株式総数 70,251,484', less_treasury: 2828200, treasury_quote: '完全議決権株式(自己株式等) 普通株式 2,828,200'}]}
+  'Immatics': {status: listed, yahoo: 'IMTX', sec: IMTX, shown: false}
+  'Bicycle Therapeutics': {status: listed, yahoo: 'BCYC', sec: BCYC, shown: false}
+  'Grifols': {status: listed, yahoo: 'GRF.MC;GRF-P.MC', sec: GRFS, classes: {OrdinarySharesMember: 'GRF.MC', PreferenceSharesMember: 'GRF-P.MC'}, shown: false}
+  'Kyowa Kirin':
+    {status: listed, yahoo: '4151.T', shown: false,
+     shares: [{listing: '4151.T', value: 525634500, as_of: 2026-09-30, basis: outstanding, source: 'https://data.swcms.net/file/kyowakirin/en/news/auto_20261030560556/pdfFile.pdf', quote: 'a. Number of shares issued (including treasury shares) As of September 30, 2026 525,634,500 shares', less_treasury: 2049790, treasury_quote: 'b. Number of treasury shares As of September 30, 2026 2,049,790 shares'}]}
+  '3SBio': {status: listed, yahoo: '1530.HK', shown: false, shares: [{listing: '1530.HK', value: 2513922578, as_of: 2026-11-30, basis: outstanding, source: 'https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401171.pdf', quote: 'Closing balance 2,513,922,578 25,113,500 2,539,036,078'}]}
+  'Sichuan Biokin Pharmaceutical': {status: listed, yahoo: '688506.SS', shown: false, shares: [{listing: '688506.SS', value: 412873817, as_of: 2025-12-31, basis: issued, source: 'https://pdf.dfcfw.com/pdf/H2_AN202604271821633795_1.pdf', quote: '三、股份总数 401,000,000 100 +11,873,817 0 +11,873,817 412,873,817 100'}]}
+  'Viatris': {status: listed, yahoo: 'VTRS', sec: VTRS, shown: false}
+  'Bharat Biotech International': {status: private}
+  'Hipra Scientific, S.L.U': {status: private}
+  'Seqirus': {status: part_of, parent: 'CSL', source: 'https://investors.csl.com/annualreport/2026/125/', quote: 'Seqirus Pty Ltd Australia 100 % 100 %; Seqirus USA Inc. USA 100 % 100 %'}
